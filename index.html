@@ -88,9 +88,8 @@ h2{font-size:clamp(32px,4.6vw,50px);font-weight:900;max-width:720px}
 .addbtn{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
 .addbtn.added{background:var(--gold);border-color:var(--gold)}
 .note{font-size:14px;color:var(--mut)}
-.gallery{position:relative;border-radius:6px;overflow:hidden;background:#1a1713;aspect-ratio:4/3;width:100%}
-.item .gallery img.galbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;filter:blur(26px) brightness(.68) saturate(1.15);transform:scale(1.18)}
-.item .gallery img.galimg{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:0}
+.gallery{position:relative;border-radius:6px;overflow:hidden;background:var(--surface2);aspect-ratio:4/3;width:100%}
+.item .gallery img.galimg{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:0}
 .gbtn{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(20,18,16,.72);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
 .gbtn:hover{background:var(--red)}
 .gprev{left:12px}.gnext{right:12px}
@@ -364,7 +363,7 @@ function render(){
   var photo;
   if(it.photos){
    var gi=galIdx[it.id]||0;
-   photo='<div class="gallery" data-gal="'+it.id+'"><img class="galbg" src="'+it.photos[gi]+'" alt="" aria-hidden="true"><img class="galimg" src="'+it.photos[gi]+'" alt="'+it.name+' — photo '+(gi+1)+' of '+it.photos.length+'">'
+   photo='<div class="gallery" data-gal="'+it.id+'"><img class="galimg" src="'+it.photos[gi]+'" alt="'+it.name+' — photo '+(gi+1)+' of '+it.photos.length+'">'
     +'<button class="gbtn gprev" data-dir="-1" aria-label="Previous photo of '+it.name+'">&#8249;</button>'
     +'<button class="gbtn gnext" data-dir="1" aria-label="Next photo of '+it.name+'">&#8250;</button>'
     +'<span class="gcount">'+(gi+1)+' / '+it.photos.length+' photos</span></div>';
@@ -380,13 +379,12 @@ function render(){
  });
  Array.prototype.forEach.call(grid.querySelectorAll('.gallery'),function(box){
   var gal=ITEMS.filter(function(x){return x.id===box.getAttribute('data-gal');})[0];
-  var gimg=box.querySelector('.galimg'),gbg=box.querySelector('.galbg'),gcount=box.querySelector('.gcount');
+  var gimg=box.querySelector('.galimg'),gcount=box.querySelector('.gcount');
   if(!gal||!gimg)return;
   Array.prototype.forEach.call(box.querySelectorAll('.gbtn'),function(btn){
    btn.onclick=function(){
     var d=parseInt(btn.getAttribute('data-dir'),10);
     galIdx[gal.id]=((galIdx[gal.id]||0)+d+gal.photos.length)%gal.photos.length;
-    if(gbg)gbg.src=gal.photos[galIdx[gal.id]];
     gimg.src=gal.photos[galIdx[gal.id]];
     gimg.alt=gal.name+' — photo '+(galIdx[gal.id]+1)+' of '+gal.photos.length;
     gcount.textContent=(galIdx[gal.id]+1)+' / '+gal.photos.length+' photos';
