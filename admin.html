@@ -251,7 +251,8 @@ function buildDesc(){
  var name=fName.value.trim(),cat=fCat.value,ticks={};
  checks.querySelectorAll('input:checked').forEach(function(c){ticks[c.value]=1;});
  var lines=[];
- if(name)lines.push(name+' available through us, direct from manufacturers in China.');
+ var openers={cars:'Direct from manufacturers in China.',bikes:'Sourced direct from manufacturers in China.',accessories:'Quality parts, sourced direct from China.',electronics:'Sourced direct from manufacturers in China.'};
+ lines.push(openers[cat]||'Available through us, direct from manufacturers in China.');
  if(ticks.colours)lines.push('Tell us the colour you want \u2014 confirm availability with us.');
  if(ticks.bulk)lines.push('For yourself or for resale, bulk available.');
  if(ticks.model)lines.push('Confirm model, storage and colour with us.');
