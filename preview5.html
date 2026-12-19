@@ -787,5 +787,16 @@ var dv=document.createElement('div');dv.className='divider';
 dv.innerHTML='<div>'+('<span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span>').repeat(4)+'</div>';
 document.querySelector('.hero').after(dv);
 </script>
+
+<style>
+footer{border-top:3px solid var(--red);margin-top:20px}
+</style>
+<script>
+document.querySelectorAll('footer *').forEach(function(el){
+ if(el.children.length===0 && el.textContent.trim()==='Explore'){
+   var col=el.closest('div'); if(col)col.style.display='none';
+ }
+});
+</script>
 </body>
 </html>
