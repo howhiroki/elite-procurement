@@ -635,7 +635,7 @@ function setFilter(f){
 
 var galCur=null,galPos=0;
 function galShow(){var it=galCur;document.getElementById('galImg').src=it.photos[galPos];document.getElementById('galImg').alt=it.name+' — photo '+(galPos+1)+' of '+it.photos.length;document.getElementById('galCap').textContent=it.name+' · '+(galPos+1)+' / '+it.photos.length;var nx=new Image();nx.src=it.photos[(galPos+1)%it.photos.length];}
-function openGal(it){galCur=it;galPos=galIdx[it.id]||0;galShow();document.getElementById('galbox').className='open';document.body.style.overflow='hidden';document.getElementById('galClose').focus();}
+function openGal(it){galCur=it;galPos=galIdx[it.id]||0;it.photos.forEach(function(src){var im=new Image();im.src=src;});galShow();document.getElementById('galbox').className='open';document.body.style.overflow='hidden';document.getElementById('galClose').focus();}
 function closeGal(){document.getElementById('galbox').className='';document.body.style.overflow='';}
 function galStep(d){galPos=(galPos+d+galCur.photos.length)%galCur.photos.length;if(galCur.id){galIdx[galCur.id]=galPos;}galShow();if(galCur.id)render();}
 document.getElementById('galClose').onclick=closeGal;
