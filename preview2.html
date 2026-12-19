@@ -761,13 +761,20 @@ document.querySelectorAll('section,.item,.clip').forEach(function(el){el.classLi
 @media(max-width:760px){.herophoto{padding:0 18px 26px;min-height:420px}}
 </style>
 <script>
-document.querySelector('.herophoto').innerHTML=
- '<img src="img/39d83ecae4c8894b.jpg" alt="Changan UNI-K">'
- +'<img src="img/e7a32166786062cb.jpg" alt="Bike">'
- +'<img src="img/316a438596ce60f3.jpg" alt="Phones">';
+
 var howImg=document.querySelector('.ops figure img');
 if(howImg){howImg.src='img/poster-package.jpg';howImg.alt='Our sealed package';}
 var cap=document.querySelector('.ops figcaption');if(cap)cap.textContent='Sealed and ready to ship.';
 </script>
+
+<style>
+/* hero calm fix */
+.heroin{grid-template-columns:.88fr 1.12fr}
+.herotext{padding:64px 40px 64px 22px}
+.hero h1{font-size:clamp(42px,5.2vw,66px)}
+.herophoto{display:block;padding:26px 22px 26px 0;min-height:520px}
+.herophoto img{position:absolute;inset:26px 22px 26px 0;width:calc(100% - 22px);height:calc(100% - 52px);object-fit:cover;object-position:center 30%;border-radius:18px;border:1px solid var(--line)}
+@media(max-width:760px){.heroin{display:block}.herotext{padding:44px 20px 26px}.herophoto{min-height:360px;padding:0 18px 24px}.herophoto img{inset:0 18px 24px;width:calc(100% - 36px);height:calc(100% - 24px)}}
+</style>
 </body>
 </html>
