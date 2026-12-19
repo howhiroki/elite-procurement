@@ -328,7 +328,7 @@ saveBtn.onclick=async function(){
  try{
   var photos=await uploadPhotos(formPhotos);
   var price=fPrice.value.trim()?('\u20A6'+Number(fPrice.value.replace(/[^\d]/g,'')).toLocaleString('en-NG')):'Ask us';
-  var data={cat:fCat.value,tag:fFeatured.checked?'featured':'',name:fName.value.trim(),description:fDesc.value.trim(),price:price,note:fNote.value.trim(),photos:photos,updated_at:new Date().toISOString()};
+  var data={cat:fCat.value,tag:catName(fCat.value)+(fFeatured.checked?' \u00B7 featured':''),name:fName.value.trim(),description:fDesc.value.trim(),price:price,note:fNote.value.trim(),photos:photos,updated_at:new Date().toISOString()};
   if(editingId)await api('products?id=eq.'+encodeURIComponent(editingId),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(data)});
   else{data.id=slug(fName.value)+'-'+Date.now().toString(36);data.sort=products.length;await api('products',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(data)});}
   await loadAll();formCard.classList.add('hidden');toast('Published live \u2014 open the site to see it');
