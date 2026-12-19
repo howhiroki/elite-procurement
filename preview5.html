@@ -282,6 +282,17 @@ h2{font-size:clamp(36px,5vw,58px)}
 .divider div{display:flex;gap:42px;white-space:nowrap;font:900 16px "Libre Franklin";text-transform:uppercase;letter-spacing:.05em;animation:mq5 22s linear infinite;width:max-content}
 @keyframes mq5{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.divider div{animation:none}}
+
+footer.site{padding:56px 0 118px;text-align:center}
+footer.site .talk{font-family:"Libre Franklin";font-weight:800;font-size:20px;color:#fff;margin:0 0 26px}
+.foot-contacts{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap}
+.foot-contacts a{display:flex;flex-direction:column;gap:3px;padding:4px 34px;text-decoration:none}
+.foot-contacts a+a{border-left:1px solid #37322a}
+.foot-contacts small{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8f887a}
+.foot-contacts b{font-size:17px;color:#f3efe7}
+.foot-contacts a:hover b{color:var(--gold)}
+footer.site .rights{margin:38px 0 0;font-size:13px;color:#7d7769}
+@media(max-width:640px){.foot-contacts{flex-direction:column;gap:18px}.foot-contacts a{padding:0}.foot-contacts a+a{border-left:0}}
 @media(max-width:760px){#grid{grid-template-columns:1fr}.herophoto{height:340px}.herophoto figcaption{white-space:normal;text-align:center;width:calc(100% - 36px)}}
 </style>
 </head>
@@ -492,18 +503,14 @@ h2{font-size:clamp(36px,5vw,58px)}
 </div>
 </div>
 </div></section>
-<footer class="site"><div class="wrap cols">
-<div>
-<div class="brandline"><span>ELITE</span> PROCUREMENT AND LOGISTICS SERVICES</div>
-<p>We import and export between China 🇨🇳 and Nigeria 🇳🇬, direct from manufacturers, with no middle men. We are open 24 hours.</p>
-<p style="font-family:Newsreader,serif;font-style:italic;font-size:17px;color:#f3efe7">We deliver your package to your doorstep in Nigeria.</p>
+<footer class="site"><div class="wrap">
+<p class="talk">Talk to us directly.</p>
+<div class="foot-contacts">
+<a href="https://wa.me/2348063492165" target="_blank" rel="noopener"><small>WhatsApp</small><b>+234 806 349 2165</b></a>
+<a href="tel:+2348063492165"><small>Call</small><b>+234 806 349 2165</b></a>
+<a href="tel:+8618406502681"><small>China line</small><b>18406502681</b></a>
 </div>
-<div><h3>Contact us</h3>
-<a href="https://wa.me/2348063492165" target="_blank" rel="noopener">WhatsApp: +234 806 349 2165</a><br>
-<a href="tel:+2348063492165">Call: +234 806 349 2165</a><br>
-<a href="tel:+8618406502681">China line: 18406502681</a></div>
-<div><h3>Explore</h3>
-<a href="#director">About us</a><br><a href="#catalog">Available now</a><br><a href="#fashion">Fashion King</a><br><a href="#how">How it works</a><br><a href="#quote">Get a quote</a><br></div>
+<p class="rights">© 2026 Elite Procurement and Logistics Services. All rights reserved.</p>
 </div></footer>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Our registration letter, full size">
 <img id="lightboxImg" loading="lazy" src="img/2d2714d30e89c7de.jpg" alt="Our registration letter for Elite Procurement and Logistics Services" decoding="async">
