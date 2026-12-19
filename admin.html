@@ -265,11 +265,9 @@ function buildDesc(){
  if(ticks.bulk)lines.push('For yourself or for resale, bulk available.');
  if(ticks.model)lines.push('Confirm model, storage and colour with us.');
  if(ticks.fit)lines.push('Send us your car model and year so we confirm the right fit.');
- if(ticks.shipincl)lines.push('Shipping + landing included.');
- else if(ticks.confirmcost)lines.push('Confirm full landed cost with us.');
  if(cat==='cars'&&!ticks.colours&&!ticks.confirmcost)lines.push('Confirm colour, year and full landed cost with us.');
  fDesc.value=lines.join('\n');
- fNote.value=ticks.shipincl?'Shipping + landing included in price':'';
+ fNote.value=ticks.shipincl?'Shipping + landing included':ticks.confirmcost?'Confirm full landed cost':'';
  preview();
 }
 var previewEl=document.getElementById('preview');
