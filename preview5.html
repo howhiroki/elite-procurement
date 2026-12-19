@@ -844,5 +844,18 @@ document.querySelectorAll('.footc a').forEach(function(a){
 .footc a span:first-child{font:800 16.5px Manrope;letter-spacing:0;text-transform:none;color:var(--ink)}
 .footc a span:last-child{margin-left:10px;color:var(--mut);font-weight:600}
 </style>
+
+<style>
+footer.site{display:flex;align-items:center;justify-content:center;min-height:420px}
+.footc{padding:40px 22px}
+.footc a span:first-child{color:var(--ink)!important;opacity:1!important}
+.footc a span:last-child{color:var(--mut)!important;opacity:1!important}
+body.dark .footc a span:first-child{color:#f5efe4!important}
+body.dark .footc a span:last-child{color:#a89c8a!important}
+</style>
+<script>
+document.querySelectorAll('img').forEach(function(i){i.loading='lazy';i.decoding='async';});
+var pl=document.querySelector('link[rel="preload"][as="image"]');if(pl)pl.remove();
+</script>
 </body>
 </html>
