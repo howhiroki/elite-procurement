@@ -582,12 +582,17 @@ var ITEMS=[
 {id:'tvlaptops',cat:'electronics',tag:'Electronics · TVs & laptops',name:'TVs & Laptops',desc:'A boxed TV, an HP laptop, and wrapped laptops stacked ready to ship, shown in the photos. Tell us the TV size or the laptop model you want — confirm availability and full landed cost.',price:'Ask us',note:'Confirm size / model + landed cost',photos:['img/f3705de6ceec4fe5.jpg','img/796e8cfbca647ba2.jpg','img/6a9fdc9339fbd7f1.jpg']},
 {id:'smallelec',cat:'electronics',tag:'Electronics · Small electronics',name:'Handheld Fans & Small Electronics',desc:'A handheld fan in hand, with more small fans on the table in the photos. Ask us what small electronics are in stock and the quantity you need.',price:'Ask us',note:'Ask what is available',photos:['img/cb7018c2b4741137.jpg','img/0e604476be345b53.jpg']}
 ];
+try{var _saved=JSON.parse(localStorage.getItem('elite-products-v1')||'null');if(_saved&&_saved.length)ITEMS=_saved;}catch(e){}
+function stat(k,id){try{var st=JSON.parse(localStorage.getItem('elite-stats-v1')||'{}');st[k]=(st[k]||0)+1;if(id){st.byProduct=st.byProduct||{};st.byProduct[id]=(st.byProduct[id]||0)+1;}localStorage.setItem('elite-stats-v1',JSON.stringify(st));}catch(e){}}
+if(!sessionStorage.getItem('elite-viewed')){sessionStorage.setItem('elite-viewed','1');stat('views');}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href*="wa.me"]');if(a)stat('waClicks');});
 var picked={},filter='all',query='',grid=document.getElementById('grid'),galIdx={};
 /* No eager photo preloads: gallery covers load lazily as they near the
    screen, and each gallery preloads only its next photo once tapped. */
 function render(){
  var html='',shown=0;
  ITEMS.forEach(function(it){
+  if(it.hidden)return;
   if(filter!=='all'&&it.cat!==filter)return;
   if(query&&(it.name+' '+it.desc+' '+it.tag).toLowerCase().indexOf(query)<0)return;
   shown++;
@@ -603,12 +608,12 @@ function render(){
   }else{
    photo='<img loading="lazy" decoding="async" src="'+it.img+'" alt="'+it.alt+'">';
   }
-  html+='<article class="item'+(it.featured?' featured':'')+'" data-item="'+it.id+'">'+photo+'<div><div class="tag">'+it.tag+'</div><h3>'+it.name+'</h3><p>'+it.desc+'</p><div class="price">'+it.price+'<small>'+it.note+'</small></div><div class="row"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+enq+'">Enquire on WhatsApp</a><button class="btn addbtn btn-sm'+(picked[it.id]?' added':'')+'" data-add="'+it.id+'">'+(picked[it.id]?'✓ Added':'+ Add to enquiry')+'</button></div></div></article>';
+  html+='<article class="item'+(it.featured?' featured':'')+'" data-item="'+it.id+'">'+photo+'<div><div class="tag">'+it.tag+(it.soldout?' · Sold out':'')+'</div><h3>'+it.name+'</h3><p>'+it.desc+'</p><div class="price">'+it.price+'<small>'+it.note+'</small></div><div class="row"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+enq+'">Enquire on WhatsApp</a><button class="btn addbtn btn-sm'+(picked[it.id]?' added':'')+'" data-add="'+it.id+'"'+(it.soldout?' disabled':'')+'>'+(it.soldout?'Sold out':picked[it.id]?'✓ Added':'+ Add to enquiry')+'</button></div></div></article>';
  });
  grid.innerHTML=html;
  document.getElementById('noresult').style.display=shown?'none':'block';
  Array.prototype.forEach.call(grid.querySelectorAll('[data-add]'),function(b){
-  b.onclick=function(){var id=b.getAttribute('data-add');if(picked[id])delete picked[id];else picked[id]=1;render();tray();};
+  b.onclick=function(){var id=b.getAttribute('data-add');if(picked[id])delete picked[id];else{picked[id]=1;stat('enquiries',id);}render();tray();};
  });
  Array.prototype.forEach.call(grid.querySelectorAll('.gallery'),function(box){
   var gal=ITEMS.filter(function(x){return x.id===box.getAttribute('data-gal');})[0];

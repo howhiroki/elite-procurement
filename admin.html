@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite Dashboard — test version</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141210;--paper:#f4f1ea;--surface:#fff;--mut:#6f6a5e;--line:#ddd5c4;--red:#c8102e;--wa:#128c4a;--gold:#e8a317}
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 80px}
+h1{font-family:"Libre Franklin";font-size:26px;margin:6px 0 2px}h1 span{color:var(--red)}
+.sub{color:var(--mut);margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 20px;font:800 14px Manrope;cursor:pointer;min-height:46px;text-decoration:none}
+.btn-red{background:var(--red);color:#fff}.btn-wa{background:var(--wa);color:#fff}.btn-line{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}.btn-sm{padding:8px 14px;min-height:38px;font-size:13px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:600 15px Manrope;background:#fff;color:var(--ink)}
+label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{font-family:"Libre Franklin";font-size:30px;display:block}.stat span{color:var(--mut);font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.rowitem{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowitem:last-child{border-bottom:0}
+.rowitem img{width:74px;height:56px;object-fit:cover;border-radius:8px;background:#ece7db}
+.rowitem .grow{flex:1;min-width:0}.rowitem b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowitem small{color:var(--mut);font-weight:700}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;background:#ece7db;margin-left:6px}
+.pill.red{background:#fbe3e7;color:var(--red)}.pill.gold{background:#fdf0d2}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;margin:0;border:1.5px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+.checks input{width:auto}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:84px;height:64px;object-fit:cover;border-radius:8px}
+.thumbs button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.thumbs .cover{position:absolute;left:4px;bottom:4px;background:var(--gold);font-size:10px;font-weight:900;border-radius:99px;padding:2px 7px}
+.preview{border:1px solid var(--line);border-radius:20px;padding:18px;background:#fff;max-width:430px}
+.preview img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#ece7db;border-radius:8px}
+.preview .tag{color:#8f0b20;font-style:italic;margin-top:14px}
+.preview h3{font-family:"Libre Franklin";font-size:24px;margin:4px 0 8px}
+.preview p{color:var(--mut);margin:0 0 12px}.preview .price{font-size:26px;font-weight:800}
+.preview .price small{display:block;font-size:13px;color:var(--mut)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:800;display:none;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.hidden{display:none!important}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.checks{grid-template-columns:1fr}.rowitem{align-items:flex-start;flex-wrap:wrap}}
+</style></head><body><div class="wrap">
+<div id="login">
+ <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Test version — changes save in this browser only for now.</p>
+ <div class="card" style="max-width:420px">
+  <label>Password</label><input id="pw" type="password" placeholder="Enter password" autocomplete="current-password">
+  <p style="margin:16px 0 0"><button class="btn btn-red" id="loginBtn" style="width:100%">Log in</button></p>
+  <p class="sub" id="loginErr" style="color:var(--red);margin-top:10px"></p>
+ </div>
+</div>
+
+<div id="dash" class="hidden">
+ <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Manage products and see site stats. Test version — saves in this browser.</p>
+ <div class="stats">
+  <div class="stat"><b id="stViews">0</b><span>Site views</span></div>
+  <div class="stat"><b id="stWa">0</b><span>WhatsApp clicks</span></div>
+  <div class="stat"><b id="stEnq">0</b><span>Enquiry adds</span></div>
+ </div>
+ <p style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0">
+  <button class="btn btn-red" id="addBtn">+ Add product</button>
+  <a class="btn btn-line" href="./" target="_blank" rel="noopener">View site</a>
+  <button class="btn btn-line" id="resetBtn">Reset to original products</button>
+ </p>
+ <div class="card"><h2 style="margin:0 0 6px;font-family:'Libre Franklin'">Products</h2><div id="list"></div></div>
+
+ <div class="card hidden" id="formCard">
+  <h2 style="margin:0;font-family:'Libre Franklin'" id="formTitle">Add product</h2>
+  <label>Photos</label>
+  <input id="fPhotos" type="file" accept="image/*" multiple>
+  <div class="thumbs" id="thumbs"></div>
+  <p class="sub" style="margin:6px 0 0">First photo is the cover. Tap × to remove.</p>
+  <label>Category</label>
+  <select id="fCat">
+   <option value="cars">Cars</option><option value="bikes">Bikes</option>
+   <option value="accessories">Car Accessories</option><option value="electronics">Electronics</option>
+  </select>
+  <label>Product name</label><input id="fName" placeholder="e.g. Toyota Corolla 2020">
+  <label>Price (₦) — leave empty for “Ask us”</label><input id="fPrice" inputmode="numeric" placeholder="e.g. 15000000">
+  <label>Quick details (tick what applies)</label>
+  <div class="checks" id="checks">
+   <label><input type="checkbox" value="shipincl"> Shipping + landing included</label>
+   <label><input type="checkbox" value="confirmcost"> Confirm full landed cost</label>
+   <label><input type="checkbox" value="colours"> Colours available — confirm</label>
+   <label><input type="checkbox" value="bulk"> Bulk available</label>
+   <label><input type="checkbox" value="model"> Confirm model / storage</label>
+   <label><input type="checkbox" value="fit"> Send car model + year for fit</label>
+  </div>
+  <label>Description (builds itself — edit if you want)</label>
+  <textarea id="fDesc" rows="3" placeholder="Tell customers about it…"></textarea>
+  <label>Small note under price</label><input id="fNote" placeholder="e.g. Confirm colour + landed cost">
+  <h3 style="font-family:'Libre Franklin'">Preview</h3>
+  <div class="preview" id="preview"></div>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0">
+   <button class="btn btn-wa" id="saveBtn">Publish product</button>
+   <button class="btn btn-line" id="cancelBtn">Cancel</button>
+  </p>
+ </div>
+</div>
+</div><div id="toast"></div>
+<script>
+var PASS='elite-admin';
+var products=[],editingId=null,formPhotos=[];
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},3600);}
+function save(){localStorage.setItem('elite-products-v1',JSON.stringify(products));}
+function stats(){try{return JSON.parse(localStorage.getItem('elite-stats-v1')||'{}')}catch(e){return{}}}
+function showStats(){var s=stats();stViews.textContent=s.views||0;stWa.textContent=s.waClicks||0;stEnq.textContent=s.enquiries||0;}
+async function seed(){
+ var saved=null;try{saved=JSON.parse(localStorage.getItem('elite-products-v1')||'null')}catch(e){}
+ if(saved&&saved.length){products=saved;return;}
+ var html=await (await fetch('index.html')).text();
+ var m=html.match(/var ITEMS=(\[[\s\S]*?\]);\n/);
+ products=eval(m[1]);save();
+}
+var TAGS={cars:'Cars',bikes:'Bikes',accessories:'Car Accessories',electronics:'Electronics'};
+function renderList(){
+ var s=stats(),by=s.byProduct||{};
+ list.innerHTML=products.map(function(it,i){
+  return '<div class="rowitem"><img src="'+(it.photos&&it.photos[0]||'')+'" alt="">'
+  +'<div class="grow"><b>'+it.name+(it.hidden?'<span class="pill red">Hidden</span>':'')+(it.soldout?'<span class="pill gold">Sold out</span>':'')+'</b>'
+  +'<small>'+it.tag+' · '+it.price+' · '+(it.photos?it.photos.length:0)+' photos · '+(by[it.id]||0)+' enquiries</small></div>'
+  +'<div class="actions"><button class="btn btn-line btn-sm" data-act="edit" data-i="'+i+'">Edit</button>'
+  +'<button class="btn btn-line btn-sm" data-act="hide" data-i="'+i+'">'+(it.hidden?'Show':'Hide')+'</button>'
+  +'<button class="btn btn-line btn-sm" data-act="sold" data-i="'+i+'">'+(it.soldout?'In stock':'Sold out')+'</button>'
+  +'<button class="btn btn-line btn-sm" data-act="del" data-i="'+i+'">Delete</button></div></div>';
+ }).join('')||'<p class="sub">No products yet.</p>';
+ list.querySelectorAll('button').forEach(function(b){b.onclick=function(){
+  var i=+b.dataset.i,act=b.dataset.act;
+  if(act==='edit')openForm(products[i]);
+  if(act==='hide'){products[i].hidden=!products[i].hidden;save();renderList();toast(products[i].hidden?'Hidden from site':'Showing on site');}
+  if(act==='sold'){products[i].soldout=!products[i].soldout;save();renderList();}
+  if(act==='del'&&confirm('Delete '+products[i].name+'?')){products.splice(i,1);save();renderList();toast('Deleted');}
+ };});
+}
+function buildDesc(){
+ var name=fName.value.trim(),cat=fCat.value,ticks={};
+ checks.querySelectorAll('input:checked').forEach(function(c){ticks[c.value]=1});
+ var parts=[];
+ if(name)parts.push(name+' available through us, direct from manufacturers in China.');
+ if(ticks.colours)parts.push('Tell us the colour you want — confirm availability with us.');
+ if(ticks.bulk)parts.push('For yourself or for resale, bulk available.');
+ if(ticks.model)parts.push('Confirm model, storage and colour with us.');
+ if(ticks.fit)parts.push('Send us your car model and year so we confirm the right fit.');
+ if(ticks.shipincl)parts.push('Shipping + landing included.');
+ if(ticks.confirmcost)parts.push('Confirm full landed cost with us.');
+ if(cat==='cars'&&!ticks.colours)parts.push('Confirm colour, year and full landed cost with us.');
+ fDesc.value=parts.join(' ');
+ fNote.value=ticks.shipincl?'Shipping + landing included':ticks.confirmcost?'Confirm full landed cost':'Confirm availability + landed cost';
+ preview();
+}
+function preview(){
+ var price=fPrice.value.trim()?('₦'+Number(fPrice.value.replace(/[^\d]/g,'')).toLocaleString('en-NG')):'Ask us';
+ previewEl.innerHTML=(formPhotos[0]?'<img src="'+formPhotos[0]+'">':'')
+  +'<div class="tag">'+TAGS[fCat.value]+'</div><h3>'+(fName.value.trim()||'Product name')+'</h3>'
+  +'<p>'+(fDesc.value.trim()||'Description will show here.')+'</p>'
+  +'<div class="price">'+price+'<small>'+fNote.value+'</small></div>';
+}
+var previewEl=document.getElementById('preview');
+function thumbs(){
+ document.getElementById('thumbs').innerHTML=formPhotos.map(function(src,i){
+  return '<figure><img src="'+src+'">'+(i===0?'<span class="cover">Cover</span>':'')+'<button data-i="'+i+'" aria-label="Remove photo">×</button></figure>';
+ }).join('');
+ document.querySelectorAll('#thumbs button').forEach(function(b){b.onclick=function(){formPhotos.splice(+b.dataset.i,1);thumbs();preview();};});
+}
+function openForm(it){
+ editingId=it?it.id:null;
+ formTitle.textContent=it?'Edit product':'Add product';
+ formPhotos=it&&it.photos?it.photos.slice():[];
+ fCat.value=it?it.cat:'cars';fName.value=it?it.name:'';
+ fPrice.value=it&&it.price!=='Ask us'?it.price.replace(/[^\d]/g,''):'';
+ fDesc.value=it?it.desc:'';fNote.value=it?it.note:'';
+ checks.querySelectorAll('input').forEach(function(c){c.checked=false});
+ thumbs();preview();
+ formCard.classList.remove('hidden');
+ formCard.scrollIntoView({behavior:'smooth'});
+}
+fPhotos.onchange=function(){
+ Array.prototype.forEach.call(fPhotos.files,function(file){
+  var img=new Image(),url=URL.createObjectURL(file);
+  img.onload=function(){
+   var scale=Math.min(1,1000/img.width),c=document.createElement('canvas');
+   c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   formPhotos.push(c.toDataURL('image/jpeg',.82));thumbs();preview();
+   URL.revokeObjectURL(url);
+  };img.src=url;
+ });
+};
+[fName,fPrice,fDesc,fNote].forEach(function(el){el.addEventListener('input',preview);});
+fCat.onchange=buildDesc;
+checks.addEventListener('change',buildDesc);
+fName.addEventListener('change',function(){if(!editingId)buildDesc();});
+addBtn.onclick=function(){openForm(null);};
+cancelBtn.onclick=function(){formCard.classList.add('hidden');};
+saveBtn.onclick=function(){
+ if(!fName.value.trim()){toast('Add a product name first');fName.focus();return;}
+ if(!formPhotos.length){toast('Add at least one photo');return;}
+ var price=fPrice.value.trim()?('₦'+Number(fPrice.value.replace(/[^\d]/g,'')).toLocaleString('en-NG')):'Ask us';
+ var data={cat:fCat.value,tag:TAGS[fCat.value],name:fName.value.trim(),desc:fDesc.value.trim(),price:price,note:fNote.value.trim(),photos:formPhotos.slice()};
+ if(editingId){var i=products.findIndex(function(x){return x.id===editingId});data.id=editingId;data.featured=products[i].featured;data.hidden=products[i].hidden;data.soldout=products[i].soldout;products[i]=data;}
+ else{data.id='p'+Date.now();products.unshift(data);}
+ save();renderList();formCard.classList.add('hidden');
+ toast('Published — open the site to see it');
+};
+resetBtn.onclick=function(){if(confirm('Reset to the original 9 products? Your test changes will clear.')){localStorage.removeItem('elite-products-v1');location.reload();}};
+async function enter(){login.classList.add('hidden');dash.classList.remove('hidden');await seed();renderList();showStats();}
+loginBtn.onclick=function(){
+ if(pw.value===PASS){sessionStorage.setItem('elite-admin','1');enter();}
+ else loginErr.textContent='Wrong password.';
+};
+pw.addEventListener('keydown',function(e){if(e.key==='Enter')loginBtn.click();});
+if(sessionStorage.getItem('elite-admin'))enter();
+</script></body></html>
