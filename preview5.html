@@ -278,6 +278,10 @@ h2{font-size:clamp(36px,5vw,58px)}
 .clip{border-radius:18px;overflow:hidden}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
 .reveal.in{opacity:1;transform:none}
+.divider{overflow:hidden;background:var(--red);color:#fff;padding:12px 0;transform:rotate(-1deg) scale(1.02);margin:6px 0 0;position:relative;z-index:3}
+.divider div{display:flex;gap:42px;white-space:nowrap;font:900 16px "Libre Franklin";text-transform:uppercase;letter-spacing:.05em;animation:mq5 22s linear infinite;width:max-content}
+@keyframes mq5{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.divider div{animation:none}}
 @media(max-width:760px){#grid{grid-template-columns:1fr}.herophoto{height:340px}.herophoto figcaption{white-space:normal;text-align:center;width:calc(100% - 36px)}}
 </style>
 </head>
@@ -304,6 +308,7 @@ h2{font-size:clamp(36px,5vw,58px)}
 <div class="sig"><span class="name">Paul “Chizzy”</span><span class="role">Director, Elite Procurement<br>and Logistics Services</span></div>
 </div>
 </div></div>
+<div class="divider" aria-hidden="true"><div><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span></div></div>
 <section id="director"><div class="wrap director">
 <figure class="flyer">
 <img src="img/5c6a0384a65a17f0.jpg" alt="Elite Procurement and Logistics Services flyer — We carry your trust" width="736" height="736" loading="lazy" decoding="async">
