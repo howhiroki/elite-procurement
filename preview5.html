@@ -822,7 +822,12 @@ stat=function(k,id,extra){
   fetch(SB_URL+'/rest/v1/stats_events',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:k,product_id:id||null,value:extra?extra.v:null,source:k==='views'?src:null}),keepalive:true}).catch(function(){});
  }catch(e){}
 };
-if(sessionStorage.getItem('elite-viewed')&&!sessionStorage.getItem('elite-view-sent')){sessionStorage.setItem('elite-view-sent','1');stat('views');}
+if(sessionStorage.getItem('elite-viewed')&&!sessionStorage.getItem('elite-view-sent')){sessionStorage.setItem('elite-view-sent','1');
+ fetch('https://ipwho.is/').then(function(r){return r.json();}).then(function(d){
+  var loc=d&&d.success?[d.city,d.region,d.country].filter(Boolean).join(', '):null;
+  stat('views',null,loc?{k:'locations',v:loc}:null);
+ }).catch(function(){stat('views');});
+}
 function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 Promise.all([sbGet('categories?select=*&order=sort'),sbGet('products?select=*&order=sort'),sbGet('fk_categories?select=*&order=sort')]).then(function(res){
  var cats=res[0],prods=res[1],fks=res[2];
