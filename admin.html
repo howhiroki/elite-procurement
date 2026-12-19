@@ -104,7 +104,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
    <option value="cars">Cars</option><option value="bikes">Bikes</option>
    <option value="accessories">Car Accessories</option><option value="electronics">Electronics</option>
   </select>
-  <label>Tag (small red label)</label><input id="fTag" placeholder="e.g. Cars · featured">
+  <label style="display:flex;gap:10px;align-items:center;font-weight:800"><input type="checkbox" id="fFeatured" style="width:auto"> Featured product</label>
   <label>Product name</label><input id="fName" placeholder="e.g. Toyota Corolla 2020">
   <label>Price (₦) — leave empty for “Ask us”</label><input id="fPrice" inputmode="numeric" placeholder="e.g. 15000000">
   <label>Quick details (tick what applies)</label>
@@ -284,7 +284,7 @@ function openForm(it){
  formTitle.textContent=it?'Edit product':'Add product';
  formPhotos=it&&it.photos?it.photos.slice():[];
  renderCats();
- fCat.value=it?it.cat:(categories[0]?categories[0].id:'cars');fName.value=it?it.name:'';fTag.value=it?(it.tag||''):'';
+ fCat.value=it?it.cat:(categories[0]?categories[0].id:'cars');fName.value=it?it.name:'';fFeatured.checked=!!(it&&it.tag&&it.tag.indexOf('featured')>=0);
  fPrice.value=it&&it.price!=='Ask us'?Number(it.price.replace(/[^\d]/g,'')).toLocaleString('en-NG'):'';
  fDesc.value=it?(it.description||''):'';fNote.value=it?(it.note||''):'';
  checks.querySelectorAll('input').forEach(function(c){c.checked=false;});
@@ -303,9 +303,9 @@ function readPhotos(files,arr,render){
  });
 }
 fPhotos.onchange=function(){readPhotos(fPhotos.files,formPhotos,function(){thumbs();preview();});};
-[fName,fDesc,fNote].forEach(function(el){el.addEventListener('input',preview);});
+[fName,fDesc,fNote,fFeatured].forEach(function(el){el.addEventListener('input',preview);});
 fPrice.addEventListener('input',function(){var d=fPrice.value.replace(/[^\d]/g,'');fPrice.value=d?Number(d).toLocaleString('en-NG'):'';preview();});
-fCat.onchange=function(){if(!fTag.value.trim())fTag.value=catName(fCat.value);buildDesc();};
+fCat.onchange=buildDesc;
 checks.addEventListener('change',function(e){
  if(e.target.value==='shipincl'&&e.target.checked)checks.querySelector('input[value="confirmcost"]').checked=false;
  if(e.target.value==='confirmcost'&&e.target.checked)checks.querySelector('input[value="shipincl"]').checked=false;
@@ -321,7 +321,7 @@ saveBtn.onclick=async function(){
  try{
   var photos=await uploadPhotos(formPhotos);
   var price=fPrice.value.trim()?('\u20A6'+Number(fPrice.value.replace(/[^\d]/g,'')).toLocaleString('en-NG')):'Ask us';
-  var data={cat:fCat.value,tag:fTag.value.trim()||catName(fCat.value),name:fName.value.trim(),description:fDesc.value.trim(),price:price,note:fNote.value.trim(),photos:photos,updated_at:new Date().toISOString()};
+  var data={cat:fCat.value,tag:fFeatured.checked?'featured':'',name:fName.value.trim(),description:fDesc.value.trim(),price:price,note:fNote.value.trim(),photos:photos,updated_at:new Date().toISOString()};
   if(editingId)await api('products?id=eq.'+encodeURIComponent(editingId),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(data)});
   else{data.id=slug(fName.value)+'-'+Date.now().toString(36);data.sort=products.length;await api('products',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(data)});}
   await loadAll();formCard.classList.add('hidden');toast('Published live \u2014 open the site to see it');

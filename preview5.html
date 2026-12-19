@@ -825,7 +825,7 @@ stat=function(k,id,extra){
 function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 Promise.all([sbGet('categories?select=*&order=sort'),sbGet('products?select=*&order=sort'),sbGet('fk_categories?select=*&order=sort')]).then(function(res){
  var cats=res[0],prods=res[1],fks=res[2];
- if(cats.length){
+ if(cats.length){window.CATNAMES={};cats.forEach(function(c){CATNAMES[c.id]=c.name;});
   var filters=document.getElementById('filters'),search=document.getElementById('search');
   Array.prototype.forEach.call(filters.querySelectorAll('.chip'),function(c){c.remove();});
   var mk=function(f,label){var b=document.createElement('button');b.className='chip'+(filter===f?' on':'');b.setAttribute('data-f',f);b.textContent=label;b.onclick=function(){setFilter(f);};filters.insertBefore(b,search);};
