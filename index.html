@@ -682,6 +682,7 @@ function quoteText(){
 function quote(){var t=quoteText();document.getElementById('qsummary').textContent=t;document.getElementById('qsend').href=waLink(t);}
 ['qname','qitem','qcat','qqty','qship','qcity','qnote'].forEach(function(id){document.getElementById(id).addEventListener('input',quote);});
 quote();
+document.getElementById('qsend').onclick=function(e){if(!document.getElementById('qitem').value.trim()){e.preventDefault();toast('Tell us the item you need first.');document.getElementById('qitem').focus();}};
 document.getElementById('qcopy').onclick=function(){
  var done=function(){document.getElementById('qcopied').textContent='Copied — paste it into WhatsApp (+234 806 349 2165).';};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(quoteText()).then(done,done);else done();
