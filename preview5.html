@@ -818,5 +818,20 @@ f.innerHTML='<div class="footc"><div class="flabel">Contact us</div><h3>Talk to 
 +'<a href="tel:+8618406502681">China line · 18406502681</a>'
 +'</div><div class="fine">Elite Procurement and Logistics Services · China to Nigeria · Open 24 hours</div></div>';
 </script>
+
+<style>
+.footc .flabel{display:none}
+.footc .frow{display:block}
+.footc a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;max-width:520px;margin:0 auto;padding:16px 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:17px}
+.footc a span:first-child{font:800 12.5px Manrope;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.footc a:hover{color:var(--red)}
+.footc a:hover span:first-child{color:var(--red)}
+</style>
+<script>
+document.querySelectorAll('.footc a').forEach(function(a){
+ var parts=a.textContent.split('·');
+ a.innerHTML='<span>'+parts[0].trim()+'</span><span>'+parts[1].trim()+'</span>';
+});
+</script>
 </body>
 </html>
