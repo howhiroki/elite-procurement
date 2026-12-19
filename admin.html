@@ -132,6 +132,7 @@ var SB_KEY='sb_publishable_XJyyoHz7MTiiLbpgqLelVQ_bVZa4VOv';
 var session=null;try{session=JSON.parse(localStorage.getItem('elite-session')||'null');}catch(e){}
 var products=[],categories=[],fkCats=[],editingId=null,formPhotos=[],fkEditing=null,fkFormPhotos=[],statEvents=[];
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},3800);}
+function toastUndo(t,fn){var e=document.getElementById('toast');e.innerHTML='';e.appendChild(document.createTextNode(t+' '));var b=document.createElement('button');b.textContent='Undo';b.style.cssText='background:#fff;color:#111;border:0;border-radius:999px;padding:4px 14px;font-weight:900;cursor:pointer';b.onclick=async function(){e.style.display='none';try{await fn();await loadAll();toast('Restored');}catch(err){toast('Restore failed: '+err.message);}};e.appendChild(b);e.style.display='block';setTimeout(function(){e.style.display='none';},12000);}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('cat'+Date.now());}
 async function api(path,opts){
@@ -187,7 +188,7 @@ function renderCats(){
  catList.querySelectorAll('[data-catdel]').forEach(function(b){b.onclick=async function(){
   if(products.some(function(p){return p.cat===b.dataset.catdel})){toast('Move or delete its products first');return;}
   if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},3000);return;}
-  await api('categories?id=eq.'+encodeURIComponent(b.dataset.catdel),{method:'DELETE'});await loadAll();toast('Category deleted');
+  var snap=categories.filter(function(x){return x.id===b.dataset.catdel;})[0];await api('categories?id=eq.'+encodeURIComponent(b.dataset.catdel),{method:'DELETE'});await loadAll();toastUndo('Category deleted.',function(){return api('categories',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(snap)});});
  };});
 }
 addCatBtn.onclick=function(){newCatName.focus();newCatName.scrollIntoView({behavior:'smooth',block:'center'});};
@@ -233,7 +234,7 @@ function renderList(){
    if(act==='edit')openForm(it);
    if(act==='hide'){await api('products?id=eq.'+encodeURIComponent(it.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({hidden:!it.hidden})});await loadAll();toast(it.hidden?'Showing on site':'Hidden from site');}
    if(act==='sold'){await api('products?id=eq.'+encodeURIComponent(it.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({soldout:!it.soldout})});await loadAll();}
-   if(act==='del'){if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},3000);return;}await api('products?id=eq.'+encodeURIComponent(it.id),{method:'DELETE'});await loadAll();toast('Deleted');}
+   if(act==='del'){if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},3000);return;}var snap=Object.assign({},it);await api('products?id=eq.'+encodeURIComponent(it.id),{method:'DELETE'});await loadAll();toastUndo('Deleted '+it.name+'.',function(){return api('products',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(snap)});});}
   }catch(e){toast('Failed: '+e.message);}
  };});
 }
@@ -338,7 +339,7 @@ function renderFk(){
  };});
  fkList.querySelectorAll('[data-fkdel]').forEach(function(b){b.onclick=async function(){
   if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},3000);return;}
-  await api('fk_categories?id=eq.'+encodeURIComponent(b.dataset.fkdel),{method:'DELETE'});await loadAll();toast('Deleted');
+  var snap=fkCats.filter(function(x){return x.id===b.dataset.fkdel;})[0];await api('fk_categories?id=eq.'+encodeURIComponent(b.dataset.fkdel),{method:'DELETE'});await loadAll();toastUndo('Deleted '+snap.name+'.',function(){return api('fk_categories',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(snap)});});
  };});
 }
 function fkThumbsRender(){
