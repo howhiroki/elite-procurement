@@ -254,7 +254,7 @@ function buildDesc(){
  var lines=[];
  var openers={cars:'Direct from manufacturers in China.',bikes:'Sourced direct from manufacturers in China.',accessories:'Quality parts, sourced direct from China.',electronics:'Sourced direct from manufacturers in China.'};
  lines.push(openers[cat]||'Available through us, direct from manufacturers in China.');
- if(ticks.colours)lines.push('Tell us the colour you want \u2014 confirm availability with us.');
+ if(ticks.colours&&!ticks.model)lines.push('Tell us the colour you want \u2014 confirm availability with us.');
  if(ticks.bulk)lines.push('For yourself or for resale, bulk available.');
  if(ticks.model)lines.push('Confirm model, storage and colour with us.');
  if(ticks.fit)lines.push('Send us your car model and year so we confirm the right fit.');
@@ -262,7 +262,7 @@ function buildDesc(){
  else if(ticks.confirmcost)lines.push('Confirm full landed cost with us.');
  if(cat==='cars'&&!ticks.colours&&!ticks.confirmcost)lines.push('Confirm colour, year and full landed cost with us.');
  fDesc.value=lines.join('\n');
- fNote.value=ticks.shipincl?'Shipping + landing included':ticks.confirmcost?'Confirm full landed cost':'Confirm availability + landed cost';
+ fNote.value=ticks.shipincl?'Shipping + landing included in price':ticks.confirmcost?'Landed cost confirmed on WhatsApp':'Availability confirmed on WhatsApp';
  preview();
 }
 var previewEl=document.getElementById('preview');
