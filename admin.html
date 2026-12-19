@@ -73,6 +73,22 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
  <div class="card"><h2 style="margin:0 0 6px;font-family:'Libre Franklin'">Fashion King</h2>
  <p class="sub" style="margin:0 0 8px">Edit name/description or hide a category. Photo management comes with the real backend.</p>
  <div id="fkList"></div></div>
+
+ <div class="card hidden" id="fkFormCard">
+  <h2 style="margin:0;font-family:'Libre Franklin'" id="fkFormTitle">Edit Fashion King</h2>
+  <label>Photos</label>
+  <input id="fkPhotosInput" type="file" accept="image/*" multiple>
+  <div class="thumbs" id="fkThumbs"></div>
+  <p class="sub" style="margin:6px 0 0">First photo is the cover. Tap × to remove.</p>
+  <label>Category name</label><input id="fkName">
+  <label>Description</label><textarea id="fkDesc" rows="3"></textarea>
+  <h3 style="font-family:'Libre Franklin'">Preview</h3>
+  <div class="preview" id="fkPreview"></div>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0">
+   <button class="btn btn-wa" id="fkSaveBtn">Publish</button>
+   <button class="btn btn-line" id="fkCancelBtn">Cancel</button>
+  </p>
+ </div>
  <div class="card hidden" id="formCard">
   <h2 style="margin:0;font-family:'Libre Franklin'" id="formTitle">Add product</h2>
   <label>Photos</label>
@@ -246,13 +262,48 @@ function renderFk(){
   +'<button class="btn btn-line btn-sm" data-fkhide="'+f[0]+'">'+(cur.hidden?'Show':'Hide')+'</button></div></div>';
  }).join('');
  fkList.querySelectorAll('[data-fkhide]').forEach(function(b){b.onclick=function(){var d=fkData();d[b.dataset.fkhide]=d[b.dataset.fkhide]||{};d[b.dataset.fkhide].hidden=!d[b.dataset.fkhide].hidden;localStorage.setItem('elite-fk-v1',JSON.stringify(d));renderFk();};});
- fkList.querySelectorAll('[data-fkedit]').forEach(function(b){b.onclick=function(){
-  var f=FK.filter(function(x){return x[0]===b.dataset.fkedit})[0],d=fkData(),cur=d[f[0]]||{};
-  var name=prompt('Category name',cur.name||f[2]);if(name===null)return;
-  var desc=prompt('Description',cur.desc||f[3]);if(desc===null)return;
-  d[f[0]]={name:name,desc:desc,hidden:cur.hidden};localStorage.setItem('elite-fk-v1',JSON.stringify(d));renderFk();toast('Fashion King updated');
- };});
+ fkList.querySelectorAll('[data-fkedit]').forEach(function(b){b.onclick=function(){openFkForm(b.dataset.fkedit);};});
 }
+
+var fkEditing=null,fkFormPhotos=[];
+function fkThumbsRender(){
+ fkThumbs.innerHTML=fkFormPhotos.map(function(src,i){return '<figure><img src="'+src+'">'+(i===0?'<span class="cover">Cover</span>':'')+'<button data-i="'+i+'">×</button></figure>';}).join('');
+ fkThumbs.querySelectorAll('button').forEach(function(b){b.onclick=function(){fkFormPhotos.splice(+b.dataset.i,1);fkThumbsRender();fkPreviewRender();};});
+}
+function fkPreviewRender(){
+ fkPreview.innerHTML=(fkFormPhotos[0]?'<img src="'+fkFormPhotos[0]+'">':'')+'<div class="tag">Fashion King</div><h3>'+(fkName.value.trim()||'Category name')+'</h3><p>'+(fkDesc.value.trim()||'Description will show here.')+'</p><div class="price">Ask us<small>Price confirmed on WhatsApp</small></div>';
+}
+async function openFkForm(key){
+ fkEditing=key;
+ var f=FK.filter(function(x){return x[0]===key})[0],cur=fkData()[key]||{};
+ fkFormTitle.textContent='Edit '+f[2];
+ fkName.value=cur.name||f[2];fkDesc.value=cur.desc||f[3];
+ if(cur.photos&&cur.photos.length){fkFormPhotos=cur.photos.slice();}
+ else{
+  fkFormPhotos=[];
+  try{var html=await (await fetch('index.html')).text();var m=html.match(new RegExp(key+":\\[([\\s\\S]*?)\\]"));if(m)fkFormPhotos=eval('['+m[1]+']');}catch(e){}
+  if(!fkFormPhotos.length)fkFormPhotos=[f[1]];
+ }
+ fkThumbsRender();fkPreviewRender();
+ fkFormCard.classList.remove('hidden');fkFormCard.scrollIntoView({behavior:'smooth'});
+}
+fkPhotosInput.onchange=function(){
+ Array.prototype.forEach.call(fkPhotosInput.files,function(file){
+  var img=new Image(),url=URL.createObjectURL(file);
+  img.onload=function(){var scale=Math.min(1,1000/img.width),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);fkFormPhotos.push(c.toDataURL('image/jpeg',.82));fkThumbsRender();fkPreviewRender();URL.revokeObjectURL(url);};
+  img.src=url;
+ });
+};
+[fkName,fkDesc].forEach(function(el){el.addEventListener('input',fkPreviewRender);});
+fkCancelBtn.onclick=function(){fkFormCard.classList.add('hidden');};
+fkSaveBtn.onclick=function(){
+ if(!fkName.value.trim()){toast('Add a category name first');return;}
+ if(!fkFormPhotos.length){toast('Add at least one photo');return;}
+ var d=fkData(),cur=d[fkEditing]||{};
+ d[fkEditing]={name:fkName.value.trim(),desc:fkDesc.value.trim(),photos:fkFormPhotos.slice(),hidden:cur.hidden};
+ localStorage.setItem('elite-fk-v1',JSON.stringify(d));
+ renderFk();fkFormCard.classList.add('hidden');toast('Fashion King published — open the site to see it');
+};
 async function enter(){login.classList.add('hidden');dash.classList.remove('hidden');await seed();renderList();renderFk();showStats();}
 loginBtn.onclick=function(){
  if(pw.value===PASS){sessionStorage.setItem('elite-admin','1');enter();}
