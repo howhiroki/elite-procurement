@@ -637,7 +637,7 @@ var galCur=null,galPos=0;
 function galShow(){var it=galCur;document.getElementById('galImg').src=it.photos[galPos];document.getElementById('galImg').alt=it.name+' — photo '+(galPos+1)+' of '+it.photos.length;document.getElementById('galCap').textContent=it.name+' · '+(galPos+1)+' / '+it.photos.length;var nx=new Image();nx.src=it.photos[(galPos+1)%it.photos.length];}
 function openGal(it){galCur=it;galPos=galIdx[it.id]||0;it.photos.forEach(function(src){var im=new Image();im.src=src;});galShow();document.getElementById('galbox').className='open';document.body.style.overflow='hidden';document.getElementById('galClose').focus();}
 function closeGal(){document.getElementById('galbox').className='';document.body.style.overflow='';}
-function galStep(d){galPos=(galPos+d+galCur.photos.length)%galCur.photos.length;if(galCur.id){galIdx[galCur.id]=galPos;}galShow();if(galCur.id)render();}
+function galStep(d){galPos=(galPos+d+galCur.photos.length)%galCur.photos.length;if(galCur.id){galIdx[galCur.id]=galPos;}if(galCur.sync)galCur.sync(galPos);galShow();if(galCur.id)render();}
 document.getElementById('galClose').onclick=closeGal;
 document.getElementById('galPrev').onclick=function(){galStep(-1);};
 document.getElementById('galNext').onclick=function(){galStep(1);};
@@ -775,7 +775,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.fk-gallery'),function(b
  var img=box.querySelector('img'),count=box.querySelector('.gcount');
  function show(d){idx=(idx+d+photos.length)%photos.length;img.src=photos[idx];img.alt=name+' \u2014 photo '+(idx+1)+' of '+photos.length;count.textContent=(idx+1)+' / '+photos.length+' photos';var n=new Image();n.src=photos[(idx+1)%photos.length];}
  Array.prototype.forEach.call(box.querySelectorAll('.gbtn'),function(btn){btn.onclick=function(){show(parseInt(btn.getAttribute('data-dir'),10));};});
- img.onclick=function(){openGal({name:name,photos:photos});galPos=idx;galShow();};
+ img.onclick=function(){openGal({name:name,photos:photos,sync:function(pos){idx=pos;img.src=photos[idx];img.alt=name+' \u2014 photo '+(idx+1)+' of '+photos.length;count.textContent=(idx+1)+' / '+photos.length+' photos';}});galPos=idx;galShow();};
  var tx=null;
  box.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
  box.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>42)show(dx<0?1:-1);tx=null;},{passive:true});
