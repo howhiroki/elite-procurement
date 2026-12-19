@@ -8,11 +8,10 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/e94f3fdc33c7b424.jpg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#141210;--paper:#fdfcfa;--surface:#fff;--surface2:#f6f3ec;--lead:#33302a;--coal:#141210;--red:#c8102e;--red-d:#8f0b20;--gold:#e8a317;--wa:#128c4a;--blue:#1d4e89;--mut:#6b655c;--line:#e7e1d8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}
 body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
 h1,h2,h3{font-family:"Libre Franklin",sans-serif;line-height:1.02;margin:0;letter-spacing:-.015em}
 a{color:inherit}img{display:block;max-width:100%}
@@ -155,7 +154,7 @@ footer.site .brandline span{color:var(--red)}
 .fab{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .fab button,.fab a{border:0;cursor:pointer;border-radius:999px;padding:14px 20px;font:900 15px Manrope;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.28);min-height:50px;display:inline-flex;align-items:center}
 #askBtn{background:var(--surface);color:var(--ink);border:1.5px solid var(--ink)}
-.fab .wa{background:var(--wa);color:#fff}
+.fab a.wa{min-height:58px}.fab .wa{background:var(--wa);color:#fff;width:58px;height:58px;border-radius:50%;flex-direction:column;gap:0;padding:7px 0 5px;font-size:9.5px;font-weight:900;letter-spacing:.04em;line-height:1}
 #chat{position:fixed;right:16px;bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:61;width:min(380px,calc(100vw - 32px));background:var(--surface);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;display:none;flex-direction:column;max-height:min(560px,72vh)}
 #chat.open{display:flex}
 #chat .head{background:var(--coal);color:#fff;padding:14px 18px;display:flex;align-items:center}
@@ -235,6 +234,107 @@ nav a.fk-link{color:var(--blue)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+
+<style>
+/* design preview 5 — structural: giant brand hero, grid catalog click-to-open */
+:root{--ink:#141210;--paper:#f4f1ea;--surface:#fff;--surface2:#ece7db;--lead:#3a362e;--coal:#141210;--red:#c8102e;--red-d:#8f0b20;--gold:#e8a317;--mut:#6f6a5e;--line:#ddd5c4;--wa:#128c4a}
+body{background:var(--paper)}
+.topbar{background:var(--coal)}
+.masthead{border:0;position:sticky;top:0;z-index:50;background:rgba(244,241,234,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.masthead .wrap{padding-top:14px;padding-bottom:12px}
+.brand{font-size:19px}.brand small{display:none}
+nav a{border-radius:999px}nav a:hover{background:#fff;color:var(--red)}
+.hero{border:0;overflow:hidden}
+.heroin{display:block}
+.herotext{padding:54px 22px 8px;max-width:1160px;margin:0 auto;text-align:center}
+.route{font-size:20px}
+.hero h1{font-size:clamp(64px,12.5vw,168px);line-height:.92}
+.hero h1 .trust{color:var(--red)}
+.hero .lead{margin:22px auto 26px;max-width:640px}
+.herocta{justify-content:center}
+.sig{justify-content:center;border:0;margin-top:26px;padding-top:0}
+.herophoto{position:relative;min-height:0;height:min(62vh,560px);margin:34px 0 0}
+.herophoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.herophoto figcaption{left:50%;transform:translateX(-50%);right:auto;white-space:nowrap}
+.stamp{display:none}
+section{padding:78px 0}
+.label{color:var(--red-d)}
+h2{font-size:clamp(36px,5vw,58px)}
+#catalog{background:var(--surface);border-block:1px solid var(--line)}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.item{display:block;border:1px solid var(--line);border-radius:20px;padding:18px;background:#fff;transition:box-shadow .2s,transform .2s}
+.item:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(20,18,16,.12)}
+.item .gallery{aspect-ratio:16/10}
+.item h3{font-size:25px;margin-top:16px}
+.item .tag{color:var(--red-d)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.flyer{border-radius:16px}
+.step .n{border-color:var(--red);color:var(--red)}
+.clip{border-radius:18px;overflow:hidden}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+.reveal.in{opacity:1;transform:none}
+.divider{overflow:hidden;background:var(--red);color:#fff;padding:12px 0;transform:rotate(-1deg) scale(1.02);margin:6px 0 0;position:relative;z-index:3}
+.divider div{display:flex;gap:42px;white-space:nowrap;font:900 16px "Libre Franklin";text-transform:uppercase;letter-spacing:.05em;animation:mq5 22s linear infinite;width:max-content}
+@keyframes mq5{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.divider div{animation:none}}
+
+footer.site{padding:92px 0 118px;text-align:center}
+footer.site .talk{font-family:"Libre Franklin";font-weight:800;font-size:20px;color:#fff;margin:0 0 26px}
+.foot-contacts{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap}
+.foot-contacts a{display:flex;flex-direction:column;gap:3px;padding:4px 34px;text-decoration:none}
+.foot-contacts a+a{border-left:1px solid #37322a}
+.foot-contacts small{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8f887a}
+.foot-contacts b{font-size:17px;color:#f3efe7}
+.foot-contacts a:hover b{color:var(--gold)}
+footer.site .rights{margin:38px 0 0;font-size:13px;color:#7d7769}
+@media(max-width:640px){.foot-contacts{flex-direction:column;gap:18px}.foot-contacts a{padding:0}.foot-contacts a+a{border-left:0}}
+
+.topbar a{transition:color .18s ease}
+.topbar a:hover,.topbar a:active{color:var(--gold)}
+.fk-foot a{transition:color .18s ease;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(236,217,160,.4)}
+.fk-foot a:hover,.fk-foot a:active{color:#fff;text-decoration-color:#fff}
+.regtap img{transition:transform .2s ease,box-shadow .2s ease}
+.regtap:hover img,.regtap:active img{transform:translateY(-2px);box-shadow:0 20px 42px rgba(20,18,16,.16)}
+.search,input,select,textarea{transition:border-color .18s ease}
+.search:hover{border-color:var(--mut)}
+#quote input:hover,#quote select:hover,#quote textarea:hover{border-color:#57503f}
+.search:focus{border-color:var(--ink);outline:none}
+#quote input:focus,#quote select:focus,#quote textarea:focus{border-color:var(--gold);outline:none}
+@media(prefers-reduced-motion:reduce){.regtap img{transition:none}.regtap:hover img{transform:none}}
+/* subtle life on clickable things */
+nav a{border-radius:0;position:relative}
+nav a:hover{background:transparent;color:var(--red)}
+nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+nav a:hover::after{transform:scaleX(1)}
+nav a.fk-link:hover{color:var(--blue)}
+nav a.fk-link::after{background:var(--blue)}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(20,18,16,.16)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.chip{transition:border-color .18s ease,background .18s ease,color .18s ease}
+.chip:hover{border-color:var(--ink)}
+.gbtn{transition:background .18s ease,transform .18s ease}
+.gbtn:hover{transform:translateY(-50%) scale(1.07)}
+.ledger .arr{transition:transform .2s ease}
+.ledger a:hover .arr{transform:translateX(4px)}
+.foot-contacts b{transition:color .18s ease}
+.fab a,.fab button{transition:transform .18s ease,box-shadow .18s ease}
+.fab a:hover,.fab button:hover{transform:translateY(-2px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn,.chip,.gbtn,.ledger .arr,.fab a,.fab button,nav a::after{transition:none}.btn:hover,.fab a:hover,.fab button:hover{transform:none}}
+
+.item .tag{margin-top:16px}
+.gallery img.galimg,.fk-gallery img{cursor:zoom-in}
+#galbox{position:fixed;inset:0;z-index:110;background:rgba(15,13,11,.94);display:none;align-items:center;justify-content:center;padding:20px}
+#galbox.open{display:flex}
+#galbox img{max-width:min(1100px,100%);max-height:calc(100dvh - 110px);width:auto;height:auto;object-fit:contain;border-radius:6px}
+#galbox .gclose{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(20,18,16,.75);color:#fff;font-size:26px;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+#galbox .gnav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:0;background:rgba(20,18,16,.72);color:#fff;font-size:28px;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+#galbox .gnav:hover,#galbox .gclose:hover{background:var(--red)}
+#galPrev{left:14px}#galNext{right:14px}
+#galCap{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));color:#f3efe7;font:800 14px Manrope;background:rgba(20,18,16,.8);padding:8px 16px;border-radius:999px;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){#grid{grid-template-columns:1fr}.herophoto{height:340px}.herophoto figcaption{white-space:normal;text-align:center;width:calc(100% - 36px)}}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
@@ -256,14 +356,9 @@ nav a.fk-link{color:var(--blue)}
 <a class="btn btn-wa" href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20saw%20your%20website.%20I%20want%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Chat with us on WhatsApp</a>
 <a class="btn btn-line" href="#catalog">See what's available</a>
 </div>
-<div class="sig"><span class="name">Paul “Chizzy”</span><span class="role">Director, Elite Procurement<br>and Logistics Services</span></div>
 </div>
-<figure class="herophoto">
-<img src="img/e94f3fdc33c7b424.jpg" alt="Our sealed packages stacked on pallets and loading onto a truck in China" width="967" height="1280" fetchpriority="high" decoding="async">
-<div class="stamp">China to Nigeria · Doorstep</div>
-<figcaption>Loading in China — on the way to your doorstep in Nigeria.</figcaption>
-</figure>
 </div></div>
+<div class="divider" aria-hidden="true"><div><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span></div></div>
 <section id="director"><div class="wrap director">
 <figure class="flyer">
 <img src="img/5c6a0384a65a17f0.jpg" alt="Elite Procurement and Logistics Services flyer — We carry your trust" width="736" height="736" loading="lazy" decoding="async">
@@ -271,7 +366,7 @@ nav a.fk-link{color:var(--blue)}
 <div class="body">
 <div class="label">About us</div>
 <h2>You deal with us directly.</h2>
-<p>We are led by our Director, <b>Paul “Chizzy”</b>. You send us what you need, we source it in China, and we follow your order until it reaches your door in Nigeria.</p>
+<p>You send us what you need, we source it in China, and we follow your order until it reaches your door in Nigeria.</p>
 <p>We carry your trust. When your money and your goods are on the other side of the world, we handle your order with care from the manufacturer to your doorstep.</p>
 <p class="statement">At Elite Procurement and Logistics Services, we deal directly with the company manufacturers of any product our customers request. No third parties, no middle men.</p>
 <a class="btn btn-red" href="#quote">Send us what you need</a>
@@ -448,27 +543,29 @@ nav a.fk-link{color:var(--blue)}
 </div>
 </div>
 </div></section>
-<footer class="site"><div class="wrap cols">
-<div>
-<div class="brandline"><span>ELITE</span> PROCUREMENT AND LOGISTICS SERVICES</div>
-<p>We import and export between China 🇨🇳 and Nigeria 🇳🇬, direct from manufacturers, with no middle men. Our Director is Paul “Chizzy”. We are open 24 hours.</p>
-<p style="font-family:Newsreader,serif;font-style:italic;font-size:17px;color:#f3efe7">We deliver your package to your doorstep in Nigeria.</p>
+<footer class="site"><div class="wrap">
+<p class="talk">Talk to us directly.</p>
+<div class="foot-contacts">
+<a href="tel:+2348063492165"><small>Call</small><b>+234 806 349 2165</b></a>
+<a href="tel:+8618406502681"><small>China line</small><b>18406502681</b></a>
 </div>
-<div><h3>Contact us</h3>
-<a href="https://wa.me/2348063492165" target="_blank" rel="noopener">WhatsApp: +234 806 349 2165</a><br>
-<a href="tel:+2348063492165">Call: +234 806 349 2165</a><br>
-<a href="tel:+8618406502681">China line: 18406502681</a></div>
-<div><h3>Explore</h3>
-<a href="#director">About us</a><br><a href="#catalog">Available now</a><br><a href="#fashion">Fashion King</a><br><a href="#how">How it works</a><br><a href="#quote">Get a quote</a><br></div>
+<p class="rights">© 2026 Elite Procurement and Logistics Services. All rights reserved.</p>
 </div></footer>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Our registration letter, full size">
 <img id="lightboxImg" loading="lazy" src="img/2d2714d30e89c7de.jpg" alt="Our registration letter for Elite Procurement and Logistics Services" decoding="async">
 <button id="lightboxClose" type="button" aria-label="Close full-size letter">&times;</button>
 </div>
+<div id="galbox" role="dialog" aria-modal="true" aria-label="Product photo, full size">
+<img id="galImg" alt="">
+<button class="gnav" id="galPrev" type="button" aria-label="Previous photo">&#8249;</button>
+<button class="gnav" id="galNext" type="button" aria-label="Next photo">&#8250;</button>
+<button class="gclose" id="galClose" type="button" aria-label="Close full-size photo">&times;</button>
+<div id="galCap"></div>
+</div>
 <div id="toast" role="status"></div>
 <div id="tray"><b id="traytext"></b><button class="btn btn-wa btn-sm" id="traysend">Send enquiry</button><button class="btn btn-sm" id="trayclear" style="background:transparent;color:#fff;border:1.5px solid #6b655c">Clear</button></div>
 <div class="fab">
-<a class="wa" href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20saw%20your%20website.%20I%20want%20to%20make%20an%20enquiry." target="_blank" rel="noopener">WhatsApp us</a>
+<a class="wa" href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20saw%20your%20website.%20I%20want%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128c4a" transform="translate(5.6 5.6) scale(.53)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Chat</a>
 </div>
 <script>
 var WA='2348063492165';
@@ -506,7 +603,7 @@ function render(){
   }else{
    photo='<img loading="lazy" decoding="async" src="'+it.img+'" alt="'+it.alt+'">';
   }
-  html+='<article class="item'+(it.featured?' featured':'')+'">'+photo+'<div><div class="tag">'+it.tag+'</div><h3>'+it.name+'</h3><p>'+it.desc+'</p><div class="price">'+it.price+'<small>'+it.note+'</small></div><div class="row"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+enq+'">Enquire on WhatsApp</a><button class="btn addbtn btn-sm'+(picked[it.id]?' added':'')+'" data-add="'+it.id+'">'+(picked[it.id]?'✓ Added':'+ Add to enquiry')+'</button></div></div></article>';
+  html+='<article class="item'+(it.featured?' featured':'')+'" data-item="'+it.id+'">'+photo+'<div><div class="tag">'+it.tag+'</div><h3>'+it.name+'</h3><p>'+it.desc+'</p><div class="price">'+it.price+'<small>'+it.note+'</small></div><div class="row"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+enq+'">Enquire on WhatsApp</a><button class="btn addbtn btn-sm'+(picked[it.id]?' added':'')+'" data-add="'+it.id+'">'+(picked[it.id]?'✓ Added':'+ Add to enquiry')+'</button></div></div></article>';
  });
  grid.innerHTML=html;
  document.getElementById('noresult').style.display=shown?'none':'block';
@@ -527,6 +624,7 @@ function render(){
     var nx=new Image();nx.src=gal.photos[(galIdx[gal.id]+1)%gal.photos.length];
    };
   });
+  gimg.onclick=function(e){e.stopPropagation();openGal(gal);};
  });
 }
 function setFilter(f){
@@ -534,6 +632,18 @@ function setFilter(f){
  Array.prototype.forEach.call(document.querySelectorAll('#filters .chip'),function(x){x.classList.toggle('on',x.getAttribute('data-f')===f);});
  render();
 }
+
+var galCur=null,galPos=0;
+function galShow(){var it=galCur;document.getElementById('galImg').src=it.photos[galPos];document.getElementById('galImg').alt=it.name+' — photo '+(galPos+1)+' of '+it.photos.length;document.getElementById('galCap').textContent=it.name+' · '+(galPos+1)+' / '+it.photos.length;var nx=new Image();nx.src=it.photos[(galPos+1)%it.photos.length];}
+function openGal(it){galCur=it;galPos=galIdx[it.id]||0;it.photos.forEach(function(src){var im=new Image();im.src=src;});galShow();document.getElementById('galbox').className='open';document.body.style.overflow='hidden';document.getElementById('galClose').focus();}
+function closeGal(){document.getElementById('galbox').className='';document.body.style.overflow='';}
+function galStep(d){galPos=(galPos+d+galCur.photos.length)%galCur.photos.length;if(galCur.id){galIdx[galCur.id]=galPos;}if(galCur.sync)galCur.sync(galPos);galShow();if(galCur.id)render();}
+document.getElementById('galClose').onclick=closeGal;
+document.getElementById('galPrev').onclick=function(){galStep(-1);};
+document.getElementById('galNext').onclick=function(){galStep(1);};
+document.getElementById('galbox').addEventListener('click',function(e){if(e.target===this)closeGal();});
+document.addEventListener('keydown',function(e){if(document.getElementById('galbox').className!=='open')return;if(e.key==='Escape')closeGal();if(e.key==='ArrowLeft')galStep(-1);if(e.key==='ArrowRight')galStep(1);});
+(function(){var tx=null,box=document.getElementById('galbox');box.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});box.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>42)galStep(dx<0?1:-1);tx=null;},{passive:true});})();
 function tray(){
  var n=Object.keys(picked).length,t=document.getElementById('tray');
  t.className=n?'show':'';
@@ -665,6 +775,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.fk-gallery'),function(b
  var img=box.querySelector('img'),count=box.querySelector('.gcount');
  function show(d){idx=(idx+d+photos.length)%photos.length;img.src=photos[idx];img.alt=name+' \u2014 photo '+(idx+1)+' of '+photos.length;count.textContent=(idx+1)+' / '+photos.length+' photos';var n=new Image();n.src=photos[(idx+1)%photos.length];}
  Array.prototype.forEach.call(box.querySelectorAll('.gbtn'),function(btn){btn.onclick=function(){show(parseInt(btn.getAttribute('data-dir'),10));};});
+ img.onclick=function(){openGal({name:name,photos:photos,sync:function(pos){idx=pos;img.src=photos[idx];img.alt=name+' \u2014 photo '+(idx+1)+' of '+photos.length;count.textContent=(idx+1)+' / '+photos.length+' photos';}});galPos=idx;galShow();};
  var tx=null;
  box.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
  box.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>42)show(dx<0?1:-1);tx=null;},{passive:true});
@@ -680,6 +791,12 @@ Array.prototype.forEach.call(document.querySelectorAll('.clip'),function(box){
   if(p&&p.catch)p.catch(function(){box.classList.remove('playing');v.controls=false;});
  };
 });
+</script>
+
+<script>
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.06});
+document.querySelectorAll('section').forEach(function(el){el.classList.add('reveal');io.observe(el)});
 </script>
 </body>
 </html>
