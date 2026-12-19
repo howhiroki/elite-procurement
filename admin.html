@@ -235,21 +235,21 @@ saveBtn.onclick=function(){
 };
 resetBtn.onclick=function(){if(confirm('Reset to the original 9 products? Your test changes will clear.')){localStorage.removeItem('elite-products-v1');localStorage.removeItem('elite-fk-v1');location.reload();}};
 
-var FK=[['agbada','High Fashion Agbada','Agbada with rich embroidery. For weddings and owambe.'],['senators','Senators','Senator styles with neat finishing, in different colours.'],['suits','London Suits','Tuxedos and three-piece suits in gold, white, burgundy and black.'],['shirts','Designer Shirts','Designer shirts in bold prints and colours.'],['shoes','Shoes','Shoes in all sizes.']];
+var FK=[['agbada','img/5a3c49221baf3c27.jpg','High Fashion Agbada','Agbada with rich embroidery. For weddings and owambe.'],['senators','img/f806ba681c278a0f.jpg','Senators','Senator styles with neat finishing, in different colours.'],['suits','img/2f625a1c63a7da4c.jpg','London Suits','Tuxedos and three-piece suits in gold, white, burgundy and black.'],['shirts','img/fd76db4a12653383.jpg','Designer Shirts','Designer shirts in bold prints and colours.'],['shoes','img/e190499e1c84f8a0.jpg','Shoes','Shoes in all sizes.']];
 function fkData(){try{return JSON.parse(localStorage.getItem('elite-fk-v1')||'{}')}catch(e){return{}}}
 function renderFk(){
  var d=fkData();
  fkList.innerHTML=FK.map(function(f){
   var cur=d[f[0]]||{};
-  return '<div class="rowitem"><div class="grow"><b>'+(cur.name||f[1])+(cur.hidden?'<span class="pill red">Hidden</span>':'')+'</b><small>'+(cur.desc||f[2])+'</small></div>'
+  return '<div class="rowitem"><img src="'+f[1]+'" alt=""><div class="grow"><b>'+(cur.name||f[2])+(cur.hidden?'<span class="pill red">Hidden</span>':'')+'</b><small>'+(cur.desc||f[2])+'</small></div>'
   +'<div class="actions"><button class="btn btn-line btn-sm" data-fkedit="'+f[0]+'">Edit</button>'
   +'<button class="btn btn-line btn-sm" data-fkhide="'+f[0]+'">'+(cur.hidden?'Show':'Hide')+'</button></div></div>';
  }).join('');
  fkList.querySelectorAll('[data-fkhide]').forEach(function(b){b.onclick=function(){var d=fkData();d[b.dataset.fkhide]=d[b.dataset.fkhide]||{};d[b.dataset.fkhide].hidden=!d[b.dataset.fkhide].hidden;localStorage.setItem('elite-fk-v1',JSON.stringify(d));renderFk();};});
  fkList.querySelectorAll('[data-fkedit]').forEach(function(b){b.onclick=function(){
   var f=FK.filter(function(x){return x[0]===b.dataset.fkedit})[0],d=fkData(),cur=d[f[0]]||{};
-  var name=prompt('Category name',cur.name||f[1]);if(name===null)return;
-  var desc=prompt('Description',cur.desc||f[2]);if(desc===null)return;
+  var name=prompt('Category name',cur.name||f[2]);if(name===null)return;
+  var desc=prompt('Description',cur.desc||f[3]);if(desc===null)return;
   d[f[0]]={name:name,desc:desc,hidden:cur.hidden};localStorage.setItem('elite-fk-v1',JSON.stringify(d));renderFk();toast('Fashion King updated');
  };});
 }
