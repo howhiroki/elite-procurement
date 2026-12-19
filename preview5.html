@@ -819,7 +819,7 @@ var _statLocal=stat;
 stat=function(k,id,extra){
  _statLocal(k,id,extra);
  try{
-  var _sp2=new URLSearchParams(location.search).get('src');var src=_sp2?(_sp2.charAt(0).toUpperCase()+_sp2.slice(1)):(document.referrer?(document.referrer.indexOf('whatsapp')>=0?'WhatsApp':document.referrer.indexOf('facebook')>=0?'Facebook':document.referrer.indexOf('google')>=0?'Google':'Other site'):'Direct';
+  var _sp2=new URLSearchParams(location.search).get('src');var src=_sp2?(_sp2.charAt(0).toUpperCase()+_sp2.slice(1)):(document.referrer?(document.referrer.indexOf('whatsapp')>=0?'WhatsApp':document.referrer.indexOf('facebook')>=0?'Facebook':document.referrer.indexOf('google')>=0?'Google':'Other site'):'Direct');
   fetch(SB_URL+'/rest/v1/stats_events',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:k,product_id:id||null,value:extra?extra.v:null,source:k==='views'?src:null}),keepalive:true}).catch(function(){});
  }catch(e){}
 };
