@@ -773,5 +773,8 @@ document.querySelector('nav').appendChild(b);
 <script>
 document.body.appendChild(document.getElementById('modeBtn'));
 </script>
+
+<button id="modeBtn2" onclick="var d=document.body.classList.toggle('dark');this.textContent=d?'☀ Light mode':'🌙 Dark mode';" style="position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:95;background:#ffb81c;color:#141210;border:0;border-radius:999px;padding:13px 19px;font:800 14px Manrope,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.35);cursor:pointer">☀ Light mode</button>
+<style>#modeBtn{display:none!important}</style>
 </body>
 </html>
