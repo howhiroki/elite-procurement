@@ -795,7 +795,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.fk-gallery'),function(b
 /* Shipped orders: nothing loads or plays until a clip is tapped. */
 Array.prototype.forEach.call(document.querySelectorAll('.clip'),function(box){
  var v=box.querySelector('video'),btn=box.querySelector('.play');
- btn.onclick=function(){stat('videoPlays');
+ btn.onclick=function(){var cap=box.parentNode.querySelector('figcaption');stat('videoPlays',null,{k:'videoTitles',v:cap?cap.textContent.trim():'Video'});
   Array.prototype.forEach.call(document.querySelectorAll('.clip video'),function(o){if(o!==v&&!o.paused)o.pause();});
   box.classList.add('playing');
   v.controls=true;

@@ -220,12 +220,14 @@ function showStats(){
  var src={};statEvents.forEach(function(e){if(e.kind==='views'&&e.source)src[e.source]=(src[e.source]||0)+1;});
  var srcStr=Object.keys(src).map(function(k){return k+': '+src[k];}).join(' · ');
  var quotes=statEvents.filter(function(e){return e.kind==='quoteRequests'&&e.value;}).slice(0,10).map(function(e){return esc(e.value);}).join(', ');
+ var vids={};statEvents.forEach(function(e){if(e.kind==='videoPlays'&&e.value)vids[e.value]=(vids[e.value]||0)+1;});var vidStr=Object.keys(vids).sort(function(a,b){return vids[b]-vids[a];}).map(function(k){return esc(k)+' — '+vids[k];}).join('<br>');
  var searches=statEvents.filter(function(e){return e.kind==='noResultSearches'&&e.value;}).slice(0,10).map(function(e){return esc(e.value);}).join(', ');
  insights.innerHTML='<b style="color:var(--ink)">Most enquired products</b><br>'+(top||'No enquiries yet')
  +'<br><br><b style="color:var(--ink)">Views by day</b><br>'+(dayStr||'No views yet')
  +'<br><br><b style="color:var(--ink)">Where visitors come from</b><br>'+(srcStr||'No data yet')
  +'<br><br><b style="color:var(--ink)">Quote items requested</b><br>'+(quotes||'None yet')
- +'<br><br><b style="color:var(--ink)">Searches with no results</b><br>'+(searches||'None yet');
+ +'<br><br><b style="color:var(--ink)">Searches with no results</b><br>'+(searches||'None yet')
+ +'<br><br><b style="color:var(--ink)">Videos played</b><br>'+(vidStr||'No plays recorded with title yet');
 }
 function renderList(){
  var by={};statEvents.forEach(function(e){if(e.kind==='enquiries'&&e.product_id)by[e.product_id]=(by[e.product_id]||0)+1;});
