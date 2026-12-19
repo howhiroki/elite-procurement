@@ -215,7 +215,7 @@ function showStats(){
  var by={};statEvents.forEach(function(e){if(e.kind==='enquiries'&&e.product_id)by[e.product_id]=(by[e.product_id]||0)+1;});
  var names={};products.forEach(function(p){names[p.id]=p.name;});
  var top=Object.keys(by).sort(function(a,b){return by[b]-by[a];}).slice(0,5).map(function(id){return esc(names[id]||id)+' — '+by[id];}).join('<br>');
- var days={};statEvents.forEach(function(e){if(e.kind==='views'){var d=e.created_at.slice(0,10);days[d]=(days[d]||0)+1;}});
+ var days={};statEvents.forEach(function(e){if(e.kind==='views'){var d=new Date(e.created_at).toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'});days[d]=(days[d]||0)+1;}});
  var dayStr=Object.keys(days).sort().slice(-7).map(function(d){return d+': '+days[d];}).join(' · ');
  var src={};statEvents.forEach(function(e){if(e.kind==='views'&&e.source)src[e.source]=(src[e.source]||0)+1;});
  var srcStr=Object.keys(src).map(function(k){return k+': '+src[k];}).join(' · ');
@@ -289,7 +289,7 @@ function thumbs(){
  }).join('');
  document.querySelectorAll('#thumbs button').forEach(function(b){b.onclick=function(){formPhotos.splice(+b.dataset.i,1);thumbs();preview();};});
 }
-function openForm(it){
+function openForm(it){fPhotos.value='';
  editingId=it?it.id:null;
  formTitle.textContent=it?'Edit product':'Add product';
  formPhotos=it&&it.photos?it.photos.slice():[];
@@ -297,7 +297,16 @@ function openForm(it){
  fCat.value=it?it.cat:(categories[0]?categories[0].id:'cars');fName.value=it?it.name:'';fFeatured.checked=!!(it&&it.tag&&it.tag.indexOf('featured')>=0);
  fPrice.value=it&&it.price!=='Ask us'?Number(it.price.replace(/[^\d]/g,'')).toLocaleString('en-NG'):'';
  fDesc.value=it?(it.description||''):'';fNote.value=it?(it.note||''):'';
- checks.querySelectorAll('input').forEach(function(c){c.checked=false;});fHidden.checked=!!(it&&it.hidden);
+ checks.querySelectorAll('input').forEach(function(c){c.checked=false;});
+ if(it){var _d=(it.description||'')+' '+(it.note||'');
+  var setTick=function(v,on){var el=checks.querySelector('input[value="'+v+'"]');if(el)el.checked=!!on;};
+  setTick('shipincl',/shipping \+ landing included/i.test(_d));
+  setTick('confirmcost',/confirm full landed/i.test(_d));
+  setTick('colours',/colours? available/i.test(_d));
+  setTick('bulk',/bulk available/i.test(_d));
+  setTick('model',/model, storage/i.test(_d));
+  setTick('fit',/car model and year/i.test(_d));}
+ fHidden.checked=!!(it&&it.hidden);
  thumbs();filterTicks();preview();
  formCard.classList.remove('hidden');formCard.scrollIntoView({behavior:'smooth'});
 }
@@ -404,7 +413,7 @@ loginBtn.onclick=async function(){
  loginBtn.disabled=false;loginBtn.textContent='Log in';
 };
 pw.addEventListener('keydown',function(e){if(e.key==='Enter')loginBtn.click();});
-restoreBtn.onclick=async function(){
+restoreBtn.onclick=async function(){restoreBtn.disabled=true;restoreBtn.textContent='Restoring...';
  try{
   var html=await (await fetch('index.html')).text();
   var items=eval(html.match(/var ITEMS=(\[[\s\S]*?\]);\n/)[1]);
@@ -414,7 +423,7 @@ restoreBtn.onclick=async function(){
    await api('products',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:p.id,cat:p.cat,name:p.name,tag:p.tag,price:p.price,description:p.desc,note:p.note,photos:p.photos,sort:i})});added++;
   }
   await loadAll();toast(added?('Restored '+added+' original product(s)'):'Original catalog already complete');
- }catch(e){toast('Restore failed: '+e.message);}
+ }catch(e){toast('Restore failed: '+e.message);}restoreBtn.disabled=false;restoreBtn.textContent='Restore original catalog';
 };
 logoutBtn.onclick=function(){session=null;localStorage.removeItem('elite-session');location.reload();};
 if(session&&session.access_token)enter();
