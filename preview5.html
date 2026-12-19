@@ -766,5 +766,12 @@ var b=document.createElement('button');b.id='modeBtn';b.textContent='☀ Light';
 b.onclick=function(){var d=document.body.classList.toggle('dark');b.textContent=d?'☀ Light':'🌙 Dark';};
 document.querySelector('nav').appendChild(b);
 </script>
+
+<style>
+#modeBtn{position:fixed;left:16px;bottom:16px;z-index:90;margin:0;background:var(--surface);box-shadow:0 10px 26px rgba(0,0,0,.28);padding:12px 18px}
+</style>
+<script>
+document.body.appendChild(document.getElementById('modeBtn'));
+</script>
 </body>
 </html>
