@@ -293,6 +293,28 @@ footer.site .talk{font-family:"Libre Franklin";font-weight:800;font-size:20px;co
 .foot-contacts a:hover b{color:var(--gold)}
 footer.site .rights{margin:38px 0 0;font-size:13px;color:#7d7769}
 @media(max-width:640px){.foot-contacts{flex-direction:column;gap:18px}.foot-contacts a{padding:0}.foot-contacts a+a{border-left:0}}
+
+/* subtle life on clickable things */
+nav a{border-radius:0;position:relative}
+nav a:hover{background:transparent;color:var(--red)}
+nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+nav a:hover::after{transform:scaleX(1)}
+nav a.fk-link:hover{color:var(--blue)}
+nav a.fk-link::after{background:var(--blue)}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(20,18,16,.16)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.chip{transition:border-color .18s ease,background .18s ease,color .18s ease}
+.chip:hover{border-color:var(--ink)}
+.gbtn{transition:background .18s ease,transform .18s ease}
+.gbtn:hover{transform:translateY(-50%) scale(1.07)}
+.ledger .arr{transition:transform .2s ease}
+.ledger a:hover .arr{transform:translateX(4px)}
+.foot-contacts b{transition:color .18s ease}
+.fab a,.fab button{transition:transform .18s ease,box-shadow .18s ease}
+.fab a:hover,.fab button:hover{transform:translateY(-2px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn,.chip,.gbtn,.ledger .arr,.fab a,.fab button,nav a::after{transition:none}.btn:hover,.fab a:hover,.fab button:hover{transform:none}}
 @media(max-width:760px){#grid{grid-template-columns:1fr}.herophoto{height:340px}.herophoto figcaption{white-space:normal;text-align:center;width:calc(100% - 36px)}}
 </style>
 </head>
