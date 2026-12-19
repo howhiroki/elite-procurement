@@ -298,6 +298,14 @@ footer.site .rights{margin:38px 0 0;font-size:13px;color:#7d7769}
 .topbar a:hover,.topbar a:active{color:var(--gold)}
 .fk-foot a{transition:color .18s ease;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(236,217,160,.4)}
 .fk-foot a:hover,.fk-foot a:active{color:#fff;text-decoration-color:#fff}
+.regtap img{transition:transform .2s ease,box-shadow .2s ease}
+.regtap:hover img,.regtap:active img{transform:translateY(-2px);box-shadow:0 20px 42px rgba(20,18,16,.16)}
+.search,input,select,textarea{transition:border-color .18s ease}
+.search:hover{border-color:var(--mut)}
+#quote input:hover,#quote select:hover,#quote textarea:hover{border-color:#57503f}
+.search:focus{border-color:var(--ink);outline:none}
+#quote input:focus,#quote select:focus,#quote textarea:focus{border-color:var(--gold);outline:none}
+@media(prefers-reduced-motion:reduce){.regtap img{transition:none}.regtap:hover img{transform:none}}
 /* subtle life on clickable things */
 nav a{border-radius:0;position:relative}
 nav a:hover{background:transparent;color:var(--red)}
