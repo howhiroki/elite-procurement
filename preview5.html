@@ -237,49 +237,66 @@ nav a.fk-link{color:var(--blue)}
 </style>
 
 <style>
-/* design preview 5 — structural: giant brand hero, grid catalog click-to-open */
-:root{--ink:#141210;--paper:#f4f1ea;--surface:#fff;--surface2:#ece7db;--lead:#3a362e;--coal:#141210;--red:#c8102e;--red-d:#8f0b20;--gold:#e8a317;--mut:#6f6a5e;--line:#ddd5c4;--wa:#128c4a}
-body{background:var(--paper)}
-.topbar{background:var(--coal)}
-.masthead{border:0;position:sticky;top:0;z-index:50;background:rgba(244,241,234,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.masthead .wrap{padding-top:14px;padding-bottom:12px}
-.brand{font-size:19px}.brand small{display:none}
-nav a{border-radius:999px}nav a:hover{background:#fff;color:var(--red)}
-.hero{border:0;overflow:hidden}
-.heroin{display:block}
-.herotext{padding:54px 22px 8px;max-width:1160px;margin:0 auto;text-align:center}
-.route{font-size:20px}
-.hero h1{font-size:clamp(64px,12.5vw,168px);line-height:.92}
+/* style 5 consolidated — one design system */
+:root{--bg:#f4f1ea;--surface:#fff;--ink:#171310;--mut:#6f675c;--line:#e0d8c8;--red:#c8102e;--gold:#e8a317;--wa:#128c4a}
+body.dark{--bg:#0d0b09;--surface:#171310;--ink:#f5efe4;--mut:#a89c8a;--line:#2e2720;--red:#ff2e4d}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink)}
+.topbar{background:#141210;color:#f3efe7}
+.masthead{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-size:19px;color:var(--ink)}.brand small{display:none}
+nav a{color:var(--ink);border-radius:999px}nav a:hover{background:var(--surface);color:var(--red)}
+.hero{border:0}.heroin{display:block}
+.herotext{padding:64px 22px 56px;max-width:900px;margin:0 auto;text-align:center}
+.route{color:var(--red);font-size:19px}
+.hero h1{font-size:clamp(48px,8vw,92px);color:var(--ink)}
 .hero h1 .trust{color:var(--red)}
-.hero .lead{margin:22px auto 26px;max-width:640px}
-.herocta{justify-content:center}
-.sig{justify-content:center;border:0;margin-top:26px;padding-top:0}
-.herophoto{position:relative;min-height:0;height:min(62vh,560px);margin:34px 0 0}
-.herophoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.herophoto figcaption{left:50%;transform:translateX(-50%);right:auto;white-space:nowrap}
-.stamp{display:none}
-section{padding:78px 0}
-.label{color:var(--red-d)}
-h2{font-size:clamp(36px,5vw,58px)}
-#catalog{background:var(--surface);border-block:1px solid var(--line)}
+.hero .lead{margin:20px auto 26px;max-width:620px;color:var(--mut)}
+.herocta{justify-content:center}.sig{justify-content:center;border:0}
+.sig .name{color:var(--ink)}.sig .role{color:var(--mut)}
+.herophoto{display:none}
+.btn-line{color:var(--ink);border-color:var(--ink)}
+.divider{overflow:hidden;background:var(--red);color:#fff;padding:11px 0;transform:rotate(-1deg) scale(1.02)}
+.divider div{display:flex;gap:40px;white-space:nowrap;font:900 15px "Libre Franklin";text-transform:uppercase;letter-spacing:.05em;animation:mq 22s linear infinite;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:76px 0}
+.label{color:var(--red)}h2{color:var(--ink);font-size:clamp(34px,4.6vw,52px)}
+.sub{color:var(--mut)}
+#catalog,#shipped{background:var(--surface);border-block:1px solid var(--line)}
+.chip{background:transparent;color:var(--ink);border-color:var(--line)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.search{background:transparent;color:var(--ink);border-color:var(--line)}
 #grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
-.item{display:block;border:1px solid var(--line);border-radius:20px;padding:18px;background:#fff;cursor:pointer;transition:box-shadow .2s,transform .2s}
-.item:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(20,18,16,.12)}
-.item .gallery{aspect-ratio:16/10}
-.item h3{font-size:25px;margin-top:16px}
-.item .tag{color:var(--red-d)}
+.item{display:block;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bg);cursor:pointer}
+.item h3{color:var(--ink);font-size:24px;margin-top:14px}
+.item .tag{color:var(--red)}
+.item p{color:var(--mut)}
 .item p,.item .price,.item .row{display:none}
-.item.open p,.item.open .price,.item.open .row{display:block}
+.item.open p,.item.open .price{display:block}
 .item.open .row{display:flex}
 .item .hint{font:800 13px Manrope;color:var(--mut);margin-top:10px}
 .item.open .hint{display:none}
-.chip.on{background:var(--red);border-color:var(--red);color:#fff}
-.flyer{border-radius:16px}
+.price{color:var(--ink)}
+.addbtn{background:transparent;color:var(--ink);border-color:var(--line)}
+.addbtn.added{background:var(--gold);color:#141210;border-color:var(--gold)}
+.gallery{border-radius:12px;background:var(--surface)}
+.director .body p,.regtrust p{color:var(--mut)}
+.regtrust{border-top-color:var(--line)}.regtrust h3{color:var(--ink)}
+.flyer{background:var(--surface);border-color:var(--line);border-radius:14px}
+.step{border-bottom-color:var(--line)}.step h3{color:var(--ink)}.step p{color:var(--mut)}
 .step .n{border-color:var(--red);color:var(--red)}
-.clip{border-radius:18px;overflow:hidden}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:760px){#grid{grid-template-columns:1fr}.herophoto{height:340px}.herophoto figcaption{white-space:normal;text-align:center;width:calc(100% - 36px)}}
+.clip{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+input,textarea,select{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+footer.site{background:transparent;color:var(--ink);border-top:1px solid var(--line);padding:0}
+.footc{text-align:center;padding:56px 22px 64px}
+.footc h3{font-size:21px;font-weight:800;margin:0 0 18px}
+.footc p{margin:9px 0;font-size:16.5px}
+.footc a{text-decoration:none;color:var(--ink)}
+.footc b{color:var(--red)}
+.footc .num{opacity:.65}
+.footc .fine{margin-top:30px;font-size:12px;opacity:.5}
+#modeBtn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:95;width:52px;height:52px;border-radius:50%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);font-size:20px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+@media(max-width:760px){#grid{grid-template-columns:1fr}.herotext{padding:48px 20px 44px}}
 </style>
 </head>
 <body>
@@ -729,146 +746,26 @@ Array.prototype.forEach.call(document.querySelectorAll('.clip'),function(box){
 </script>
 
 <script>
-document.querySelectorAll('.item').forEach(function(it){
- var h=document.createElement('div');h.className='hint';h.textContent='Tap to see details +';
- it.appendChild(h);
- it.addEventListener('click',function(e){
-   if(e.target.closest('a,button,.gbtn'))return;
-   it.classList.toggle('open');
- });
-});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.06});
-document.querySelectorAll('section').forEach(function(el){el.classList.add('reveal');io.observe(el)});
-</script>
-
-<style>
-/* style5 no hero image + dark mode */
-.herophoto{display:none}
-.herotext{padding-bottom:64px}
-#modeBtn{margin-left:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font:800 13.5px Manrope;cursor:pointer;min-height:40px}
-body.dark{--ink:#f5efe4;--paper:#0d0b09;--surface:#171310;--surface2:#1f1a15;--lead:#d8cfc0;--mut:#a89c8a;--line:#2e2720;--red:#ff2e4d;--red-d:#ff7a8d;background:#0d0b09;color:#f5efe4}
-body.dark .masthead{background:rgba(13,11,9,.92)}
-body.dark nav a:hover{background:#241e18}
-body.dark #catalog{background:#100d0b}
-body.dark .item{background:#171310}
-body.dark .chip{background:transparent;color:var(--ink)}
-body.dark .search{background:#171310;color:var(--ink)}
-body.dark .btn-line{color:#fff;border-color:rgba(255,255,255,.65)}
-body.dark .addbtn{background:transparent;color:#fff;border-color:#4a3f33}
-body.dark .flyer{background:#171310}
-body.dark input,body.dark textarea,body.dark select{background:#171310!important;color:#f5efe4!important;border-color:var(--line)!important}
-body.dark footer{background:#000!important}
-body.dark #modeBtn{border-color:#4a3f33}
-</style>
-<script>
 document.body.classList.add('dark');
-var b=document.createElement('button');b.id='modeBtn';b.textContent='☀ Light';
-b.onclick=function(){var d=document.body.classList.toggle('dark');b.textContent=d?'☀ Light':'🌙 Dark';};
-document.querySelector('nav').appendChild(b);
-</script>
-
-<style>
-#modeBtn{position:fixed;left:16px;bottom:16px;z-index:90;margin:0;background:var(--surface);box-shadow:0 10px 26px rgba(0,0,0,.28);padding:12px 18px}
-</style>
-<script>
-document.body.appendChild(document.getElementById('modeBtn'));
-</script>
-
-<button id="modeBtn2" onclick="var d=document.body.classList.toggle('dark');this.textContent=d?'☀':'🌙';" style="position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:95;background:#171310;color:#f5efe4;border:1.5px solid #4a3f33;border-radius:999px;width:52px;height:52px;padding:0;font:800 21px Manrope,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.35);cursor:pointer" aria-label="Toggle light and dark mode">☀</button>
-<style>#modeBtn{display:none!important}</style>
-
-<style>
-.divider{overflow:hidden;background:var(--red);color:#fff;padding:12px 0;transform:rotate(-1deg) scale(1.02);margin:6px 0 0;position:relative;z-index:3}
-.divider div{display:flex;gap:42px;white-space:nowrap;font:900 16px "Libre Franklin";text-transform:uppercase;letter-spacing:.05em;animation:mq5 22s linear infinite;width:max-content}
-@keyframes mq5{to{transform:translateX(-50%)}}
-</style>
-<script>
 var dv=document.createElement('div');dv.className='divider';
 dv.innerHTML='<div>'+('<span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span>').repeat(4)+'</div>';
 document.querySelector('.hero').after(dv);
-</script>
-
-<style>
-footer{border-top:3px solid var(--red);margin-top:20px}
-</style>
-<script>
-document.querySelectorAll('footer *').forEach(function(el){
- if(el.children.length===0 && el.textContent.trim()==='Explore'){
-   var col=el.closest('div'); if(col)col.style.display='none';
- }
+document.querySelectorAll('.item').forEach(function(it){
+ var h=document.createElement('div');h.className='hint';h.textContent='Tap to see details +';it.appendChild(h);
+ it.addEventListener('click',function(e){if(e.target.closest('a,button,.gbtn'))return;it.classList.toggle('open');});
 });
-</script>
-
-<style>
-footer.site{border-top:1px solid var(--line);margin-top:0}
-.footc{text-align:center;padding:54px 22px 64px;max-width:760px;margin:0 auto}
-.footc .flabel{font-family:Newsreader,serif;font-style:italic;font-size:19px;color:var(--red-d)}
-.footc h3{font-size:clamp(28px,4vw,40px);font-weight:900;margin:8px 0 26px;color:var(--ink)}
-.footc .frow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.footc a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:13px 22px;text-decoration:none;font-weight:800;color:var(--ink);background:var(--surface)}
-.footc a:hover{border-color:var(--red);color:var(--red)}
-.footc .fine{margin-top:34px;color:var(--mut);font-size:13.5px}
-</style>
-<script>
-var f=document.querySelector('footer.site');
-f.innerHTML='<div class="footc"><div class="flabel">Contact us</div><h3>Talk to us <span style="color:#ff2e4d">directly.</span></h3>'
-+'<div class="frow">'
-+'<a href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20saw%20your%20website.%20I%20want%20to%20make%20an%20enquiry." target="_blank" rel="noopener">WhatsApp · +234 806 349 2165</a>'
-+'<a href="tel:+2348063492165">Call · +234 806 349 2165</a>'
-+'<a href="tel:+8618406502681">China line · 18406502681</a>'
-+'</div><div class="fine">Elite Procurement and Logistics Services · China to Nigeria · Open 24 hours</div></div>';
-</script>
-
-<style>
-.footc .flabel{display:none}
-.footc .frow{display:block}
-.footc a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;max-width:520px;margin:0 auto;padding:16px 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:17px}
-.footc a span:first-child{font:800 12.5px Manrope;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
-.footc a:hover{color:var(--red)}
-.footc a:hover span:first-child{color:var(--red)}
-</style>
-<script>
-document.querySelectorAll('.footc a').forEach(function(a){
- var parts=a.textContent.split('·');
- a.innerHTML='<span>'+parts[0].trim()+'</span><span>'+parts[1].trim()+'</span>';
-});
-</script>
-
-<style>
-.footc .frow{display:block!important}
-.footc a{display:flex!important;justify-content:space-between!important;width:100%;max-width:520px;margin:0 auto!important}
-</style>
-
-<style>
-.footc a{display:block!important;width:auto;max-width:none;margin:0 auto!important;padding:7px 0!important;border:0!important;text-align:center;font-size:16.5px}
-.footc a span:first-child{font:800 16.5px Manrope;letter-spacing:0;text-transform:none;color:var(--ink)}
-.footc a span:last-child{margin-left:10px;color:var(--mut);font-weight:600}
-</style>
-
-<style>
-footer.site{display:flex;align-items:center;justify-content:center;min-height:420px}
-.footc{padding:40px 22px}
-.footc a span:first-child{color:var(--ink)!important;opacity:1!important}
-.footc a span:last-child{color:var(--mut)!important;opacity:1!important}
-body.dark .footc a span:first-child{color:#f5efe4!important}
-body.dark .footc a span:last-child{color:#a89c8a!important}
-</style>
-<script>
+var howImg=document.querySelector('.ops figure img');
+if(howImg){howImg.src='img/poster-package.jpg';howImg.alt='Our sealed package';}
+var cap=document.querySelector('.ops figcaption');if(cap)cap.textContent='Sealed and ready to ship.';
+document.querySelector('footer.site').innerHTML='<div class="footc"><h3>Talk to us <span style="color:var(--red)">directly.</span></h3>'
++'<p><a href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20saw%20your%20website.%20I%20want%20to%20make%20an%20enquiry." target="_blank" rel="noopener"><b>WhatsApp</b> <span class="num">+234 806 349 2165</span></a></p>'
++'<p><a href="tel:+2348063492165"><b>Call</b> <span class="num">+234 806 349 2165</span></a></p>'
++'<p><a href="tel:+8618406502681"><b>China line</b> <span class="num">18406502681</span></a></p>'
++'<p class="fine">© 2026 Elite Procurement and Logistics Services. All rights reserved.</p></div>';
+var b=document.createElement('button');b.id='modeBtn';b.textContent='☀';b.setAttribute('aria-label','Toggle light and dark mode');
+b.onclick=function(){var d=document.body.classList.toggle('dark');b.textContent=d?'☀':'🌙';};
+document.body.appendChild(b);
 document.querySelectorAll('img').forEach(function(i){i.loading='lazy';i.decoding='async';});
-var pl=document.querySelector('link[rel="preload"][as="image"]');if(pl)pl.remove();
 </script>
-
-<script>
-(function(){
- var f=document.querySelector('footer.site');
- f.removeAttribute('style');
- f.innerHTML='<div style="text-align:center;padding:64px 22px 72px;max-width:760px;margin:0 auto">'
- +'<h3 style="font-size:21px;font-weight:800;margin:0 0 18px">Talk to us <span style="color:#ff2e4d">directly.</span></h3>'
- +'<p style="margin:10px 0;font-size:16.5px"><a href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20saw%20your%20website.%20I%20want%20to%20make%20an%20enquiry." target="_blank" rel="noopener" style="text-decoration:none"><b style="color:#ff2e4d">WhatsApp</b> <span style="opacity:.65">+234 806 349 2165</span></a></p>'
- +'<p style="margin:10px 0;font-size:16.5px"><a href="tel:+2348063492165" style="text-decoration:none"><b style="color:#ff2e4d">Call</b> <span style="opacity:.65">+234 806 349 2165</span></a></p>'
- +'<p style="margin:10px 0;font-size:16.5px"><a href="tel:+8618406502681" style="text-decoration:none"><b style="color:#ff2e4d">China line</b> <span style="opacity:.65">18406502681</span></a></p>'
- +'<p style="margin-top:30px;font-size:12px;opacity:.5">© 2026 Elite Procurement and Logistics Services. All rights reserved.</p></div>';
-})();
-</script>
-<style>html,body{margin:0;padding-bottom:0}footer.site{margin-bottom:0}body.dark{background:#0d0b09}</style><style>footer.site{padding:0!important}</style><style>footer.site{min-height:0!important;display:block!important}</style><style>html,body{overflow-x:hidden!important}</style></body>
+</body>
 </html>
