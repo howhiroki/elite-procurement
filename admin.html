@@ -57,7 +57,11 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <div class="stat"><b id="stViews">0</b><span>Site views</span></div>
   <div class="stat"><b id="stWa">0</b><span>WhatsApp clicks</span></div>
   <div class="stat"><b id="stEnq">0</b><span>Enquiry adds</span></div>
+  <div class="stat"><b id="stQuote">0</b><span>Quote requests</span></div>
+  <div class="stat"><b id="stVideo">0</b><span>Video plays</span></div>
+  <div class="stat"><b id="stFk">0</b><span>Fashion King enquiries</span></div>
  </div>
+ <div class="card" style="margin-top:16px"><h2 style="margin:0 0 8px;font-family:'Libre Franklin'">Insights</h2><div id="insights" class="sub" style="margin:0"></div></div>
  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0">
   <button class="btn btn-red" id="addBtn">+ Add product</button>
   <a class="btn btn-line" href="./" target="_blank" rel="noopener">View site</a>
@@ -109,7 +113,17 @@ var products=[],editingId=null,formPhotos=[];
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},3600);}
 function save(){localStorage.setItem('elite-products-v1',JSON.stringify(products));}
 function stats(){try{return JSON.parse(localStorage.getItem('elite-stats-v1')||'{}')}catch(e){return{}}}
-function showStats(){var s=stats();stViews.textContent=s.views||0;stWa.textContent=s.waClicks||0;stEnq.textContent=s.enquiries||0;}
+function showStats(){var s=stats();stViews.textContent=s.views||0;stWa.textContent=s.waClicks||0;stEnq.textContent=s.enquiries||0;stQuote.textContent=s.quoteRequests||0;stVideo.textContent=s.videoPlays||0;stFk.textContent=s.fkEnquiries||0;
+ var by=s.byProduct||{},names={};products.forEach(function(p){names[p.id]=p.name});
+ var top=Object.keys(by).sort(function(a,b){return by[b]-by[a]}).slice(0,5).map(function(id){return (names[id]||id)+' — '+by[id]}).join('<br>');
+ var days=Object.keys(s.daily||{}).sort().slice(-7).map(function(d){return d+': '+s.daily[d]}).join(' · ');
+ var src=Object.keys(s.sources||{}).map(function(k){return k+': '+s.sources[k]}).join(' · ');
+ insights.innerHTML='<b style="color:var(--ink)">Most enquired products</b><br>'+(top||'No enquiries yet')
+ +'<br><br><b style="color:var(--ink)">Views by day</b><br>'+(days||'No views yet')
+ +'<br><br><b style="color:var(--ink)">Where visitors come from</b><br>'+(src||'No data yet')
+ +'<br><br><b style="color:var(--ink)">Quote items requested</b><br>'+((s.quoteItems||[]).join(', ')||'None yet')
+ +'<br><br><b style="color:var(--ink)">Searches with no results</b><br>'+((s.searchTerms||[]).join(', ')||'None yet');
+}
 async function seed(){
  var saved=null;try{saved=JSON.parse(localStorage.getItem('elite-products-v1')||'null')}catch(e){}
  if(saved&&saved.length){products=saved;return;}

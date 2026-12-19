@@ -583,7 +583,10 @@ var ITEMS=[
 {id:'smallelec',cat:'electronics',tag:'Electronics · Small electronics',name:'Handheld Fans & Small Electronics',desc:'A handheld fan in hand, with more small fans on the table in the photos. Ask us what small electronics are in stock and the quantity you need.',price:'Ask us',note:'Ask what is available',photos:['img/cb7018c2b4741137.jpg','img/0e604476be345b53.jpg']}
 ];
 try{var _saved=JSON.parse(localStorage.getItem('elite-products-v1')||'null');if(_saved&&_saved.length)ITEMS=_saved;}catch(e){}
-function stat(k,id){try{var st=JSON.parse(localStorage.getItem('elite-stats-v1')||'{}');st[k]=(st[k]||0)+1;if(id){st.byProduct=st.byProduct||{};st.byProduct[id]=(st.byProduct[id]||0)+1;}localStorage.setItem('elite-stats-v1',JSON.stringify(st));}catch(e){}}
+function stat(k,id,extra){try{var st=JSON.parse(localStorage.getItem('elite-stats-v1')||'{}');st[k]=(st[k]||0)+1;if(id){st.byProduct=st.byProduct||{};st.byProduct[id]=(st.byProduct[id]||0)+1;}
+ if(k==='views'){var d=new Date().toISOString().slice(0,10);st.daily=st.daily||{};st.daily[d]=(st.daily[d]||0)+1;var src=document.referrer?(document.referrer.indexOf('whatsapp')>=0?'WhatsApp':document.referrer.indexOf('facebook')>=0?'Facebook':document.referrer.indexOf('google')>=0?'Google':'Other site'):'Direct';st.sources=st.sources||{};st.sources[src]=(st.sources[src]||0)+1;}
+ if(extra){st[extra.k]=st[extra.k]||[];st[extra.k].unshift(extra.v);st[extra.k]=st[extra.k].slice(0,30);}
+ localStorage.setItem('elite-stats-v1',JSON.stringify(st));}catch(e){}}
 if(!sessionStorage.getItem('elite-viewed')){sessionStorage.setItem('elite-viewed','1');stat('views');}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href*="wa.me"]');if(a)stat('waClicks');});
 var picked={},filter='all',query='',grid=document.getElementById('grid'),galIdx={};
@@ -611,6 +614,7 @@ function render(){
   html+='<article class="item'+(it.featured?' featured':'')+'" data-item="'+it.id+'">'+photo+'<div><div class="tag">'+it.tag+(it.soldout?' · Sold out':'')+'</div><h3>'+it.name+'</h3><p>'+it.desc+'</p><div class="price">'+it.price+'<small>'+it.note+'</small></div><div class="row"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+enq+'">Enquire on WhatsApp</a><button class="btn addbtn btn-sm'+(picked[it.id]?' added':'')+'" data-add="'+it.id+'"'+(it.soldout?' disabled':'')+'>'+(it.soldout?'Sold out':picked[it.id]?'✓ Added':'+ Add to enquiry')+'</button></div></div></article>';
  });
  grid.innerHTML=html;
+ if(window.IntersectionObserver){var seen={};var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen[e.target.dataset.item]){seen[e.target.dataset.item]=1;stat('productViews',e.target.dataset.item);po.unobserve(e.target);}});},{threshold:.4});grid.querySelectorAll('.item').forEach(function(el){po.observe(el);});}
  document.getElementById('noresult').style.display=shown?'none':'block';
  Array.prototype.forEach.call(grid.querySelectorAll('[data-add]'),function(b){
   b.onclick=function(){var id=b.getAttribute('data-add');if(picked[id])delete picked[id];else{picked[id]=1;stat('enquiries',id);}render();tray();};
@@ -661,14 +665,14 @@ document.getElementById('traysend').onclick=function(){
 };
 document.getElementById('trayclear').onclick=function(){picked={};render();fkReset();tray();};
 function fkReset(){Array.prototype.forEach.call(document.querySelectorAll('[data-fk-add]'),function(b){b.textContent='Add to enquiry';});}
-Array.prototype.forEach.call(document.querySelectorAll('[data-fk-add]'),function(b){b.onclick=function(){var id='fk:'+b.getAttribute('data-fk-add');if(picked[id]){delete picked[id];b.textContent='Add to enquiry';}else{picked[id]=1;b.textContent='Added \u2713';}tray();};});
+Array.prototype.forEach.call(document.querySelectorAll('[data-fk-add]'),function(b){b.onclick=function(){stat('fkEnquiries');var id='fk:'+b.getAttribute('data-fk-add');if(picked[id]){delete picked[id];b.textContent='Add to enquiry';}else{picked[id]=1;b.textContent='Added \u2713';}tray();};});
 Array.prototype.forEach.call(document.querySelectorAll('#filters .chip'),function(c){
  c.onclick=function(){setFilter(c.getAttribute('data-f'));};
 });
 Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'),function(a){
  a.onclick=function(){setFilter(a.getAttribute('data-goto'));};
 });
-document.getElementById('search').oninput=function(e){query=e.target.value.trim().toLowerCase();render();};
+var searchTimer;document.getElementById('search').oninput=function(e){query=e.target.value.trim().toLowerCase();render();clearTimeout(searchTimer);searchTimer=setTimeout(function(){if(query&&!grid.querySelector('.item'))stat('noResultSearches',null,{k:'searchTerms',v:query});},900);};
 render();
 function quoteText(){
  var g=function(id){return document.getElementById(id).value.trim();};
@@ -687,7 +691,7 @@ function quoteText(){
 function quote(){var t=quoteText();document.getElementById('qsummary').textContent=t;document.getElementById('qsend').href=waLink(t);}
 ['qname','qitem','qcat','qqty','qship','qcity','qnote'].forEach(function(id){document.getElementById(id).addEventListener('input',quote);});
 quote();
-document.getElementById('qsend').onclick=function(e){if(!document.getElementById('qitem').value.trim()){e.preventDefault();toast('Tell us the item you need first.');document.getElementById('qitem').focus();}};
+document.getElementById('qsend').onclick=function(e){if(!document.getElementById('qitem').value.trim()){e.preventDefault();toast('Tell us the item you need first.');document.getElementById('qitem').focus();}else{stat('quoteRequests',null,{k:'quoteItems',v:document.getElementById('qitem').value.trim()});}};
 document.getElementById('qcopy').onclick=function(){
  var done=function(){document.getElementById('qcopied').textContent='Copied — paste it into WhatsApp (+234 806 349 2165).';};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(quoteText()).then(done,done);else done();
@@ -791,7 +795,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.fk-gallery'),function(b
 /* Shipped orders: nothing loads or plays until a clip is tapped. */
 Array.prototype.forEach.call(document.querySelectorAll('.clip'),function(box){
  var v=box.querySelector('video'),btn=box.querySelector('.play');
- btn.onclick=function(){
+ btn.onclick=function(){stat('videoPlays');
   Array.prototype.forEach.call(document.querySelectorAll('.clip video'),function(o){if(o!==v&&!o.paused)o.pause();});
   box.classList.add('playing');
   v.controls=true;
