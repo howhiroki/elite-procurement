@@ -262,16 +262,11 @@ section{padding:78px 0}
 h2{font-size:clamp(36px,5vw,58px)}
 #catalog{background:var(--surface);border-block:1px solid var(--line)}
 #grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
-.item{display:block;border:1px solid var(--line);border-radius:20px;padding:18px;background:#fff;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.item{display:block;border:1px solid var(--line);border-radius:20px;padding:18px;background:#fff;transition:box-shadow .2s,transform .2s}
 .item:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(20,18,16,.12)}
 .item .gallery{aspect-ratio:16/10}
 .item h3{font-size:25px;margin-top:16px}
 .item .tag{color:var(--red-d)}
-.item p,.item .price,.item .row{display:none}
-.item.open p,.item.open .price,.item.open .row{display:block}
-.item.open .row{display:flex}
-.item .hint{font:800 13px Manrope;color:var(--mut);margin-top:10px}
-.item.open .hint{display:none}
 .chip.on{background:var(--red);border-color:var(--red);color:#fff}
 .flyer{border-radius:16px}
 .step .n{border-color:var(--red);color:var(--red)}
@@ -587,7 +582,7 @@ var ITEMS=[
 {id:'tvlaptops',cat:'electronics',tag:'Electronics · TVs & laptops',name:'TVs & Laptops',desc:'A boxed TV, an HP laptop, and wrapped laptops stacked ready to ship, shown in the photos. Tell us the TV size or the laptop model you want — confirm availability and full landed cost.',price:'Ask us',note:'Confirm size / model + landed cost',photos:['img/f3705de6ceec4fe5.jpg','img/796e8cfbca647ba2.jpg','img/6a9fdc9339fbd7f1.jpg']},
 {id:'smallelec',cat:'electronics',tag:'Electronics · Small electronics',name:'Handheld Fans & Small Electronics',desc:'A handheld fan in hand, with more small fans on the table in the photos. Ask us what small electronics are in stock and the quantity you need.',price:'Ask us',note:'Ask what is available',photos:['img/cb7018c2b4741137.jpg','img/0e604476be345b53.jpg']}
 ];
-var picked={},filter='all',query='',grid=document.getElementById('grid'),galIdx={},openIds={};
+var picked={},filter='all',query='',grid=document.getElementById('grid'),galIdx={};
 /* No eager photo preloads: gallery covers load lazily as they near the
    screen, and each gallery preloads only its next photo once tapped. */
 function render(){
@@ -608,20 +603,12 @@ function render(){
   }else{
    photo='<img loading="lazy" decoding="async" src="'+it.img+'" alt="'+it.alt+'">';
   }
-  html+='<article class="item'+(it.featured?' featured':'')+(openIds[it.id]?' open':'')+'" data-item="'+it.id+'">'+photo+'<div><div class="tag">'+it.tag+'</div><h3>'+it.name+'</h3><p>'+it.desc+'</p><div class="price">'+it.price+'<small>'+it.note+'</small></div><div class="row"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+enq+'">Enquire on WhatsApp</a><button class="btn addbtn btn-sm'+(picked[it.id]?' added':'')+'" data-add="'+it.id+'">'+(picked[it.id]?'✓ Added':'+ Add to enquiry')+'</button></div><div class="hint">Tap to see details +</div></div></article>';
+  html+='<article class="item'+(it.featured?' featured':'')+'" data-item="'+it.id+'">'+photo+'<div><div class="tag">'+it.tag+'</div><h3>'+it.name+'</h3><p>'+it.desc+'</p><div class="price">'+it.price+'<small>'+it.note+'</small></div><div class="row"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+enq+'">Enquire on WhatsApp</a><button class="btn addbtn btn-sm'+(picked[it.id]?' added':'')+'" data-add="'+it.id+'">'+(picked[it.id]?'✓ Added':'+ Add to enquiry')+'</button></div></div></article>';
  });
  grid.innerHTML=html;
  document.getElementById('noresult').style.display=shown?'none':'block';
  Array.prototype.forEach.call(grid.querySelectorAll('[data-add]'),function(b){
   b.onclick=function(){var id=b.getAttribute('data-add');if(picked[id])delete picked[id];else picked[id]=1;render();tray();};
- });
- Array.prototype.forEach.call(grid.querySelectorAll('.item'),function(el){
-  el.addEventListener('click',function(e){
-   if(e.target.closest('a,button'))return;
-   var id=el.getAttribute('data-item');
-   if(openIds[id])delete openIds[id];else openIds[id]=1;
-   el.classList.toggle('open');
-  });
  });
  Array.prototype.forEach.call(grid.querySelectorAll('.gallery'),function(box){
   var gal=ITEMS.filter(function(x){return x.id===box.getAttribute('data-gal');})[0];
