@@ -750,5 +750,24 @@ var hero=document.querySelector('.hero');hero.after(mq);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
 document.querySelectorAll('section,.item,.clip').forEach(function(el){el.classList.add('reveal');io.observe(el)});
 </script>
+
+<style>
+/* hero collage + how image swap */
+.herophoto{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:1fr 1fr;gap:12px;padding:26px 22px 26px 0;min-height:620px}
+.herophoto img{position:static;width:100%;height:100%;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.herophoto img:first-child{grid-row:1/3}
+.herophoto figcaption{display:none}
+.ops figure img{border-radius:18px;border:1px solid var(--line)}
+@media(max-width:760px){.herophoto{padding:0 18px 26px;min-height:420px}}
+</style>
+<script>
+document.querySelector('.herophoto').innerHTML=
+ '<img src="img/39d83ecae4c8894b.jpg" alt="Changan UNI-K">'
+ +'<img src="img/e7a32166786062cb.jpg" alt="Bike">'
+ +'<img src="img/316a438596ce60f3.jpg" alt="Phones">';
+var howImg=document.querySelector('.ops figure img');
+if(howImg){howImg.src='img/poster-package.jpg';howImg.alt='Our sealed package';}
+var cap=document.querySelector('.ops figcaption');if(cap)cap.textContent='Sealed and ready to ship.';
+</script>
 </body>
 </html>
