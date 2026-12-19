@@ -328,6 +328,16 @@ nav a.fk-link::after{background:var(--blue)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.btn,.chip,.gbtn,.ledger .arr,.fab a,.fab button,nav a::after{transition:none}.btn:hover,.fab a:hover,.fab button:hover{transform:none}}
 
+.item .tag{margin-top:16px}
+.gallery img.galimg,.fk-gallery img{cursor:zoom-in}
+#galbox{position:fixed;inset:0;z-index:110;background:rgba(15,13,11,.94);display:none;align-items:center;justify-content:center;padding:20px}
+#galbox.open{display:flex}
+#galbox img{max-width:min(1100px,100%);max-height:calc(100dvh - 110px);width:auto;height:auto;object-fit:contain;border-radius:6px}
+#galbox .gclose{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(20,18,16,.75);color:#fff;font-size:26px;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+#galbox .gnav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:0;background:rgba(20,18,16,.72);color:#fff;font-size:28px;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+#galbox .gnav:hover,#galbox .gclose:hover{background:var(--red)}
+#galPrev{left:14px}#galNext{right:14px}
+#galCap{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));color:#f3efe7;font:800 14px Manrope;background:rgba(20,18,16,.8);padding:8px 16px;border-radius:999px;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){#grid{grid-template-columns:1fr}.herophoto{height:340px}.herophoto figcaption{white-space:normal;text-align:center;width:calc(100% - 36px)}}
 </style>
 </head>
@@ -550,6 +560,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <img id="lightboxImg" loading="lazy" src="img/2d2714d30e89c7de.jpg" alt="Our registration letter for Elite Procurement and Logistics Services" decoding="async">
 <button id="lightboxClose" type="button" aria-label="Close full-size letter">&times;</button>
 </div>
+<div id="galbox" role="dialog" aria-modal="true" aria-label="Product photo, full size">
+<img id="galImg" alt="">
+<button class="gnav" id="galPrev" type="button" aria-label="Previous photo">&#8249;</button>
+<button class="gnav" id="galNext" type="button" aria-label="Next photo">&#8250;</button>
+<button class="gclose" id="galClose" type="button" aria-label="Close full-size photo">&times;</button>
+<div id="galCap"></div>
+</div>
 <div id="toast" role="status"></div>
 <div id="tray"><b id="traytext"></b><button class="btn btn-wa btn-sm" id="traysend">Send enquiry</button><button class="btn btn-sm" id="trayclear" style="background:transparent;color:#fff;border:1.5px solid #6b655c">Clear</button></div>
 <div class="fab">
@@ -620,6 +637,7 @@ function render(){
     var nx=new Image();nx.src=gal.photos[(galIdx[gal.id]+1)%gal.photos.length];
    };
   });
+  gimg.onclick=function(e){e.stopPropagation();openGal(gal);};
  });
 }
 function setFilter(f){
@@ -627,6 +645,18 @@ function setFilter(f){
  Array.prototype.forEach.call(document.querySelectorAll('#filters .chip'),function(x){x.classList.toggle('on',x.getAttribute('data-f')===f);});
  render();
 }
+
+var galCur=null,galPos=0;
+function galShow(){var it=galCur;document.getElementById('galImg').src=it.photos[galPos];document.getElementById('galImg').alt=it.name+' — photo '+(galPos+1)+' of '+it.photos.length;document.getElementById('galCap').textContent=it.name+' · '+(galPos+1)+' / '+it.photos.length;var nx=new Image();nx.src=it.photos[(galPos+1)%it.photos.length];}
+function openGal(it){galCur=it;galPos=galIdx[it.id]||0;galShow();document.getElementById('galbox').className='open';document.body.style.overflow='hidden';document.getElementById('galClose').focus();}
+function closeGal(){document.getElementById('galbox').className='';document.body.style.overflow='';}
+function galStep(d){galPos=(galPos+d+galCur.photos.length)%galCur.photos.length;if(galCur.id){galIdx[galCur.id]=galPos;}galShow();if(galCur.id)render();}
+document.getElementById('galClose').onclick=closeGal;
+document.getElementById('galPrev').onclick=function(){galStep(-1);};
+document.getElementById('galNext').onclick=function(){galStep(1);};
+document.getElementById('galbox').addEventListener('click',function(e){if(e.target===this)closeGal();});
+document.addEventListener('keydown',function(e){if(document.getElementById('galbox').className!=='open')return;if(e.key==='Escape')closeGal();if(e.key==='ArrowLeft')galStep(-1);if(e.key==='ArrowRight')galStep(1);});
+(function(){var tx=null,box=document.getElementById('galbox');box.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});box.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>42)galStep(dx<0?1:-1);tx=null;},{passive:true});})();
 function tray(){
  var n=Object.keys(picked).length,t=document.getElementById('tray');
  t.className=n?'show':'';
@@ -758,6 +788,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.fk-gallery'),function(b
  var img=box.querySelector('img'),count=box.querySelector('.gcount');
  function show(d){idx=(idx+d+photos.length)%photos.length;img.src=photos[idx];img.alt=name+' \u2014 photo '+(idx+1)+' of '+photos.length;count.textContent=(idx+1)+' / '+photos.length+' photos';var n=new Image();n.src=photos[(idx+1)%photos.length];}
  Array.prototype.forEach.call(box.querySelectorAll('.gbtn'),function(btn){btn.onclick=function(){show(parseInt(btn.getAttribute('data-dir'),10));};});
+ img.onclick=function(){openGal({name:name,photos:photos});galPos=idx;galShow();};
  var tx=null;
  box.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
  box.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>42)show(dx<0?1:-1);tx=null;},{passive:true});
