@@ -287,6 +287,15 @@ footer{background:#000!important;color:var(--mut)!important}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:760px){.herotext{padding:80px 20px 90px}.item{padding:18px}}
 </style>
+
+<style>
+/* hero fix: no text on image */
+.heroin{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch}
+.herophoto{position:relative;inset:auto;min-height:620px}
+.herophoto img{filter:none;object-position:center 28%}
+.herotext{padding:90px 48px 90px 22px;max-width:none;margin:0;align-self:center}
+@media(max-width:760px){.heroin{display:block}.herotext{padding:56px 20px 40px}.herophoto{min-height:380px}}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
