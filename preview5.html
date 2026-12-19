@@ -154,7 +154,7 @@ footer.site .brandline span{color:var(--red)}
 .fab{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .fab button,.fab a{border:0;cursor:pointer;border-radius:999px;padding:14px 20px;font:900 15px Manrope;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.28);min-height:50px;display:inline-flex;align-items:center}
 #askBtn{background:var(--surface);color:var(--ink);border:1.5px solid var(--ink)}
-.fab .wa{background:var(--wa);color:#fff;gap:8px;padding:12px 18px}
+.fab a.wa{min-height:58px}.fab .wa{background:var(--wa);color:#fff;width:58px;height:58px;border-radius:50%;flex-direction:column;gap:0;padding:7px 0 5px;font-size:9.5px;font-weight:900;letter-spacing:.04em;line-height:1}
 #chat{position:fixed;right:16px;bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:61;width:min(380px,calc(100vw - 32px));background:var(--surface);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;display:none;flex-direction:column;max-height:min(560px,72vh)}
 #chat.open{display:flex}
 #chat .head{background:var(--coal);color:#fff;padding:14px 18px;display:flex;align-items:center}
@@ -552,7 +552,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div id="toast" role="status"></div>
 <div id="tray"><b id="traytext"></b><button class="btn btn-wa btn-sm" id="traysend">Send enquiry</button><button class="btn btn-sm" id="trayclear" style="background:transparent;color:#fff;border:1.5px solid #6b655c">Clear</button></div>
 <div class="fab">
-<a class="wa" href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20saw%20your%20website.%20I%20want%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128c4a" transform="translate(5.6 5.6) scale(.53)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Chat us</a>
+<a class="wa" href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20saw%20your%20website.%20I%20want%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128c4a" transform="translate(5.6 5.6) scale(.53)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Chat</a>
 </div>
 <script>
 var WA='2348063492165';
