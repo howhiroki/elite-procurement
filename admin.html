@@ -36,7 +36,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 .preview img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#ece7db;border-radius:8px}
 .preview .tag{color:#8f0b20;font-style:italic;margin-top:14px}
 .preview h3{font-family:"Libre Franklin";font-size:24px;margin:4px 0 8px}
-.preview p{color:var(--mut);margin:0 0 12px}.preview .price{font-size:26px;font-weight:800}
+.preview p{white-space:pre-line;color:var(--mut);margin:0 0 12px}.preview .price{font-size:26px;font-weight:800}
 .preview .price small{display:block;font-size:13px;color:var(--mut)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:800;display:none;z-index:50;max-width:calc(100vw - 32px);text-align:center}
 .hidden{display:none!important}
@@ -65,6 +65,10 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
  </p>
  <div class="card"><h2 style="margin:0 0 6px;font-family:'Libre Franklin'">Products</h2><div id="list"></div></div>
 
+
+ <div class="card"><h2 style="margin:0 0 6px;font-family:'Libre Franklin'">Fashion King</h2>
+ <p class="sub" style="margin:0 0 8px">Edit name/description or hide a category. Photo management comes with the real backend.</p>
+ <div id="fkList"></div></div>
  <div class="card hidden" id="formCard">
   <h2 style="margin:0;font-family:'Libre Franklin'" id="formTitle">Add product</h2>
   <label>Photos</label>
@@ -80,12 +84,12 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <label>Price (₦) — leave empty for “Ask us”</label><input id="fPrice" inputmode="numeric" placeholder="e.g. 15000000">
   <label>Quick details (tick what applies)</label>
   <div class="checks" id="checks">
-   <label><input type="checkbox" value="shipincl"> Shipping + landing included</label>
-   <label><input type="checkbox" value="confirmcost"> Confirm full landed cost</label>
-   <label><input type="checkbox" value="colours"> Colours available — confirm</label>
-   <label><input type="checkbox" value="bulk"> Bulk available</label>
-   <label><input type="checkbox" value="model"> Confirm model / storage</label>
-   <label><input type="checkbox" value="fit"> Send car model + year for fit</label>
+   <label data-cats="cars bikes electronics"><input type="checkbox" value="shipincl"> Shipping + landing included</label>
+   <label data-cats="cars bikes accessories electronics"><input type="checkbox" value="confirmcost"> Confirm full landed cost</label>
+   <label data-cats="cars bikes electronics"><input type="checkbox" value="colours"> Colours available — confirm</label>
+   <label data-cats="bikes electronics"><input type="checkbox" value="bulk"> Bulk available</label>
+   <label data-cats="electronics"><input type="checkbox" value="model"> Confirm model / storage</label>
+   <label data-cats="accessories"><input type="checkbox" value="fit"> Send car model + year for fit</label>
   </div>
   <label>Description (builds itself — edit if you want)</label>
   <textarea id="fDesc" rows="3" placeholder="Tell customers about it…"></textarea>
@@ -133,19 +137,27 @@ function renderList(){
   if(act==='del'&&confirm('Delete '+products[i].name+'?')){products.splice(i,1);save();renderList();toast('Deleted');}
  };});
 }
+function filterTicks(){
+ checks.querySelectorAll('label[data-cats]').forEach(function(l){
+  var show=l.dataset.cats.split(' ').indexOf(fCat.value)>=0;
+  l.style.display=show?'flex':'none';
+  if(!show)l.querySelector('input').checked=false;
+ });
+}
 function buildDesc(){
+ filterTicks();
  var name=fName.value.trim(),cat=fCat.value,ticks={};
  checks.querySelectorAll('input:checked').forEach(function(c){ticks[c.value]=1});
- var parts=[];
- if(name)parts.push(name+' available through us, direct from manufacturers in China.');
- if(ticks.colours)parts.push('Tell us the colour you want — confirm availability with us.');
- if(ticks.bulk)parts.push('For yourself or for resale, bulk available.');
- if(ticks.model)parts.push('Confirm model, storage and colour with us.');
- if(ticks.fit)parts.push('Send us your car model and year so we confirm the right fit.');
- if(ticks.shipincl)parts.push('Shipping + landing included.');
- if(ticks.confirmcost)parts.push('Confirm full landed cost with us.');
- if(cat==='cars'&&!ticks.colours)parts.push('Confirm colour, year and full landed cost with us.');
- fDesc.value=parts.join(' ');
+ var lines=[];
+ if(name)lines.push(name+' available through us, direct from manufacturers in China.');
+ if(ticks.colours)lines.push('Tell us the colour you want \u2014 confirm availability with us.');
+ if(ticks.bulk)lines.push('For yourself or for resale, bulk available.');
+ if(ticks.model)lines.push('Confirm model, storage and colour with us.');
+ if(ticks.fit)lines.push('Send us your car model and year so we confirm the right fit.');
+ if(ticks.shipincl)lines.push('Shipping + landing included.');
+ else if(ticks.confirmcost)lines.push('Confirm full landed cost with us.');
+ if(cat==='cars'&&!ticks.colours&&!ticks.confirmcost)lines.push('Confirm colour, year and full landed cost with us.');
+ fDesc.value=lines.join('\n');
  fNote.value=ticks.shipincl?'Shipping + landing included':ticks.confirmcost?'Confirm full landed cost':'Confirm availability + landed cost';
  preview();
 }
@@ -171,7 +183,7 @@ function openForm(it){
  fPrice.value=it&&it.price!=='Ask us'?it.price.replace(/[^\d]/g,''):'';
  fDesc.value=it?it.desc:'';fNote.value=it?it.note:'';
  checks.querySelectorAll('input').forEach(function(c){c.checked=false});
- thumbs();preview();
+ thumbs();filterTicks();preview();
  formCard.classList.remove('hidden');
  formCard.scrollIntoView({behavior:'smooth'});
 }
@@ -189,7 +201,11 @@ fPhotos.onchange=function(){
 };
 [fName,fPrice,fDesc,fNote].forEach(function(el){el.addEventListener('input',preview);});
 fCat.onchange=buildDesc;
-checks.addEventListener('change',buildDesc);
+checks.addEventListener('change',function(e){
+ if(e.target.value==='shipincl'&&e.target.checked)checks.querySelector('input[value="confirmcost"]').checked=false;
+ if(e.target.value==='confirmcost'&&e.target.checked)checks.querySelector('input[value="shipincl"]').checked=false;
+ buildDesc();
+});
 fName.addEventListener('change',function(){if(!editingId)buildDesc();});
 addBtn.onclick=function(){openForm(null);};
 cancelBtn.onclick=function(){formCard.classList.add('hidden');};
@@ -203,8 +219,27 @@ saveBtn.onclick=function(){
  save();renderList();formCard.classList.add('hidden');
  toast('Published — open the site to see it');
 };
-resetBtn.onclick=function(){if(confirm('Reset to the original 9 products? Your test changes will clear.')){localStorage.removeItem('elite-products-v1');location.reload();}};
-async function enter(){login.classList.add('hidden');dash.classList.remove('hidden');await seed();renderList();showStats();}
+resetBtn.onclick=function(){if(confirm('Reset to the original 9 products? Your test changes will clear.')){localStorage.removeItem('elite-products-v1');localStorage.removeItem('elite-fk-v1');location.reload();}};
+
+var FK=[['agbada','High Fashion Agbada','Agbada with rich embroidery. For weddings and owambe.'],['senators','Senators','Senator styles with neat finishing, in different colours.'],['suits','London Suits','Tuxedos and three-piece suits in gold, white, burgundy and black.'],['shirts','Designer Shirts','Designer shirts in bold prints and colours.'],['shoes','Shoes','Shoes in all sizes.']];
+function fkData(){try{return JSON.parse(localStorage.getItem('elite-fk-v1')||'{}')}catch(e){return{}}}
+function renderFk(){
+ var d=fkData();
+ fkList.innerHTML=FK.map(function(f){
+  var cur=d[f[0]]||{};
+  return '<div class="rowitem"><div class="grow"><b>'+(cur.name||f[1])+(cur.hidden?'<span class="pill red">Hidden</span>':'')+'</b><small>'+(cur.desc||f[2])+'</small></div>'
+  +'<div class="actions"><button class="btn btn-line btn-sm" data-fkedit="'+f[0]+'">Edit</button>'
+  +'<button class="btn btn-line btn-sm" data-fkhide="'+f[0]+'">'+(cur.hidden?'Show':'Hide')+'</button></div></div>';
+ }).join('');
+ fkList.querySelectorAll('[data-fkhide]').forEach(function(b){b.onclick=function(){var d=fkData();d[b.dataset.fkhide]=d[b.dataset.fkhide]||{};d[b.dataset.fkhide].hidden=!d[b.dataset.fkhide].hidden;localStorage.setItem('elite-fk-v1',JSON.stringify(d));renderFk();};});
+ fkList.querySelectorAll('[data-fkedit]').forEach(function(b){b.onclick=function(){
+  var f=FK.filter(function(x){return x[0]===b.dataset.fkedit})[0],d=fkData(),cur=d[f[0]]||{};
+  var name=prompt('Category name',cur.name||f[1]);if(name===null)return;
+  var desc=prompt('Description',cur.desc||f[2]);if(desc===null)return;
+  d[f[0]]={name:name,desc:desc,hidden:cur.hidden};localStorage.setItem('elite-fk-v1',JSON.stringify(d));renderFk();toast('Fashion King updated');
+ };});
+}
+async function enter(){login.classList.add('hidden');dash.classList.remove('hidden');await seed();renderList();renderFk();showStats();}
 loginBtn.onclick=function(){
  if(pw.value===PASS){sessionStorage.setItem('elite-admin','1');enter();}
  else loginErr.textContent='Wrong password.';

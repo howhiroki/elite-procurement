@@ -94,7 +94,7 @@ h2{font-size:clamp(32px,4.6vw,50px);font-weight:900;max-width:720px}
 .item.featured img{height:440px}
 .item .tag{font-family:Newsreader,serif;font-style:italic;font-size:17px;color:var(--red-d)}
 .item h3{font-size:clamp(26px,3.4vw,38px);font-weight:900;margin:6px 0 10px}
-.item p{color:var(--mut);font-size:16.5px;margin:0 0 18px;max-width:480px}
+.item p{white-space:pre-line;color:var(--mut);font-size:16.5px;margin:0 0 18px;max-width:480px}
 .price{font-family:Newsreader,serif;font-weight:600;font-size:32px}
 .price small{display:block;font-family:Manrope;font-weight:700;font-size:13px;color:var(--mut);margin-top:2px}
 .item .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
@@ -705,6 +705,8 @@ document.getElementById('lightboxClose').onclick=closeLetter;
 lightbox.onclick=function(e){if(e.target===lightbox)closeLetter();};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lightbox.className==='open')closeLetter();});
 
+
+try{var _fk=JSON.parse(localStorage.getItem('elite-fk-v1')||'{}');Object.keys(_fk).forEach(function(k){var el=document.getElementById('fk-'+k);if(!el)return;var d=_fk[k];if(d.hidden)el.style.display='none';if(d.name)el.querySelector('h3').textContent=d.name;if(d.desc)el.querySelector('.fk-text p').textContent=d.desc;});}catch(e){}
 /* Fashion King galleries — every photo is an explicit literal path so the
    export embeds each image file for the live site. */
 var FK_PHOTOS={
