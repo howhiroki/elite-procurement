@@ -262,7 +262,7 @@ function buildDesc(){
  else if(ticks.confirmcost)lines.push('Confirm full landed cost with us.');
  if(cat==='cars'&&!ticks.colours&&!ticks.confirmcost)lines.push('Confirm colour, year and full landed cost with us.');
  fDesc.value=lines.join('\n');
- fNote.value=ticks.shipincl?'Shipping + landing included in price':ticks.confirmcost?'Landed cost confirmed on WhatsApp':'Availability confirmed on WhatsApp';
+ fNote.value=ticks.shipincl?'Shipping + landing included in price':'';
  preview();
 }
 var previewEl=document.getElementById('preview');
