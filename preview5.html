@@ -832,7 +832,7 @@ Promise.all([sbGet('categories?select=*&order=sort'),sbGet('products?select=*&or
   mk('all','All');cats.forEach(function(c){mk(c.id,c.name);});
  }
  if(prods.length){
-  ITEMS=prods.map(function(p){return{id:p.id,cat:p.cat,tag:p.tag||'',name:p.name,desc:p.description||'',price:p.price||'Ask us',note:p.note||'',photos:(p.photos&&p.photos.length)?p.photos:['img/5a3c49221baf3c27.jpg'],hidden:p.hidden,soldout:p.soldout};});
+  ITEMS=prods.map(function(p){return{id:p.id,cat:p.cat,tag:p.tag||'',name:p.name,desc:p.description||'',price:p.price||'Ask us',note:p.note||'',photos:(p.photos&&p.photos.length)?p.photos:['img/5a3c49221baf3c27.jpg'],hidden:p.hidden,soldout:p.soldout,featured:!!(p.tag&&p.tag.indexOf('featured')>=0)};});
   render();
  }
  if(fks.length){
