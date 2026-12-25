@@ -41,7 +41,8 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:800;display:none;z-index:50;max-width:calc(100vw - 32px);text-align:center}
 .hidden{display:none!important}
 @media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.checks{grid-template-columns:1fr}.rowitem{align-items:flex-start;flex-wrap:wrap}}
-</style></head><body><div class="wrap">
+</style><style>@media(max-width:640px){.wrap{padding:16px 12px 72px}.card{padding:16px}.btn{min-height:50px}.btn-sm{min-height:46px;padding:10px 14px}input,select,textarea{font-size:16px;min-height:52px}.actions .btn{flex:1 1 30%}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:24px}}</style>
+</head><body><div class="wrap">
 <div id="login">
  <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Live dashboard — changes publish to the site for everyone.</p>
  <div class="card" style="max-width:420px">
@@ -80,8 +81,8 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <label>Customer name</label><input id="tCustomer">
   <label>Customer phone</label><input id="tPhone">
   <label>Package description</label><input id="tDesc" placeholder="e.g. 2 cartons shoes">
-  <label>Status</label><select id="tStatus"><option>Received in China</option><option>Packed</option><option>Shipped from China</option><option>In transit</option><option>Arrived in Nigeria</option><option>Arrived in Abuja</option><option>Ready for pickup</option><option>Delivered</option></select>
-  <label>Destination</label><input id="tDest" placeholder="e.g. Abuja">
+  <label>Status</label><select id="tStatus"><option>Received in China</option><option>Packed</option><option>Shipped from China</option><option>In transit</option><option>Arrived in destination country</option><option>Out for delivery</option><option>Ready for pickup</option><option>Delivered</option></select>
+  <label>Destination</label><input id="tDest" placeholder="e.g. Lagos, Nigeria / Accra, Ghana">
   <label>Package picture</label><input id="tPhoto" type="file" accept="image/*">
   <label>Clearance / customs amount (₦)</label><input id="tClearance" placeholder="e.g. 45000">
   <label>Amount paid (₦)</label><input id="tPaid" placeholder="e.g. 120000">
@@ -486,7 +487,7 @@ saveTrackBtn.onclick=async function(){
   var row={tracking_id:tId.value.trim().toUpperCase(),customer_name:tCustomer.value,phone:tPhone.value,description:tDesc.value,status:tStatus.value,destination:tDest.value,clearance_amount:tClearance.value,amount_paid:tPaid.value,photo_url:photo||(old?old.photo_url:null),updated_at:new Date().toISOString()};
   if(editingTrack&&editingTrack!==row.tracking_id)throw new Error('Tracking ID cannot change — delete and add again');
   await api('shipments',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});
-  await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:row.tracking_id,status:row.status,location:(/china|packed|received/i.test(row.status||'')?'China':(/nigeria|abuja|lagos|delivered|arrived/i.test(row.status||'')?row.destination:'')),note:tNote.value})});
+  await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:row.tracking_id,status:row.status,location:(/china|packed|received/i.test(row.status||'')?'China':(/delivered|arrived|out for delivery|ready/i.test(row.status||'')?row.destination:'')),note:tNote.value})});
   trackForm.classList.add('hidden');await loadTracks();toast('Tracking saved — customer can track on site');
  }catch(e){toast('Could not save tracking: '+e.message);}
 };
