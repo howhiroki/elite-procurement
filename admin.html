@@ -507,7 +507,7 @@ function printReceipt(s){
  +'<tr><td>Amount paid</td><td>₦'+esc(s.amount_paid||'-')+'</td></tr>'
  +'<tr><td>Date</td><td>'+new Date().toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+'</td></tr></table>'
  +(s.photo_url?'<p><img src="'+esc(s.photo_url)+'" style="max-width:320px"></p>':'')
- +'<div class="stamp">ELITE PROCUREMENT</div><p>WhatsApp +234 806 349 2165 · China +86 18406502681</p><script>window.print()<\/script><script>
+ +'<div class="stamp">ELITE PROCUREMENT</div><p>WhatsApp +234 806 349 2165 · China +86 18406502681</p><script>window.print()<\/script>'
 function showTab(t){document.querySelectorAll('.tabnav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});document.querySelectorAll('[data-sec]').forEach(function(el){el.style.display=el.dataset.sec===t?'':'none'});window.scrollTo(0,0)}
 document.querySelectorAll('.tabnav button').forEach(function(b){b.onclick=function(){showTab(b.dataset.tab)}});
 var _st=showTab;showTab('home');
