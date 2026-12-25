@@ -125,7 +125,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
    <option value="cars">Cars</option><option value="bikes">Bikes</option>
    <option value="accessories">Car Accessories</option><option value="electronics">Electronics</option>
   </select>
-  <label style="display:flex;gap:10px;align-items:center;font-weight:800"><input type="checkbox" id="fFeatured" style="width:auto"> Featured product</label>
+  <input type="checkbox" id="fFeatured" style="display:none">
   <label>Product name</label><input id="fName" placeholder="e.g. Toyota Corolla 2020">
   <label>Price (₦): leave empty for “Ask us”</label><input id="fPrice" inputmode="numeric" placeholder="e.g. 15000000">
   <label>Quick details (tick what applies)</label>
@@ -139,7 +139,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   </div>
   <label>Description (builds itself: edit if you want)</label>
   <textarea id="fDesc" rows="3" placeholder="Tell customers about it…"></textarea>
-  <label>Small note under price</label><input id="fNote" placeholder="e.g. Confirm colour + landed cost">
+  <input id="fNote" type="hidden">
   <h3 style="font-family:"Barlow Condensed"">Preview</h3>
   <div class="preview" id="preview"></div>
   <p style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0">
