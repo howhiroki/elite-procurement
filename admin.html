@@ -494,7 +494,7 @@ saveTrackBtn.onclick=async function(){
 };
 function printReceipt(s){
  var w=window.open('','_blank');
- w.document.write('<html><head><title>Receipt '+esc(s.tracking_id)+'</title><style>body{font-family:Arial;padding:32px;color:#111}h1{margin:0}.red{color:#d9232e}table{width:100%;border-collapse:collapse;margin-top:20px}td{border:1px solid #ddd;padding:10px}.stamp{border:3px solid #1faa55;color:#1faa55;display:inline-block;padding:6px 14px;font-weight:bold;transform:rotate(-4deg);margin-top:24px}</style><script>history.replaceState(null,'',location.pathname.replace(/\.html$/,'')+location.hash)</script></head><body>'
+ w.document.write('<html><head><title>Receipt '+esc(s.tracking_id)+'</title><style>body{font-family:Arial;padding:32px;color:#111}h1{margin:0}.red{color:#d9232e}table{width:100%;border-collapse:collapse;margin-top:20px}td{border:1px solid #ddd;padding:10px}.stamp{border:3px solid #1faa55;color:#1faa55;display:inline-block;padding:6px 14px;font-weight:bold;transform:rotate(-4deg);margin-top:24px}</style></head><body>'
  +'<h1><span class="red">ELITE</span> PROCUREMENT AND LOGISTICS SERVICES</h1><p>Electronic Receipt</p><table>'
  +'<tr><td>Tracking ID</td><td><b>'+esc(s.tracking_id)+'</b></td></tr>'
  +'<tr><td>Customer</td><td>'+esc(s.customer_name||'')+' '+esc(s.phone||'')+'</td></tr>'
