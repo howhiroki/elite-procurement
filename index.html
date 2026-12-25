@@ -7,55 +7,54 @@
 <meta name="description" content="Elite Group Official. We buy, ship and deliver goods from China to your doorstep. Track your package, get a quote, chat on WhatsApp.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
-<meta name="theme-color" content="#0e3b2e">
+<meta name="theme-color" content="#071e38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0e3b2e;--navy2:#0a2c22;--red:#c98a1b;--ink:#22302a;--mut:#5f6f66;--line:#e3ddcf;--bg:#f7f3ea;--wa:#1faa55}
+:root{--navy:#0b2a4a;--navy2:#08203a;--red:#d9232e;--ink:#1c2733;--mut:#5b6b7a;--line:#dfe6ec;--bg:#f4f7fa;--wa:#1faa55}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.55}
+body{font-family:Barlow,system-ui,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.55}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:0;color:var(--navy);line-height:1.05}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--navy);line-height:1.05}
 h2{font-size:clamp(32px,5vw,46px);margin-bottom:10px}
 .kick{color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:13px;margin-bottom:8px}
 .sub{color:var(--mut);max-width:640px;margin-bottom:28px}
 section{padding:64px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;font-weight:700;padding:14px 26px;border-radius:99px;border:0;cursor:pointer;font-size:16px;min-height:52px}
-.btn:hover{background:#a87414}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;font-weight:700;padding:14px 26px;border-radius:4px;border:0;cursor:pointer;font-size:16px;min-height:52px}
+.btn:hover{background:#b91c26}
 .btn-wa{background:var(--wa)}
 .btn-wa:hover{background:#178a45}
 .btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .hero-wrap{position:relative;background:#071e38}
-.topbar{background:#0a2c22;color:#dcebe2;font-size:14px}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:60;color:#e8f1f9;font-size:14px;border-bottom:1px solid rgba(255,255,255,.25)}
 .topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;padding-top:11px;padding-bottom:11px;align-items:center}
 .topbar b{color:#fff}
 .topbar .sp{flex:1}
 .topbar a:hover{color:#fff;text-decoration:underline}
-.btn-estimate{background:#c98a1b;color:#fff;font-weight:800;padding:10px 18px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
-.btn-estimate:hover{background:#a87414;text-decoration:none!important}
-header{background:#fbf8f1;border-bottom:1px solid #e3ddcf;position:sticky;top:0;z-index:55}
+.btn-estimate{background:#1673e6;color:#fff;font-weight:800;padding:10px 18px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.btn-estimate:hover{background:#0f5fc4;text-decoration:none!important}
+header{position:absolute;top:46px;left:0;right:0;z-index:55;background:transparent}
 .head{display:flex;align-items:center;gap:24px;padding-top:16px;padding-bottom:16px}
 .logo{display:inline-flex;align-items:center;flex:none}
 .logo img{height:62px;width:auto}
-nav{margin-left:auto;display:flex;gap:28px;font-weight:700;color:#0e3b2e;font-size:15.5px}
-nav a{padding:8px 0;border-bottom:3px solid transparent}
+nav{margin-left:auto;display:flex;gap:30px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.05em;font-size:15px}
+nav a{padding:8px 0;border-bottom:3px solid transparent;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 nav a:hover{border-color:var(--red)}
-.burger{display:none;margin-left:auto;background:#0e3b2e;border:0;border-radius:8px;font-size:26px;color:#fff;cursor:pointer;padding:4px 12px}
-.hero{position:relative;background:#f7f3ea;padding:0}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;width:100%;padding-top:56px;padding-bottom:64px}
-.hero-img{border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(14,59,46,.25);min-height:520px;background:url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;position:relative}
-.hero-img span{position:absolute;left:18px;bottom:18px;background:rgba(10,44,34,.92);color:#f7f3ea;padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px}
-.hero .kick{color:#c98a1b}
-.hero h1{color:#0e3b2e;font-size:clamp(44px,6vw,76px)}
-.hero h1 em{font-style:italic;color:#c98a1b}
-.hero p{color:#43554c;font-size:19px;margin:18px 0 28px;max-width:560px}
+.burger{display:none;margin-left:auto;background:rgba(7,30,56,.55);border:1px solid rgba(255,255,255,.5);border-radius:6px;font-size:28px;color:#fff;cursor:pointer;padding:4px 12px}
+.hero{position:relative;color:#fff;padding:0;min-height:min(100vh,900px);display:flex;align-items:center;
+ background:linear-gradient(90deg,rgba(5,22,42,.82) 0%,rgba(5,22,42,.55) 52%,rgba(5,22,42,.18) 100%),url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=2000&q=80') center 42%/cover no-repeat}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;width:100%;padding-top:190px;padding-bottom:84px}
+.hero .kick{color:#ffb3b9}
+.hero h1{color:#fff;font-size:clamp(48px,7vw,88px);text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero h1 em{font-style:normal;color:#ff5560}
+.hero p{color:#e6eff8;font-size:19px;margin:18px 0 28px;max-width:560px}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn-learn{background:#0e3b2e;color:#fff}
-.btn-learn:hover{background:#14503d}
-.track-card{background:#fff;color:var(--ink);border:1px solid #e3ddcf;border-radius:18px;padding:24px;margin-top:26px;box-shadow:0 14px 34px rgba(14,59,46,.12)}
+.btn-learn{background:#fff;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;box-shadow:6px 6px 0 rgba(224,35,46,.9)}
+.btn-learn:hover{background:#eef4fa}
+.track-card{background:rgba(255,255,255,.97);color:var(--ink);border-radius:10px;padding:28px;box-shadow:0 22px 50px rgba(0,0,0,.4)}
 .track-card h3{font-size:27px;margin-bottom:6px}
 .track-card p{color:var(--mut);font-size:15px;margin:0 0 16px}
 .track-row{display:flex;gap:10px}
@@ -87,7 +86,7 @@ footer .logo img{height:58px}
 .checks li:before{content:"✓ ";color:var(--red);font-weight:800}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .step{border-top:4px solid var(--navy);padding-top:16px}
-.step b.num{font-family:Fraunces,Georgia,serif;font-size:40px;color:var(--red);display:block;line-height:1}
+.step b.num{font-family:"Barlow Condensed";font-size:40px;color:var(--red);display:block;line-height:1}
 .step h3{font-size:22px;margin:6px 0}
 .step p{color:var(--mut);font-size:15px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
@@ -101,7 +100,7 @@ footer .logo img{height:58px}
 .price{font-size:21px;font-weight:800;color:var(--red);margin:8px 0 14px}
 .prod .btn{width:100%}
 .fk{background:var(--navy2);color:#fff}
-.fk h2{color:#fff}.fk .sub{color:#cfe0d6}
+.fk h2{color:#fff}.fk .sub{color:#b9cbdd}
 .fk .card{color:var(--ink)}
 .quote{background:var(--bg)}
 .qgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px}
@@ -112,9 +111,9 @@ footer .logo img{height:58px}
 .contact-lines div{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:6px;padding:16px 18px}
 .contact-lines small{display:block;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:700;font-size:12px}
 .contact-lines b{color:var(--navy);font-size:19px}
-footer{background:var(--navy2);color:#cfe0d6;padding:52px 0 0}
+footer{background:var(--navy2);color:#b9cbdd;padding:52px 0 0}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding-bottom:38px}
-footer h4{color:#fff;font-family:Fraunces,Georgia,serif;font-size:20px;margin-bottom:14px}
+footer h4{color:#fff;text-transform:uppercase;font-family:"Barlow Condensed";font-size:20px;margin-bottom:14px}
 footer ul{list-style:none;display:grid;gap:9px}
 footer a:hover{color:#fff}
 .copy{border-top:1px solid rgba(255,255,255,.14);padding:18px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px}
@@ -130,16 +129,16 @@ footer a:hover{color:#fff}
  .strip .wrap{grid-template-columns:1fr 1fr}
  .strip div{border-top:1px solid var(--line)}
  .fgrid{grid-template-columns:1fr 1fr}
- nav{display:none;position:absolute;top:100%;left:14px;right:14px;background:#0e3b2e;border-radius:10px;flex-direction:column;gap:0;padding:10px 20px 16px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+ nav{display:none;position:absolute;top:100%;left:14px;right:14px;background:rgba(7,30,56,.97);border-radius:10px;flex-direction:column;gap:0;padding:10px 20px 16px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
  nav.open{display:flex}
  nav a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)}
  .burger{display:block}
- .hero .wrap{padding-top:40px;padding-bottom:48px}.hero-img{min-height:320px}
+ .hero .wrap{padding-top:200px;padding-bottom:56px}
 }
 @media(max-width:560px){
  section{padding:46px 0}
  .grid3,.steps{grid-template-columns:1fr}
- .hero .wrap{padding-top:34px;padding-bottom:42px}.logo img{height:50px}.hero-img{min-height:260px}.topbar .wrap{gap:6px 16px}
+ .hero{min-height:0}.hero .wrap{padding-top:196px;padding-bottom:48px}.logo img{height:50px}header{top:74px}.topbar .wrap{gap:6px 16px}
  .hero-cta .btn{flex:1}
  .track-row{flex-direction:column}
  .track-row .btn{width:100%}
@@ -156,8 +155,8 @@ footer a:hover{color:#fff}
   <span class="hide-s">China line: <b>+86 184 0650 2681</b></span>
   <span class="sp"></span>
   <a href="#tracking" class="hide-s">Track package</a>
-  <a href="admin.html" class="hide-s">Admin login</a>
-  <a class="btn-estimate" href="#quote">Get a quote</a>
+  
+  <a class="btn-estimate" href="#quote">Request an estimate</a>
 </div></div>
 
 <header><div class="wrap head">
@@ -175,13 +174,14 @@ footer a:hover{color:#fff}
 
 <div class="hero"><div class="wrap">
   <div>
-    <div class="kick">China buying &amp; delivery</div>
-    <h1>From China's markets to <em>your front door.</em></h1>
+    <div class="kick">Straightforward shipping</div>
+    <h1>A simpler way to send <em>your goods</em> overseas</h1>
     <p>Elite Group Official handles your orders from China — buying, packing, shipping and delivery to your doorstep. Cars, electronics, fashion and general goods.</p>
     <div class="hero-cta">
-      <a class="btn btn-learn" href="#services">See our services</a>
+      <a class="btn btn-learn" href="#services">Learn more</a>
       <a class="btn btn-wa" href="https://wa.me/2348063492165?text=Hello%20Elite%20Group%20Official%2C%20I%20want%20to%20order" target="_blank" rel="noopener">Chat on WhatsApp</a>
     </div>
+  </div>
   <div class="track-card" id="tracking">
     <h3>Track your package</h3>
     <p>Enter the tracking ID we gave you. No login needed.</p>
@@ -191,8 +191,6 @@ footer a:hover{color:#fff}
     </div>
     <div id="trackResult"></div>
   </div>
-  </div>
-  <div class="hero-img" role="img" aria-label="Containers ready for shipping"><span>Buying · Shipping · Delivery</span></div>
 </div></div>
 </div>
 
@@ -231,7 +229,7 @@ footer a:hover{color:#fff}
       <li>Careful packing</li>
       <li>Doorstep delivery</li>
     </ul>
-    <a class="btn btn-wa" href="https://wa.me/2348063492165?text=Hello%20Elite%20Group%20Official" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
+    
   </div>
 </div></section>
 
@@ -259,7 +257,7 @@ footer a:hover{color:#fff}
   <div class="kick">Fashion King</div>
   <h2>Men's fashion</h2>
   <p class="sub">Agbada, senators, suits, shirts and shoes. Enquire on WhatsApp for prices and available styles.</p>
-  <div class="grid3" id="fkGrid"><p class="note" style="color:#cfe0d6">Loading fashion…</p></div>
+  <div class="grid3" id="fkGrid"><p class="note" style="color:#b9cbdd">Loading fashion…</p></div>
 </div></section>
 
 <section><div class="wrap">
@@ -311,7 +309,7 @@ footer a:hover{color:#fff}
     <div><h4>Customers</h4><ul>
       <li><a href="#tracking">Track package</a></li>
       <li><a href="https://wa.me/2348063492165" target="_blank" rel="noopener">WhatsApp us</a></li>
-      <li><a href="admin.html">Admin login</a></li>
+      
     </ul></div>
     <div><h4>Contact</h4><ul>
       <li>WhatsApp: +234 806 349 2165</li>
@@ -324,7 +322,7 @@ footer a:hover{color:#fff}
 
 <div class="floats">
   <button class="f-live" type="button" onclick="if(window.smartsupp)smartsupp('chat:open')">Live support</button>
-  <a class="f-wa" href="https://wa.me/2348063492165?text=Hello%20Elite%20Group%20Official" target="_blank" rel="noopener">WhatsApp chat</a>
+  
 </div>
 
 <script>
