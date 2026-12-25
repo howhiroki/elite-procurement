@@ -38,13 +38,13 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 .preview h3{font-family:"Barlow Condensed";font-size:26px;margin:0 0 8px;text-transform:uppercase;color:var(--navy)}
 .preview p{white-space:pre-line;color:var(--mut);margin:0 0 12px}.preview .price{font-size:21px;font-weight:800;color:var(--red);margin:8px 0 14px}
 .preview .price small{display:block;font-size:13px;color:var(--mut)}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:#fff;border-radius:4px;padding:12px 20px;font-weight:800;display:none;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:#fff;border-radius:4px;padding:12px 20px;font-weight:800;display:none;z-index:80;max-width:calc(100vw - 32px);text-align:center}
 .hidden{display:none!important}
 @media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.checks{grid-template-columns:1fr}.rowitem{align-items:flex-start;flex-wrap:wrap}}
 .adminbar{background:var(--navy);margin:-20px -16px 18px;padding:14px 16px;display:flex;align-items:center;gap:12px}.adminbar img{background:#fff;border-radius:6px;padding:4px 8px;height:44px;width:210px;object-fit:contain}.adminbar b{color:#fff;margin-left:auto}
 .tabnav{display:flex;gap:8px;margin:0 0 16px;position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0}.tabnav button{flex:1;border:2px solid var(--navy);background:#fff;color:var(--navy);font:800 15px Barlow;padding:12px 4px;border-radius:4px;cursor:pointer}.tabnav button.on{background:var(--navy);color:#fff}
-@media(max-width:640px){.tabnav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:8px;background:var(--navy);z-index:60}.tabnav button{border-color:transparent;background:transparent;color:#c7d6e5;font-size:13px;padding:10px 2px}.tabnav button.on{background:var(--red);color:#fff}.wrap{padding-bottom:96px}}
-</style><style>@media(max-width:640px){.wrap{padding:16px 12px 72px}.card{padding:16px}.btn{min-height:50px}.btn-sm{min-height:46px;padding:10px 14px}input,select,textarea{font-size:16px;min-height:52px}.actions .btn{flex:1 1 30%}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:24px}.adminbar img{width:170px;height:38px}h1{font-size:28px}.preview{max-width:100%}.actions{width:100%}.thumbs img{width:72px;height:56px}#login .card{max-width:100%!important}}</style>
+@media(max-width:640px){.tabnav{position:fixed;top:auto;left:0;right:0;bottom:0;margin:0;padding:8px;background:var(--navy);z-index:60}.tabnav button{border-color:transparent;background:transparent;color:#c7d6e5;font-size:13px;padding:10px 2px}.tabnav button.on{background:var(--red);color:#fff}.wrap{padding-bottom:140px}html{scroll-padding-bottom:110px}}
+</style><style>@media(max-width:640px){.wrap{padding:16px 12px 72px}.card{padding:16px}.btn{min-height:50px}.btn-sm{min-height:46px;padding:10px 14px}input,select,textarea{font-size:16px;min-height:52px}.actions .btn{flex:1 1 30%}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:24px}.adminbar{margin:-16px -12px 18px}.adminbar img{width:170px;height:38px}h1{font-size:28px}.preview{max-width:100%}.actions{width:100%}.thumbs img{width:72px;height:56px}#login .card{max-width:100%!important}}</style>
 <script>history.replaceState(null,'',location.pathname.replace(/\.html$/,'')+location.hash)</script></head><body><div class="wrap">
 <div id="login"><img src="logo.svg" alt="Elite Group Official" style="height:56px;width:264px;max-width:100%;object-fit:contain;object-position:left;margin-bottom:14px">
  <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Live dashboard: changes publish to the site for everyone.</p>
@@ -155,8 +155,8 @@ var SB_URL='https://qyewxfwsiexoycpzsnfl.supabase.co';
 var SB_KEY='sb_publishable_XJyyoHz7MTiiLbpgqLelVQ_bVZa4VOv';
 var session=null;try{session=JSON.parse(localStorage.getItem('elite-session')||'null');}catch(e){}
 var products=[],categories=[],fkCats=[],editingId=null,formPhotos=[],fkEditing=null,fkFormPhotos=[],statEvents=[];
-function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},3800);}
-function toastUndo(t,fn){var e=document.getElementById('toast');e.innerHTML='';e.appendChild(document.createTextNode(t+' '));var b=document.createElement('button');b.textContent='Undo';b.style.cssText='background:#fff;color:#111;border:0;border-radius:999px;padding:4px 14px;font-weight:900;cursor:pointer';b.onclick=async function(){e.style.display='none';try{await fn();await loadAll();toast('Restored');}catch(err){toast('Restore failed: '+err.message);}};e.appendChild(b);e.style.display='block';setTimeout(function(){e.style.display='none';},12000);}
+var _toastTimer=null;function toast(t){var e=document.getElementById('toast');clearTimeout(_toastTimer);e.textContent=t;e.style.display='block';_toastTimer=setTimeout(function(){e.style.display='none'},3800);}
+function toastUndo(t,fn){var e=document.getElementById('toast');clearTimeout(_toastTimer);e.innerHTML='';e.appendChild(document.createTextNode(t+' '));var b=document.createElement('button');b.textContent='Undo';b.style.cssText='background:#fff;color:#111;border:0;border-radius:999px;padding:4px 14px;font-weight:900;cursor:pointer';b.onclick=async function(){e.style.display='none';try{await fn();await loadAll();toast('Restored');}catch(err){toast('Restore failed: '+err.message);}};e.appendChild(b);e.style.display='block';_toastTimer=setTimeout(function(){e.style.display='none';},12000);}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('cat'+Date.now());}
 async function refreshSession(){
@@ -190,28 +190,8 @@ async function loadAll(){
  categories=await api('categories?select=*&order=sort');
  products=await api('products?select=*&order=sort');
  fkCats=await api('fk_categories?select=*&order=sort');
- if(!products.length||!fkCats.length)await seedFromSite();
  try{statEvents=await api('stats_events?select=*&order=created_at.desc&limit=5000');}catch(e){statEvents=[];}
  renderCats();renderList();renderFk();showStats();
-}
-async function seedFromSite(){
- var html=await (await fetch('./')).text();
- if(!products.length){
-  var items=eval(html.match(/var ITEMS=(\[[\s\S]*?\]);\n/)[1]);
-  for(var i=0;i<items.length;i++){var p=items[i];
-   await api('products',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:p.id,cat:p.cat,name:p.name,tag:p.tag,price:p.price,description:p.desc,note:p.note,photos:p.photos,sort:i})});
-  }
-  products=await api('products?select=*&order=sort');
- }
- if(!fkCats.length){
-  var fk=eval('('+html.match(/var FK_PHOTOS=(\{[\s\S]*?\});/)[1]+')');
-  var meta=[['agbada','High Fashion Agbada','Agbada with rich embroidery. For weddings and owambe.'],['senators','Senators','Senator styles with neat finishing, in different colours.'],['suits','London Suits','Tuxedos and three-piece suits in gold, white, burgundy and black.'],['shirts','Designer Shirts','Designer shirts in bold prints and colours.'],['shoes','Shoes','Shoes in all sizes.']];
-  for(var j=0;j<meta.length;j++){
-   await api('fk_categories',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:meta[j][0],name:meta[j][1],description:meta[j][2],photos:fk[meta[j][0]],sort:j})});
-  }
-  fkCats=await api('fk_categories?select=*&order=sort');
- }
- toast('Catalog loaded into live database');
 }
 function catName(id){var c=categories.filter(function(x){return x.id===id})[0];return c?c.name:id;}
 function renderCats(){
@@ -318,12 +298,7 @@ function openForm(it){fPhotos.value='';
  checks.querySelectorAll('input').forEach(function(c){c.checked=false;});
  if(it){var _d=(it.description||'')+' '+(it.note||'');
   var setTick=function(v,on){var el=checks.querySelector('input[value="'+v+'"]');if(el)el.checked=!!on;};
-  setTick('shipincl',/shipping \+ landing included/i.test(_d));
-  setTick('confirmcost',/confirm full landed/i.test(_d));
-  setTick('colours',/colours? available/i.test(_d));
-  setTick('bulk',/bulk available/i.test(_d));
-  setTick('model',/model, storage/i.test(_d));
-  setTick('fit',/car model and year/i.test(_d));}
+  setTick('bulk',/bulk available/i.test(_d));}
  fHidden.checked=!!(it&&it.hidden);
  thumbs();filterTicks();preview();
  formCard.classList.remove('hidden');formCard.scrollIntoView({behavior:'smooth'});
@@ -343,13 +318,9 @@ fPhotos.onchange=function(){readPhotos(fPhotos.files,formPhotos,function(){thumb
 [fName,fDesc,fNote,fFeatured].forEach(function(el){el.addEventListener('input',preview);});
 fPrice.addEventListener('input',function(){var d=fPrice.value.replace(/[^\d]/g,'');fPrice.value=d?Number(d).toLocaleString('en-NG'):'';preview();});
 fCat.onchange=buildDesc;
-checks.addEventListener('change',function(e){
- if(e.target.value==='shipincl'&&e.target.checked)checks.querySelector('input[value="confirmcost"]').checked=false;
- if(e.target.value==='confirmcost'&&e.target.checked)checks.querySelector('input[value="shipincl"]').checked=false;
- buildDesc();
-});
+checks.addEventListener('change',buildDesc);
 fName.addEventListener('change',function(){if(!editingId)buildDesc();});
-addBtn.onclick=function(){openForm(null);};
+addBtn.onclick=function(){showTab('shop');openForm(null);};
 cancelBtn.onclick=function(){formCard.classList.add('hidden');};
 saveBtn.onclick=async function(){
  if(!fName.value.trim()){toast('Add a product name first');fName.focus();return;}
@@ -375,12 +346,11 @@ function renderFk(){
  fkList.querySelectorAll('[data-fkedit]').forEach(function(b){b.onclick=function(){openFkForm(b.dataset.fkedit);};});
  fkList.querySelectorAll('[data-fkhide]').forEach(function(b){b.onclick=async function(){
   var f=fkCats.filter(function(x){return x.id===b.dataset.fkhide;})[0];
-  await api('fk_categories?id=eq.'+encodeURIComponent(f.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({hidden:!f.hidden})});
-  await loadAll();
+  try{await api('fk_categories?id=eq.'+encodeURIComponent(f.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({hidden:!f.hidden})});await loadAll();toast(f.hidden?'Showing on site':'Hidden from site');}catch(e){toast('Failed: '+e.message);}
  };});
  fkList.querySelectorAll('[data-fkdel]').forEach(function(b){b.onclick=async function(){
   if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},8000);return;}
-  var snap=fkCats.filter(function(x){return x.id===b.dataset.fkdel;})[0];await api('fk_categories?id=eq.'+encodeURIComponent(b.dataset.fkdel),{method:'DELETE'});await loadAll();toastUndo('Deleted '+snap.name+'.',function(){return api('fk_categories',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(snap)});});
+  var snap=fkCats.filter(function(x){return x.id===b.dataset.fkdel;})[0];try{await api('fk_categories?id=eq.'+encodeURIComponent(b.dataset.fkdel),{method:'DELETE'});await loadAll();toastUndo('Deleted '+snap.name+'.',function(){return api('fk_categories',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(snap)});});}catch(e){toast('Failed: '+e.message);}
  };});
 }
 function fkThumbsRender(){
@@ -420,6 +390,7 @@ async function enter(){
  try{await loadAll();}catch(e){if(/jwt|expired/i.test(e.message)){session=null;localStorage.removeItem('elite-session');location.reload();}else toast('Could not load live data: '+e.message);}
 }
 loginBtn.onclick=async function(){
+ if(!email.value.trim()||!pw.value){loginErr.textContent='Enter email and password.';return;}
  loginErr.textContent='';loginBtn.disabled=true;loginBtn.textContent='Logging in\u2026';
  try{
   var r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email.value.trim(),password:pw.value})});
@@ -431,18 +402,6 @@ loginBtn.onclick=async function(){
  loginBtn.disabled=false;loginBtn.textContent='Log in';
 };
 pw.addEventListener('keydown',function(e){if(e.key==='Enter')loginBtn.click();});
-restoreBtn.onclick=async function(){restoreBtn.disabled=true;restoreBtn.textContent='Restoring...';
- try{
-  var html=await (await fetch('./')).text();
-  var items=eval(html.match(/var ITEMS=(\[[\s\S]*?\]);\n/)[1]);
-  var added=0;
-  for(var i=0;i<items.length;i++){var p=items[i];
-   if(products.some(function(x){return x.id===p.id;}))continue;
-   await api('products',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:p.id,cat:p.cat,name:p.name,tag:p.tag,price:p.price,description:p.desc,note:p.note,photos:p.photos,sort:i})});added++;
-  }
-  await loadAll();toast(added?('Restored '+added+' original product(s)'):'Original catalog already complete');
- }catch(e){toast('Restore failed: '+e.message);}restoreBtn.disabled=false;restoreBtn.textContent='Restore original catalog';
-};
 logoutBtn.onclick=function(){session=null;localStorage.removeItem('elite-session');location.reload();};
 if(session&&session.access_token)enter();
 var shipments=[],editingTrack=null;
@@ -473,12 +432,14 @@ function openTrack(s){
  tId.value=s?s.tracking_id:('ELITE-'+Math.floor(100000+Math.random()*900000));
  tCustomer.value=s?s.customer_name||'':'';tPhone.value=s?s.phone||'':'';tDesc.value=s?s.description||'':'';
  tStatus.value=s?s.status||'Received in China':'Received in China';tDest.value=s?s.destination||'':'';
- tClearance.value=s?s.clearance_amount||'':'';tPaid.value=s?s.amount_paid||'':'';tNote.value='';
+ tClearance.value=s?s.clearance_amount||'':'';tPaid.value=s?s.amount_paid||'':'';tNote.value='';tPhoto.value='';
  trackForm.scrollIntoView({behavior:'smooth'});
 }
 addTrackBtn.onclick=function(){openTrack(null);};
 cancelTrackBtn.onclick=function(){trackForm.classList.add('hidden');};
 saveTrackBtn.onclick=async function(){
+ if(!tId.value.trim()){toast('Add a tracking ID first');tId.focus();return;}
+ if(!tCustomer.value.trim()){toast('Add the customer name first');tCustomer.focus();return;}
  try{
   var photo='';
   if(tPhoto.files&&tPhoto.files[0]){var rd=new FileReader();photo=await new Promise(function(res){rd.onload=function(){res(rd.result);};rd.readAsDataURL(tPhoto.files[0]);});photo=(await uploadPhotos([photo]))[0];}
@@ -493,7 +454,7 @@ saveTrackBtn.onclick=async function(){
 function printReceipt(s){
  var w=window.open('','_blank');
  w.document.write('<html><head><title>Receipt '+esc(s.tracking_id)+'</title><style>body{font-family:Arial;padding:32px;color:#111}h1{margin:0}.red{color:#d9232e}table{width:100%;border-collapse:collapse;margin-top:20px}td{border:1px solid #ddd;padding:10px}.stamp{border:3px solid #1faa55;color:#1faa55;display:inline-block;padding:6px 14px;font-weight:bold;transform:rotate(-4deg);margin-top:24px}</style></head><body>'
- +'<h1><span class="red">ELITE</span> PROCUREMENT AND LOGISTICS SERVICES</h1><p>Electronic Receipt</p><table>'
+ +'<h1><span class="red">ELITE</span> GROUP OFFICIAL</h1><p>Electronic Receipt</p><table>'
  +'<tr><td>Tracking ID</td><td><b>'+esc(s.tracking_id)+'</b></td></tr>'
  +'<tr><td>Customer</td><td>'+esc(s.customer_name||'')+' '+esc(s.phone||'')+'</td></tr>'
  +'<tr><td>Package</td><td>'+esc(s.description||'')+'</td></tr>'
@@ -502,7 +463,7 @@ function printReceipt(s){
  +'<tr><td>Amount paid</td><td>₦'+esc(s.amount_paid||'-')+'</td></tr>'
  +'<tr><td>Date</td><td>'+new Date().toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+'</td></tr></table>'
  +(s.photo_url?'<p><img src="'+esc(s.photo_url)+'" style="max-width:320px"></p>':'')
- +'<div class="stamp">ELITE PROCUREMENT</div><p>WhatsApp +234 806 349 2165 · China +86 18406502681</p><script>window.print()<\/script>'
+ +'<div class="stamp">ELITE GROUP OFFICIAL</div><p>WhatsApp +234 806 349 2165 · China +86 18406502681</p><script>window.print()<\/script>'
  +'</body></html>');
  w.document.close();
 }
@@ -511,7 +472,6 @@ var _loadAll=loadAll;loadAll=async function(){await _loadAll();await loadTracks(
 function showTab(t){document.querySelectorAll('.tabnav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});document.querySelectorAll('[data-sec]').forEach(function(el){el.style.display=el.dataset.sec===t?'':'none'});window.scrollTo(0,0);var d={home:'See site views, clicks and enquiries.',track:'Add packages, update movement, print receipts.',shop:'Upload, edit or remove products and prices.',fk:'Edit Fashion King photos and categories.'};document.getElementById('tabDesc').textContent=d[t]}
 document.querySelectorAll('.tabnav button').forEach(function(b){b.onclick=function(){showTab(b.dataset.tab)}});
 showTab('home');
-document.getElementById('addBtn').addEventListener('click',function(){showTab('shop')});
 </script><script>
 document.addEventListener('click',function(e){
  var ph=e.target.closest('.preview .ph');if(!ph)return;

@@ -20,7 +20,7 @@ nav a{padding:8px 0;border-bottom:3px solid transparent}nav a:hover,nav a.on{bor
 .hero h1{font-size:clamp(46px,6.5vw,80px)}.hero h1 em{font-style:normal;color:var(--red)}.hero p{color:var(--mut);font-size:19px;margin:18px 0 28px;max-width:540px}
 .hero>div img,.heroimg{border-radius:10px;height:100%;min-height:360px;object-fit:cover;width:100%}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.pagehero{background:linear-gradient(90deg,rgba(5,22,42,.88),rgba(5,22,42,.55)),url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80') center/cover;color:#fff;padding:64px 0}
+.pagehero{background:linear-gradient(90deg,rgba(5,22,42,.88),rgba(5,22,42,.55)),url('img/hero-containers.jpg') center/cover;color:#fff;padding:64px 0}
 .pagehero h1{color:#fff;font-size:clamp(42px,6vw,68px)}.pagehero p{color:#dbe7f2;margin-top:10px;max-width:620px;font-size:18px}
 .trackband{background:var(--navy);color:#fff;padding:34px 0}.trackband .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
 .trackband h3{color:#fff;font-size:30px}.track-row{display:flex;gap:10px}.track-row input{flex:1;min-width:0;padding:14px;border:0;border-radius:4px;font-size:16px;text-transform:uppercase}
@@ -109,4 +109,10 @@ img.onclick=function(){if(photos.length>1){idx=(idx+1)%photos.length;show();}};r
 </script><script>document.getElementById('quoteForm').addEventListener('submit',function(e){e.preventDefault();
 var f=new FormData(e.target);
 var msg='Hello Elite Group Official, I need a quote.\nName: '+f.get('name')+'\nItem: '+f.get('item')+(f.get('qty')?'\nQuantity: '+f.get('qty'):'')+(f.get('city')?'\nDelivery: '+f.get('city'):'')+'\nShipping: '+f.get('method');
-window.open(waLink(msg),'_blank');});</script><script type="text/javascript">var _smartsupp=_smartsupp||{};_smartsupp.key='aec4d2259493a5f6e43ec4cf828e5db097d844c6';window.smartsupp||(function(d){var s,c,o=smartsupp=function(){o._.push(arguments)};o._=[];s=d.getElementsByTagName('script')[0];c=d.createElement('script');c.type='text/javascript';c.charset='utf-8';c.async=true;c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);})(document);</script></body></html>
+window.open(waLink(msg),'_blank');});</script><script>(function(){function post(kind,value,productId){try{fetch('https://qyewxfwsiexoycpzsnfl.supabase.co/rest/v1/stats_events',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_XJyyoHz7MTiiLbpgqLelVQ_bVZa4VOv',Authorization:'Bearer sb_publishable_XJyyoHz7MTiiLbpgqLelVQ_bVZa4VOv','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:kind,value:value||null,product_id:productId||null,source:document.referrer?new URL(document.referrer).hostname:'direct'})});}catch(e){}}
+post('views',location.pathname);
+document.addEventListener('click',function(e){var a=e.target.closest('a[href*="wa.me"]');if(!a)return;post('waClicks',location.pathname);
+var card=a.closest('.prod');if(card){var h=card.querySelector('h3');var name=h?h.textContent.trim():'';if(location.pathname.indexOf('fashion')>=0)post('fkEnquiries',name);else post('enquiries',name,name);}});
+var q=document.getElementById('quoteForm');if(q)q.addEventListener('submit',function(){var item=q.querySelector('[name=item]');post('quoteRequests',item?item.value:'');});
+document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){var c=v.closest('.card');var h=c?c.querySelector('h3'):null;post('videoPlays',h?h.textContent.trim():(v.getAttribute('src')||''));},{once:true});});
+})();</script><script type="text/javascript">var _smartsupp=_smartsupp||{};_smartsupp.key='aec4d2259493a5f6e43ec4cf828e5db097d844c6';window.smartsupp||(function(d){var s,c,o=smartsupp=function(){o._.push(arguments)};o._=[];s=d.getElementsByTagName('script')[0];c=d.createElement('script');c.type='text/javascript';c.charset='utf-8';c.async=true;c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);})(document);</script></body></html>
