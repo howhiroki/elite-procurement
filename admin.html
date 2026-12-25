@@ -57,7 +57,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 </div>
 
 <div id="dash" class="hidden"><div class="adminbar"><img src="logo.svg" alt="Elite Group Official"><b>Admin</b></div><div class="tabnav"><button data-tab="home" class="on">Dashboard</button><button data-tab="track">Trackers</button><button data-tab="shop">Products</button><button data-tab="fk">Fashion</button></div>
- <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Upload/remove products, add price, manage tracking. Simple buttons, live publishing. Live: publishing updates the site for everyone.</p>
+ <h1><span>ELITE</span> DASHBOARD</h1><p class="sub" id="tabDesc">See site views, clicks and enquiries.</p>
  <div class="stats" data-sec="home">
   <div class="stat"><b id="stViews">0</b><span>Site views</span></div>
   <div class="stat"><b id="stWa">0</b><span>WhatsApp clicks</span></div>
@@ -512,7 +512,7 @@ function printReceipt(s){
 }
 var _loadAll=loadAll;loadAll=async function(){await _loadAll();await loadTracks();};if(session)loadTracks();
 </script><script>
-function showTab(t){document.querySelectorAll('.tabnav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});document.querySelectorAll('[data-sec]').forEach(function(el){el.style.display=el.dataset.sec===t?'':'none'});window.scrollTo(0,0)}
+function showTab(t){document.querySelectorAll('.tabnav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});document.querySelectorAll('[data-sec]').forEach(function(el){el.style.display=el.dataset.sec===t?'':'none'});window.scrollTo(0,0);var d={home:'See site views, clicks and enquiries.',track:'Add packages, update movement, print receipts.',shop:'Upload, edit or remove products and prices.',fk:'Edit Fashion King photos and categories.'};document.getElementById('tabDesc').textContent=d[t]}
 document.querySelectorAll('.tabnav button').forEach(function(b){b.onclick=function(){showTab(b.dataset.tab)}});
 showTab('home');
 document.getElementById('addBtn').addEventListener('click',function(){showTab('shop')});
