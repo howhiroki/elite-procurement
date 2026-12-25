@@ -83,11 +83,11 @@ var img=card.querySelector('img'),count=card.querySelector('.count');function sh
 var prev=card.querySelector('.prev'),next=card.querySelector('.next');
 if(prev)prev.onclick=function(){idx=(idx-1+photos.length)%photos.length;show();};
 if(next)next.onclick=function(){idx=(idx+1)%photos.length;show();};
-return card;}
+img.style.cursor='zoom-in';img.onclick=function(){var lb=document.getElementById('lightbox');document.getElementById('lightboxImg').src=photos[idx];lb.style.display='flex';};return card;}
 </script><script>sbGet('fk_categories?select=*&order=sort').then(function(fks){
 var box=document.getElementById('fkGrid');box.innerHTML='';
 fks.filter(function(f){return !f.hidden;}).forEach(function(f){
 box.appendChild(galleryCard(f.name,f.description||'','',(f.photos&&f.photos.length)?f.photos:['img/5a3c49221baf3c27.jpg'],
 'Hello Elite Group Official, I am interested in Fashion King '+f.name+'. Please send me prices and available styles.'));});
 if(!box.children.length)box.innerHTML='<p class="note">New styles coming soon.</p>';
-}).catch(function(){document.getElementById('fkGrid').innerHTML='<p class="note">Styles are loading slowly. Please refresh shortly.</p>';});</script><script type="text/javascript">var _smartsupp=_smartsupp||{};_smartsupp.key='aec4d2259493a5f6e43ec4cf828e5db097d844c6';window.smartsupp||(function(d){var s,c,o=smartsupp=function(){o._.push(arguments)};o._=[];s=d.getElementsByTagName('script')[0];c=d.createElement('script');c.type='text/javascript';c.charset='utf-8';c.async=true;c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);})(document);</script></body></html>
+}).catch(function(){document.getElementById('fkGrid').innerHTML='<p class="note">Styles are loading slowly. Please refresh shortly.</p>';});</script><script type="text/javascript">var _smartsupp=_smartsupp||{};_smartsupp.key='aec4d2259493a5f6e43ec4cf828e5db097d844c6';window.smartsupp||(function(d){var s,c,o=smartsupp=function(){o._.push(arguments)};o._=[];s=d.getElementsByTagName('script')[0];c=d.createElement('script');c.type='text/javascript';c.charset='utf-8';c.async=true;c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);})(document);</script><div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;align-items:center;justify-content:center" onclick="this.style.display='none'"><img id="lightboxImg" style="max-width:96%;max-height:96%;object-fit:contain"></div></body></html>
