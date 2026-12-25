@@ -486,7 +486,7 @@ saveTrackBtn.onclick=async function(){
   var row={tracking_id:tId.value.trim().toUpperCase(),customer_name:tCustomer.value,phone:tPhone.value,description:tDesc.value,status:tStatus.value,destination:tDest.value,clearance_amount:tClearance.value,amount_paid:tPaid.value,photo_url:photo||(old?old.photo_url:null),updated_at:new Date().toISOString()};
   if(editingTrack&&editingTrack!==row.tracking_id)throw new Error('Tracking ID cannot change — delete and add again');
   await api('shipments',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});
-  await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:row.tracking_id,status:row.status,location:row.destination,note:tNote.value})});
+  await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:row.tracking_id,status:row.status,location:(/china|packed|received/i.test(row.status||'')?'China':(/nigeria|abuja|lagos|delivered|arrived/i.test(row.status||'')?row.destination:'')),note:tNote.value})});
   trackForm.classList.add('hidden');await loadTracks();toast('Tracking saved — customer can track on site');
  }catch(e){toast('Could not save tracking: '+e.message);}
 };

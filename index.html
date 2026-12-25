@@ -903,12 +903,12 @@ Promise.all([sbGet('categories?select=*&order=sort'),sbGet('products?select=*&or
  var btn=document.getElementById('trackBtn'),input=document.getElementById('trackInput'),out=document.getElementById('trackResult');
  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
  function show(s,updates){
-  var arrived=/nigeria|abuja|lagos|delivered/i.test((s.status||'')+' '+(s.destination||''));
+  var st=s.status||'';var arrived=/nigeria|abuja|lagos|delivered|arrived/i.test(st)&&!/china|packed|received|in transit|shipped|left/i.test(st);
   var h='<h3 style="margin:0 0 6px">'+esc(s.tracking_id)+'</h3><p><b>Status:</b> '+esc(s.status||'In transit')+(arrived?' — in Nigeria':'')+'</p>';
   if(s.description)h+='<p><b>Package:</b> '+esc(s.description)+'</p>';
   if(s.destination)h+='<p><b>Destination:</b> '+esc(s.destination)+'</p>';
   if(s.photo_url)h+='<img src="'+esc(s.photo_url)+'" alt="Your package">';
-  if(updates&&updates.length){h+='<div class="timeline">'+updates.map(function(u){return '<div><b>'+esc(u.status||u.location||'Update')+'</b><span>'+new Date(u.created_at).toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+(u.location?' · '+esc(u.location):'')+'</span>'+(u.note?'<p style="margin:4px 0">'+esc(u.note)+'</p>':'')+'</div>';}).join('')+'</div>';}
+  if(updates&&updates.length){h+='<div class="timeline">'+updates.map(function(u){var loc=u.location||'';if(/china|packed|received/i.test(u.status||'')&&loc===s.destination)loc='China';return '<div><b>'+esc(u.status||loc||'Update')+'</b><span>'+new Date(u.created_at).toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+(loc?' · '+esc(loc):'')+'</span>'+(u.note?'<p style="margin:4px 0">'+esc(u.note)+'</p>':'')+'</div>';}).join('')+'</div>';}
   out.innerHTML=h;
  }
  async function track(){
