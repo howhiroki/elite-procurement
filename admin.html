@@ -257,11 +257,11 @@ function renderList(){
  var by={};statEvents.forEach(function(e){if(e.kind==='enquiries'&&e.product_id)by[e.product_id]=(by[e.product_id]||0)+1;});
  list.innerHTML=products.map(function(it,i){
   return '<div class="rowitem"><img src="'+esc(it.photos&&it.photos[0]||'')+'" alt="">'
-  +'<div class="grow"><b>'+esc(it.name)+(it.hidden?'<span class="pill red">Hidden</span>':'')+(it.soldout?'<span class="pill gold">Sold out</span>':'')+'</b>'
+  +'<div class="grow"><b>'+esc(it.name)+(it.hidden?'<span class="pill red">Hidden</span>':'')+'</b>'
   +'<small>'+esc(it.tag||catName(it.cat))+' · '+esc(it.price)+' · '+(it.photos?it.photos.length:0)+' photos · '+(by[it.id]||0)+' enquiries</small></div>'
   +'<div class="actions"><button class="btn btn-line btn-sm" data-act="edit" data-i="'+i+'">Edit</button>'
   +'<button class="btn btn-line btn-sm" data-act="hide" data-i="'+i+'">'+(it.hidden?'Show':'Hide')+'</button>'
-  +'<button class="btn btn-line btn-sm" data-act="sold" data-i="'+i+'">'+(it.soldout?'In stock':'Sold out')+'</button>'
+  +'<button class="btn btn-line btn-sm" data-act="copy" data-i="'+i+'">Copy link</button>'
   +'<button class="btn btn-line btn-sm" data-act="del" data-i="'+i+'">Delete</button></div></div>';
  }).join('')||'<p class="sub">No products yet.</p>';
  list.querySelectorAll('button').forEach(function(b){b.onclick=async function(){
@@ -269,7 +269,7 @@ function renderList(){
   try{
    if(act==='edit')openForm(it);
    if(act==='hide'){await api('products?id=eq.'+encodeURIComponent(it.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({hidden:!it.hidden})});await loadAll();toast(it.hidden?'Showing on site':'Hidden from site');}
-   if(act==='sold'){await api('products?id=eq.'+encodeURIComponent(it.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({soldout:!it.soldout})});await loadAll();}
+   if(act==='copy'){await navigator.clipboard.writeText(location.origin+'/shop');toast('Shop link copied');}
    if(act==='del'){if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},8000);return;}var snap=Object.assign({},it);await api('products?id=eq.'+encodeURIComponent(it.id),{method:'DELETE'});await loadAll();toastUndo('Deleted '+it.name+'.',function(){return api('products',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(snap)});});}
   }catch(e){toast('Failed: '+e.message);}
  };});
