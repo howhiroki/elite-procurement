@@ -32,10 +32,10 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 .thumbs img{width:84px;height:64px;object-fit:cover;border-radius:8px}
 .thumbs button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer}
 .thumbs .cover{position:absolute;left:4px;bottom:4px;background:var(--gold);font-size:10px;font-weight:900;border-radius:99px;padding:2px 7px}
-.preview{border:1px solid var(--line);border-top:4px solid var(--red);border-radius:0;padding:0;background:#fff;max-width:430px;overflow:hidden}.preview .pad{padding:18px}
+.preview{border:1px solid var(--line);border-radius:12px;padding:0;background:#fff;max-width:430px;overflow:hidden}.preview .pad{padding:18px}.preview .btn{background:#1faa55;border-color:#1faa55}
 .preview img{width:100%;height:230px;object-fit:cover;background:#edf1f5;border-radius:0;display:block}
 .preview .tag{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
-.preview h3{font-family:"Barlow Condensed";font-size:24px;margin:4px 0 8px}
+.preview h3{font-family:"Barlow Condensed";font-size:26px;margin:0 0 8px;text-transform:uppercase;color:var(--navy)}
 .preview p{white-space:pre-line;color:var(--mut);margin:0 0 12px}.preview .price{font-size:26px;font-weight:800}
 .preview .price small{display:block;font-size:13px;color:var(--mut)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:#fff;border-radius:4px;padding:12px 20px;font-weight:800;display:none;z-index:50;max-width:calc(100vw - 32px);text-align:center}
@@ -392,7 +392,7 @@ function fkThumbsRender(){
  fkThumbs.querySelectorAll('button').forEach(function(b){b.onclick=function(){fkFormPhotos.splice(+b.dataset.i,1);fkThumbsRender();fkPreviewRender();};});
 }
 function fkPreviewRender(){
- fkPreview.innerHTML=(fkFormPhotos[0]?'<img src="'+esc(fkFormPhotos[0])+'">':'')+'<div class="pad"><div class="tag">Fashion King</div><h3>'+esc(fkName.value.trim()||'Category name')+'</h3><p>'+esc(fkDesc.value.trim()||'Description will show here.')+'</p><div class="price">Ask us<small>Price confirmed on WhatsApp</small></div><button class="btn btn-red" style="width:100%;margin-top:14px">Enquire on WhatsApp</button></div>';
+ fkPreview.innerHTML=(fkFormPhotos[0]?'<img src="'+esc(fkFormPhotos[0])+'">':'')+'<div class="pad"><h3>'+esc(fkName.value.trim()||'Category name')+'</h3><p>'+esc(fkDesc.value.trim()||'Description will show here.')+'</p><div class="price">Ask us<small>Price confirmed on WhatsApp</small></div><button class="btn btn-red" style="width:100%;margin-top:14px">Enquire on WhatsApp</button></div>';
 }
 function openFkForm(key){
  fkEditing=key;
