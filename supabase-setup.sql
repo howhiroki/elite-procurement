@@ -41,3 +41,16 @@ insert into public.fk_categories(id,name,description,photos,hidden,sort) values(
 insert into public.fk_categories(id,name,description,photos,hidden,sort) values('suits','London Suits','Tuxedos and three-piece suits in gold, white, burgundy and black.','["img/2f625a1c63a7da4c.jpg", "img/515a29fa7967c326.jpg", "img/b020993b4a76ef0d.jpg", "img/1dd7b2766a029811.jpg", "img/78e5336cfe14254b.jpg", "img/5d3f745ce38f515d.jpg", "img/89794f9f5cd139a1.jpg", "img/f359cbeb5f3083be.jpg", "img/6f19d9d195fd9c0c.jpg", "img/894685fefae66922.jpg"]'::jsonb,false,2) on conflict(id) do nothing;
 insert into public.fk_categories(id,name,description,photos,hidden,sort) values('shirts','Designer Shirts','Designer shirts in bold prints and colours.','["img/fd76db4a12653383.jpg", "img/fe3298c9a2a9d098.jpg", "img/0c9e2ee2e635bde6.jpg", "img/368125bc81e7c774.jpg", "img/e1c63fe4e838985e.jpg", "img/94a5501ec379f2ab.jpg", "img/b5b0cf65e4333e33.jpg", "img/ce4e5d7ec0c5cdd0.jpg", "img/f5b39192596d66f4.jpg"]'::jsonb,false,3) on conflict(id) do nothing;
 insert into public.fk_categories(id,name,description,photos,hidden,sort) values('shoes','Shoes','Shoes in all sizes.','["img/e190499e1c84f8a0.jpg", "img/ffdec13e15ddeac1.jpg", "img/141f03c485ac696b.jpg", "img/774188f24dfd78dc.jpg", "img/b62e3509314c1418.jpg", "img/76af586455cb83a7.jpg", "img/1547d9545adb620a.jpg", "img/0ff59202f793266c.jpg", "img/b13fa898256c6676.jpg", "img/5cf89f55112cb7d2.jpg"]'::jsonb,false,4) on conflict(id) do nothing;
+
+-- Tracking (Dec 25): run this section once in Supabase SQL Editor if shipments table is missing
+create table if not exists public.shipments(tracking_id text primary key,customer_name text,phone text,description text,status text default 'Received in China',origin text default 'China',destination text,photo_url text,clearance_amount text,amount_paid text,created_at timestamptz default now(),updated_at timestamptz default now());
+create table if not exists public.shipment_updates(id bigint generated always as identity primary key,tracking_id text references public.shipments(tracking_id) on delete cascade,status text,location text,note text,created_at timestamptz default now());
+alter table public.shipments enable row level security;
+alter table public.shipment_updates enable row level security;
+grant select on public.shipments,public.shipment_updates to anon,authenticated;
+grant select,insert,update,delete on public.shipments,public.shipment_updates to authenticated;
+grant usage,select on sequence public.shipment_updates_id_seq to authenticated;
+drop policy if exists "public tracking read" on public.shipments; create policy "public tracking read" on public.shipments for select to anon,authenticated using(true);
+drop policy if exists "admin tracking write" on public.shipments; create policy "admin tracking write" on public.shipments for all to authenticated using(true) with check(true);
+drop policy if exists "public tracking updates read" on public.shipment_updates; create policy "public tracking updates read" on public.shipment_updates for select to anon,authenticated using(true);
+drop policy if exists "admin tracking updates write" on public.shipment_updates; create policy "admin tracking updates write" on public.shipment_updates for all to authenticated using(true) with check(true);

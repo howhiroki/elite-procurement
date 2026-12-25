@@ -53,7 +53,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 </div>
 
 <div id="dash" class="hidden">
- <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Manage products and see site stats. Live — publishing updates the site for everyone.</p>
+ <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Upload/remove products, add price, manage tracking. Simple buttons, live publishing. Live — publishing updates the site for everyone.</p>
  <div class="stats">
   <div class="stat"><b id="stViews">0</b><span>Site views</span></div>
   <div class="stat"><b id="stWa">0</b><span>WhatsApp clicks</span></div>
@@ -70,7 +70,25 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <button class="btn btn-line" id="restoreBtn">Restore original catalog</button>
   <button class="btn btn-line" id="logoutBtn">Log out</button>
  </p>
- <div class="card"><h2 style="margin:0 0 6px;font-family:'Libre Franklin'">Categories</h2><div id="catList"></div><p style="display:flex;gap:10px;margin:14px 0 0"><input id="newCatName" placeholder="New category name, e.g. Generators" style="flex:1"><button class="btn btn-red btn-sm" id="addCatConfirm">Add</button></p></div>
+ <div class="card" id="trackersCard"><h2 style="margin:0 0 6px;font-family:'Libre Franklin'">TRACKERS</h2>
+ <p class="sub" style="margin:0 0 10px">Simple: add a package, give customer the tracking ID, add updates as it moves. Print receipt when needed.</p>
+ <p id="trackSetup" class="sub" style="color:var(--red)"></p>
+ <button class="btn btn-red" id="addTrackBtn" type="button">+ Add Tracking</button>
+ <div id="trackList" style="margin-top:12px"></div>
+ <div id="trackForm" class="hidden">
+  <label>Tracking ID</label><input id="tId" placeholder="ELITE-123456">
+  <label>Customer name</label><input id="tCustomer">
+  <label>Customer phone</label><input id="tPhone">
+  <label>Package description</label><input id="tDesc" placeholder="e.g. 2 cartons shoes">
+  <label>Status</label><select id="tStatus"><option>Received in China</option><option>Packed</option><option>Shipped from China</option><option>In transit</option><option>Arrived in Nigeria</option><option>Arrived in Abuja</option><option>Ready for pickup</option><option>Delivered</option></select>
+  <label>Destination</label><input id="tDest" placeholder="e.g. Abuja">
+  <label>Package picture</label><input id="tPhoto" type="file" accept="image/*">
+  <label>Clearance / customs amount (₦)</label><input id="tClearance" placeholder="e.g. 45000">
+  <label>Amount paid (₦)</label><input id="tPaid" placeholder="e.g. 120000">
+  <label>Update note (location / movement)</label><input id="tNote" placeholder="e.g. Left Guangzhou airport">
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0"><button class="btn btn-wa" id="saveTrackBtn" type="button">Save tracking</button><button class="btn btn-line" id="cancelTrackBtn" type="button">Cancel</button></p>
+ </div></div>
+<div class="card"><h2 style="margin:0 0 6px;font-family:'Libre Franklin'">Categories</h2><div id="catList"></div><p style="display:flex;gap:10px;margin:14px 0 0"><input id="newCatName" placeholder="New category name, e.g. Generators" style="flex:1"><button class="btn btn-red btn-sm" id="addCatConfirm">Add</button></p></div>
  <div class="card"><h2 style="margin:0 0 6px;font-family:'Libre Franklin'">Products</h2><div id="list"></div></div>
 
 
@@ -427,4 +445,66 @@ restoreBtn.onclick=async function(){restoreBtn.disabled=true;restoreBtn.textCont
 };
 logoutBtn.onclick=function(){session=null;localStorage.removeItem('elite-session');location.reload();};
 if(session&&session.access_token)enter();
+</script>
+var shipments=[],editingTrack=null;
+async function loadTracks(){
+ try{shipments=await api('shipments?select=*&order=created_at.desc');trackSetup.textContent='';}
+ catch(e){shipments=[];trackSetup.textContent='Tracking table not set up yet — Swan must run the tracking SQL section in Supabase SQL Editor once.';}
+ renderTracks();
+}
+function renderTracks(){
+ trackList.innerHTML=shipments.map(function(s,i){return '<div class="rowitem">'+(s.photo_url?'<img src="'+esc(s.photo_url)+'">':'')+'<div class="grow"><b>'+esc(s.tracking_id)+'</b><small>'+esc(s.customer_name||'')+' · '+esc(s.status||'')+' · '+esc(s.destination||'')+'</small></div><div class="actions">'
+ +'<button class="btn btn-line btn-sm" data-t="view" data-i="'+i+'">View Details</button>'
+ +'<button class="btn btn-line btn-sm" data-t="update" data-i="'+i+'">Updates</button>'
+ +'<button class="btn btn-line btn-sm" data-t="receipt" data-i="'+i+'">Print Receipt</button>'
+ +'<button class="btn btn-line btn-sm" data-t="edit" data-i="'+i+'">Edit</button>'
+ +'<button class="btn btn-line btn-sm" data-t="copy" data-i="'+i+'">Copy Tracking Number</button>'
+ +'<button class="btn btn-line btn-sm" data-t="del" data-i="'+i+'">Delete</button></div></div>';}).join('')||'<p class="sub">No packages yet. Tap Add Tracking.</p>';
+ trackList.querySelectorAll('button').forEach(function(b){b.onclick=async function(){
+  var s=shipments[+b.dataset.i],act=b.dataset.t;
+  if(act==='copy'){await navigator.clipboard.writeText(s.tracking_id);toast('Tracking number copied');}
+  if(act==='edit'||act==='update'){openTrack(s);}
+  if(act==='view'){toast(s.tracking_id+': '+(s.status||'')+' — '+(s.description||''));openTrack(s);}
+  if(act==='receipt'){printReceipt(s);}
+  if(act==='del'){if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},8000);return;}await api('shipments?tracking_id=eq.'+encodeURIComponent(s.tracking_id),{method:'DELETE'});await loadTracks();toast('Tracking deleted');}
+ };});
+}
+function openTrack(s){
+ editingTrack=s?s.tracking_id:null;trackForm.classList.remove('hidden');
+ tId.value=s?s.tracking_id:('ELITE-'+Math.floor(100000+Math.random()*900000));
+ tCustomer.value=s?s.customer_name||'':'';tPhone.value=s?s.phone||'':'';tDesc.value=s?s.description||'':'';
+ tStatus.value=s?s.status||'Received in China':'Received in China';tDest.value=s?s.destination||'':'';
+ tClearance.value=s?s.clearance_amount||'':'';tPaid.value=s?s.amount_paid||'':'';tNote.value='';
+ trackForm.scrollIntoView({behavior:'smooth'});
+}
+addTrackBtn.onclick=function(){openTrack(null);};
+cancelTrackBtn.onclick=function(){trackForm.classList.add('hidden');};
+saveTrackBtn.onclick=async function(){
+ try{
+  var photo='';
+  if(tPhoto.files&&tPhoto.files[0]){var rd=new FileReader();photo=await new Promise(function(res){rd.onload=function(){res(rd.result);};rd.readAsDataURL(tPhoto.files[0]);});photo=(await uploadPhotos([photo]))[0];}
+  var old=shipments.filter(function(x){return x.tracking_id===editingTrack;})[0];
+  var row={tracking_id:tId.value.trim().toUpperCase(),customer_name:tCustomer.value,phone:tPhone.value,description:tDesc.value,status:tStatus.value,destination:tDest.value,clearance_amount:tClearance.value,amount_paid:tPaid.value,photo_url:photo||(old?old.photo_url:null),updated_at:new Date().toISOString()};
+  if(editingTrack&&editingTrack!==row.tracking_id)throw new Error('Tracking ID cannot change — delete and add again');
+  await api('shipments',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});
+  await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:row.tracking_id,status:row.status,location:row.destination,note:tNote.value})});
+  trackForm.classList.add('hidden');await loadTracks();toast('Tracking saved — customer can track on site');
+ }catch(e){toast('Could not save tracking: '+e.message);}
+};
+function printReceipt(s){
+ var w=window.open('','_blank');
+ w.document.write('<html><head><title>Receipt '+esc(s.tracking_id)+'</title><style>body{font-family:Arial;padding:32px;color:#111}h1{margin:0}.red{color:#c8102e}table{width:100%;border-collapse:collapse;margin-top:20px}td{border:1px solid #ddd;padding:10px}.stamp{border:3px solid #128c4a;color:#128c4a;display:inline-block;padding:6px 14px;font-weight:bold;transform:rotate(-4deg);margin-top:24px}</style></head><body>'
+ +'<h1><span class="red">ELITE</span> PROCUREMENT AND LOGISTICS SERVICES</h1><p>Electronic Receipt</p><table>'
+ +'<tr><td>Tracking ID</td><td><b>'+esc(s.tracking_id)+'</b></td></tr>'
+ +'<tr><td>Customer</td><td>'+esc(s.customer_name||'')+' '+esc(s.phone||'')+'</td></tr>'
+ +'<tr><td>Package</td><td>'+esc(s.description||'')+'</td></tr>'
+ +'<tr><td>Status / Destination</td><td>'+esc(s.status||'')+' / '+esc(s.destination||'')+'</td></tr>'
+ +'<tr><td>Clearance / customs</td><td>₦'+esc(s.clearance_amount||'—')+'</td></tr>'
+ +'<tr><td>Amount paid</td><td>₦'+esc(s.amount_paid||'—')+'</td></tr>'
+ +'<tr><td>Date</td><td>'+new Date().toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+'</td></tr></table>'
+ +(s.photo_url?'<p><img src="'+esc(s.photo_url)+'" style="max-width:320px"></p>':'')
+ +'<div class="stamp">ELITE PROCUREMENT</div><p>WhatsApp +234 806 349 2165 · China +86 18406502681</p><script>window.print()<\/script></body></html>');
+ w.document.close();
+}
+var _loadAll=loadAll;loadAll=async function(){await _loadAll();await loadTracks();};if(session)loadTracks();
 </script></body></html>

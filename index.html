@@ -234,6 +234,20 @@ nav a.fk-link{color:var(--blue)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 section[id]{scroll-margin-top:92px}
+
+/* Classic business + tracking Dec25 */
+.masthead{position:sticky;top:0;z-index:40;background:#fff;border-bottom:3px solid var(--red,#c8102e)}
+.hero{background:#fff}
+.stockhero{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid #ddd5c4}
+.stockhero img{width:100%;height:min(46vw,380px);object-fit:cover;display:block}
+.stockhero figcaption{padding:10px 14px;background:#f7f2e7;color:#555;font-weight:700;font-size:13px}
+#tracking{background:#f7f2e7}
+.trackbox{background:#fff;border:1px solid #ddd5c4;border-radius:16px;padding:20px;max-width:760px}
+.trackrow{display:flex;gap:10px;flex-wrap:wrap}.trackrow input{flex:1;min-width:220px;padding:14px;border:1.5px solid #ddd5c4;border-radius:10px;font:700 16px Manrope;text-transform:uppercase}
+.trackresult{margin-top:16px}.trackresult img{max-width:100%;border-radius:12px}
+.timeline{border-left:3px solid #c8102e;margin:16px 0 0 8px;padding-left:18px}.timeline div{margin:0 0 14px}.timeline b{display:block}.timeline span{color:#6f6a5e;font-weight:700;font-size:13px}
+.supportbtn{position:fixed;left:16px;bottom:16px;z-index:45;background:#141210;color:#fff;border-radius:999px;padding:12px 18px;font:800 14px Manrope;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(max-width:760px){.supportbtn{bottom:76px}}
 </style>
 
 <style>
@@ -346,7 +360,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <header class="masthead"><div class="wrap">
 <div class="brand"><span class="elite">ELITE</span> PROCUREMENT<br>AND LOGISTICS SERVICES
 <small>Import &amp; export from China.</small></div>
-<nav><a href="#director">About us</a><a href="#catalog">Available now</a><a class="fk-link" href="#fashion">Fashion King</a><a href="#how">How it works</a><a href="#shipped">Videos</a><a href="#quote">Get a quote</a></nav>
+<nav><a href="#director">About us</a><a href="#tracking">Track package</a><a href="#catalog">Available now</a><a class="fk-link" href="#fashion">Fashion King</a><a href="#how">How it works</a><a href="#shipped">Videos</a><a href="#quote">Get a quote</a></nav>
 </div></header>
 <div class="hero"><div class="wrap heroin">
 <div class="herotext">
@@ -355,10 +369,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p class="lead">We deal directly with the company manufacturers of any product you request. No third parties. No middle men. We pack, ship and deliver your goods to your doorstep in Nigeria, securely and on time.</p>
 <div class="herocta">
 <a class="btn btn-wa" href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20saw%20your%20website.%20I%20want%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Chat with us on WhatsApp</a>
-<a class="btn btn-line" href="#catalog">See what's available</a>
+<a class="btn btn-line" href="#tracking">Track your package</a><a class="btn btn-line" href="#catalog">See what's available</a>
 </div>
 </div>
 </div></div>
+<div class="wrap"><figure class="stockhero"><img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=80" alt="Shipping containers ready for export" loading="lazy"><figcaption>China to Nigeria — procurement, shipping and delivery handled by our team.</figcaption></figure></div>
 <div class="divider" aria-hidden="true"><div><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span><span>Cars</span><span>✦</span><span>Bikes</span><span>✦</span><span>Phones</span><span>✦</span><span>Car Accessories</span><span>✦</span><span>China → Nigeria</span><span>✦</span><span>No middle men</span><span>✦</span></div></div>
 <section id="director"><div class="wrap director">
 <figure class="flyer">
@@ -389,6 +404,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <img src="img/186ff0dee4145e93.jpg" alt="Elite Procurement and Logistics Services China flyer — We carry your trust, with call and WhatsApp numbers" width="736" height="736" loading="lazy" decoding="async">
 <figcaption>We carry your trust.</figcaption>
 </figure>
+</div></section>
+<section id="tracking"><div class="wrap">
+<div class="label">Track your package</div><h2>Enter your tracking ID.</h2>
+<p class="sub">No login needed. Use the tracking ID we sent you to see where your package is.</p>
+<div class="trackbox"><div class="trackrow"><input id="trackInput" placeholder="e.g. ELITE-123456" aria-label="Tracking ID"><button class="btn btn-red" id="trackBtn" type="button">Track</button></div>
+<div class="trackresult" id="trackResult"><p class="note">Your package status, movements and picture will show here.</p></div></div>
 </div></section>
 <section id="catalog"><div class="wrap">
 <div class="label">Available now</div>
@@ -563,6 +584,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <button class="gclose" id="galClose" type="button" aria-label="Close full-size photo">&times;</button>
 <div id="galCap"></div>
 </div>
+<!-- Live support: replace href with Smartsupp chat link when Paul creates Smartsupp account; Paul replies himself in Smartsupp app -->
+<a class="supportbtn" id="liveSupport" href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20need%20support." target="_blank" rel="noopener">Live support</a>
 <div id="toast" role="status"></div>
 <div id="tray"><b id="traytext"></b><button class="btn btn-wa btn-sm" id="traysend">Send enquiry</button><button class="btn btn-sm" id="trayclear" style="background:transparent;color:#fff;border:1.5px solid #6b655c">Clear</button></div>
 <div class="fab">
@@ -874,6 +897,36 @@ Promise.all([sbGet('categories?select=*&order=sort'),sbGet('products?select=*&or
   });
  }
 }).catch(function(){/* offline/paused: built-in catalog stays */});
+</script>
+<script>
+(function(){
+ var btn=document.getElementById('trackBtn'),input=document.getElementById('trackInput'),out=document.getElementById('trackResult');
+ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ function show(s,updates){
+  var arrived=/nigeria|abuja|lagos|delivered/i.test((s.status||'')+' '+(s.destination||''));
+  var h='<h3 style="margin:0 0 6px">'+esc(s.tracking_id)+'</h3><p><b>Status:</b> '+esc(s.status||'In transit')+(arrived?' — in Nigeria':'')+'</p>';
+  if(s.description)h+='<p><b>Package:</b> '+esc(s.description)+'</p>';
+  if(s.destination)h+='<p><b>Destination:</b> '+esc(s.destination)+'</p>';
+  if(s.photo_url)h+='<img src="'+esc(s.photo_url)+'" alt="Your package">';
+  if(updates&&updates.length){h+='<div class="timeline">'+updates.map(function(u){return '<div><b>'+esc(u.status||u.location||'Update')+'</b><span>'+new Date(u.created_at).toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+(u.location?' · '+esc(u.location):'')+'</span>'+(u.note?'<p style="margin:4px 0">'+esc(u.note)+'</p>':'')+'</div>';}).join('')+'</div>';}
+  out.innerHTML=h;
+ }
+ async function track(){
+  var id=(input.value||'').trim().toUpperCase(); if(!id){out.innerHTML='<p class="note">Enter your tracking ID first.</p>';return;}
+  out.innerHTML='<p class="note">Checking…</p>';
+  if(id==='ELITE-DEMO'){show({tracking_id:id,status:'Arrived in Abuja, Nigeria',description:'Demo package',destination:'Abuja'},[{status:'Received in China',location:'Guangzhou',created_at:new Date(Date.now()-864e5*5).toISOString()},{status:'Arrived in Abuja, Nigeria',location:'Abuja',created_at:new Date().toISOString()}]);return;}
+  try{
+   var r=await fetch(SB_URL+'/rest/v1/shipments?tracking_id=eq.'+encodeURIComponent(id)+'&select=*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+   if(!r.ok)throw new Error(r.status);
+   var rows=await r.json();
+   if(!rows.length){out.innerHTML='<p class="note">We could not find that tracking ID. Check it and try again, or message us on WhatsApp.</p>';return;}
+   var u=await fetch(SB_URL+'/rest/v1/shipment_updates?tracking_id=eq.'+encodeURIComponent(id)+'&select=*&order=created_at.asc',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+   show(rows[0],u.ok?await u.json():[]);
+  }catch(e){out.innerHTML='<p class="note">Tracking is being set up. Message us on WhatsApp with your tracking ID and we will update you.</p>';}
+ }
+ if(btn){btn.onclick=track;input.addEventListener('keydown',function(e){if(e.key==='Enter')track();});}
+ var q=new URLSearchParams(location.search).get('track'); if(q){input.value=q;track();}
+})();
 </script>
 </body>
 </html>
