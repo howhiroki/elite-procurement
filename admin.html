@@ -429,7 +429,7 @@ function renderTracks(){
 }
 function openTrack(s){
  editingTrack=s?s.tracking_id:null;trackForm.classList.remove('hidden');
- tId.value=s?s.tracking_id:('ELITE-'+Math.floor(100000+Math.random()*900000));
+ if(s)tId.value=s.tracking_id;else{do{tId.value='ELITE-'+Math.floor(100000+Math.random()*900000);}while(shipments.some(function(x){return x.tracking_id===tId.value;}));}
  tCustomer.value=s?s.customer_name||'':'';tPhone.value=s?s.phone||'':'';tDesc.value=s?s.description||'':'';
  tStatus.value=s?s.status||'Received in China':'Received in China';tDest.value=s?s.destination||'':'';
  tClearance.value=s?s.clearance_amount||'':'';tPaid.value=s?s.amount_paid||'':'';tNote.value='';tPhoto.value='';
