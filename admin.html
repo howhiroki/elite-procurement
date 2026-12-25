@@ -135,7 +135,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
    
    <label data-cats="*"><input type="checkbox" value="bulk"> Bulk available</label>
    
-   <label data-cats="accessories"><input type="checkbox" value="fit"> Send car model + year for fit</label>
+   
   </div>
   <label>Description (builds itself: edit if you want)</label>
   <textarea id="fDesc" rows="3" placeholder="Tell customers about it…"></textarea>
@@ -289,7 +289,6 @@ function buildDesc(){
  var openers={cars:'Direct from manufacturers in China.',bikes:'Sourced direct from manufacturers in China.',accessories:'Quality parts, sourced direct from China.',electronics:'Sourced direct from manufacturers in China.'};
  lines.push(openers[cat]||'Available through us, direct from manufacturers in China.');
  if(ticks.bulk)lines.push('For yourself or for resale, bulk available.');
- if(ticks.fit)lines.push('Send us your car model and year so we confirm the right fit.');
  fDesc.value=lines.join('\n');
  fNote.value='';
  preview();
