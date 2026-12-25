@@ -81,7 +81,7 @@ var img=card.querySelector('img'),count=card.querySelector('.count');function sh
 var prev=card.querySelector('.prev'),next=card.querySelector('.next');
 if(prev)prev.onclick=function(){idx=(idx-1+photos.length)%photos.length;show();};
 if(next)next.onclick=function(){idx=(idx+1)%photos.length;show();};
-img.onclick=function(){if(photos.length>1){idx=(idx+1)%photos.length;show();}};return card;}
+return card;}
 </script><script>var PRODUCTS=[];
 function renderCatalog(filter){var box=document.getElementById('catalog');box.innerHTML='';
 var list=PRODUCTS.filter(function(p){return !p.hidden&&(filter==='all'||p.cat===filter);});
