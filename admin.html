@@ -392,7 +392,7 @@ function fkThumbsRender(){
  fkThumbs.querySelectorAll('button').forEach(function(b){b.onclick=function(){fkFormPhotos.splice(+b.dataset.i,1);fkThumbsRender();fkPreviewRender();};});
 }
 function fkPreviewRender(){
- fkPreview.innerHTML=(fkFormPhotos[0]?'<img src="'+esc(fkFormPhotos[0])+'">':'')+'<div class="pad"><h3>'+esc(fkName.value.trim()||'Category name')+'</h3><p>'+esc(fkDesc.value.trim()||'Description will show here.')+'</p><div class="price">Ask us<small>Price confirmed on WhatsApp</small></div><button class="btn btn-red" style="width:100%;margin-top:14px">Enquire on WhatsApp</button></div>';
+ fkPreview.innerHTML=(fkFormPhotos[0]?'<img src="'+esc(fkFormPhotos[0])+'">':'')+'<div class="pad"><h3>'+esc(fkName.value.trim()||'Category name')+'</h3><p>'+esc(fkDesc.value.trim()||'Description will show here.')+'</p><button class="btn btn-red" style="width:100%;margin-top:14px">Enquire on WhatsApp</button></div>';
 }
 function openFkForm(key){
  fkEditing=key;
