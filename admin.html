@@ -301,9 +301,9 @@ var previewEl=document.getElementById('preview');
 function preview(){
  var price=fPrice.value.trim()?('\u20A6'+Number(fPrice.value.replace(/[^\d]/g,'')).toLocaleString('en-NG')):'Ask us';
  previewEl.innerHTML=(formPhotos[0]?'<img src="'+esc(formPhotos[0])+'">':'')+'<div class="pad">'
-  +'<div class="tag">'+esc(catName(fCat.value))+'</div><h3>'+esc(fName.value.trim()||'Product name')+'</h3>'
+  +'<h3>'+esc(fName.value.trim()||'Product name')+'</h3>'
   +'<p>'+esc(fDesc.value.trim()||'Description will show here.')+'</p>'
-  +'<div class="price">'+price+'<small>'+esc(fNote.value)+'</small></div><button class="btn btn-red" style="width:100%;margin-top:14px">Enquire on WhatsApp</button></div>';
+  +'<div class="price">'+price+'</div><button class="btn btn-red" style="width:100%;margin-top:14px">Enquire on WhatsApp</button></div>';
 }
 function thumbs(){
  document.getElementById('thumbs').innerHTML=formPhotos.map(function(src,i){
