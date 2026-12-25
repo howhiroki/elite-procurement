@@ -86,7 +86,7 @@ img.style.cursor='zoom-in';img.onclick=function(){var lb=document.getElementById
 function renderCatalog(filter){var box=document.getElementById('catalog');box.innerHTML='';
 var list=PRODUCTS.filter(function(p){return !p.hidden&&(filter==='all'||p.cat===filter);});
 if(!list.length){box.innerHTML='<p class="note">No goods here yet.</p>';return;}
-list.forEach(function(p){box.appendChild(galleryCard(p.name,p.description||'',p.price||'Ask us',(p.photos&&p.photos.length)?p.photos.filter(function(x){return x!=='img/6ac311a03aed16f5.jpg';}).map(function(x){return x==='img/6a6e893b81930cec.jpg'?'img/accessories-grille.jpg':x;}):['img/5a3c49221baf3c27.jpg'],
+list.forEach(function(p){box.appendChild(galleryCard(p.name,p.description||'',p.price||'Ask us',(p.photos&&p.photos.length)?p.photos.filter(function(x){return x!=='img/6ac311a03aed16f5.jpg';}).map(function(x){return x==='img/6a6e893b81930cec.jpg'?'img/accessories-grille.jpg':x==='img/796e8cfbca647ba2.jpg'?'img/tv-laptop-crop.jpg':x;}):['img/5a3c49221baf3c27.jpg'],
 'Hello Elite Group Official, I am interested in: '+p.name+(p.price&&p.price!=='Ask us'?' ('+p.price+')':'')+'. Please send me details.'));});}
 Promise.all([sbGet('categories?select=*&order=sort'),sbGet('products?select=*&order=sort')]).then(function(res){
 var cats=res[0];PRODUCTS=res[1];var filters=document.getElementById('filters');
