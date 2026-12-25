@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elite Group Official Admin</title><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +44,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 </style><style>@media(max-width:640px){.wrap{padding:16px 12px 72px}.card{padding:16px}.btn{min-height:50px}.btn-sm{min-height:46px;padding:10px 14px}input,select,textarea{font-size:16px;min-height:52px}.actions .btn{flex:1 1 30%}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:24px}}</style>
 <script>history.replaceState(null,'',location.pathname.replace(/\.html$/,'')+location.hash)</script></head><body><div class="wrap">
 <div id="login"><img src="logo.svg" alt="Elite Group Official" style="height:56px;margin-bottom:14px">
- <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Live dashboard — changes publish to the site for everyone.</p>
+ <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Live dashboard: changes publish to the site for everyone.</p>
  <div class="card" style="max-width:420px">
   <label>Email</label><input id="email" type="email" placeholder="you@example.com" autocomplete="username">
   <label>Password</label><input id="pw" type="password" placeholder="Enter password" autocomplete="current-password">
@@ -54,7 +54,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 </div>
 
 <div id="dash" class="hidden"><img src="logo.svg" alt="Elite Group Official" style="height:56px;margin-bottom:14px">
- <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Upload/remove products, add price, manage tracking. Simple buttons, live publishing. Live — publishing updates the site for everyone.</p>
+ <h1><span>ELITE</span> DASHBOARD</h1><p class="sub">Upload/remove products, add price, manage tracking. Simple buttons, live publishing. Live: publishing updates the site for everyone.</p>
  <div class="stats">
   <div class="stat"><b id="stViews">0</b><span>Site views</span></div>
   <div class="stat"><b id="stWa">0</b><span>WhatsApp clicks</span></div>
@@ -125,17 +125,17 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   </select>
   <label style="display:flex;gap:10px;align-items:center;font-weight:800"><input type="checkbox" id="fFeatured" style="width:auto"> Featured product</label>
   <label>Product name</label><input id="fName" placeholder="e.g. Toyota Corolla 2020">
-  <label>Price (₦) — leave empty for “Ask us”</label><input id="fPrice" inputmode="numeric" placeholder="e.g. 15000000">
+  <label>Price (₦): leave empty for “Ask us”</label><input id="fPrice" inputmode="numeric" placeholder="e.g. 15000000">
   <label>Quick details (tick what applies)</label>
   <div class="checks" id="checks">
    <label data-cats="*"><input type="checkbox" value="shipincl"> Shipping + landing included</label>
    <label data-cats="*"><input type="checkbox" value="confirmcost"> Confirm full landed cost</label>
-   <label data-cats="*"><input type="checkbox" value="colours"> Colours available — confirm</label>
+   <label data-cats="*"><input type="checkbox" value="colours"> Colours available: confirm</label>
    <label data-cats="*"><input type="checkbox" value="bulk"> Bulk available</label>
    <label data-cats="electronics"><input type="checkbox" value="model"> Confirm model / storage</label>
    <label data-cats="accessories"><input type="checkbox" value="fit"> Send car model + year for fit</label>
   </div>
-  <label>Description (builds itself — edit if you want)</label>
+  <label>Description (builds itself: edit if you want)</label>
   <textarea id="fDesc" rows="3" placeholder="Tell customers about it…"></textarea>
   <label>Small note under price</label><input id="fNote" placeholder="e.g. Confirm colour + landed cost">
   <h3 style="font-family:"Barlow Condensed"">Preview</h3>
@@ -193,7 +193,7 @@ async function loadAll(){
  renderCats();renderList();renderFk();showStats();
 }
 async function seedFromSite(){
- var html=await (await fetch('index.html')).text();
+ var html=await (await fetch('./')).text();
  if(!products.length){
   var items=eval(html.match(/var ITEMS=(\[[\s\S]*?\]);\n/)[1]);
   for(var i=0;i<items.length;i++){var p=items[i];
@@ -224,7 +224,7 @@ function renderCats(){
 addCatBtn.onclick=function(){newCatName.focus();newCatName.scrollIntoView({behavior:'smooth',block:'center'});};
 addCatConfirm.onclick=async function(){
  var name=newCatName.value;if(!name||!name.trim()){toast('Type a category name first');return;}
- try{await api('categories',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:slug(name),name:name.trim(),sort:categories.length+1})});newCatName.value='';await loadAll();toast('Category added — it is on the site filter now');}
+ try{await api('categories',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:slug(name),name:name.trim(),sort:categories.length+1})});newCatName.value='';await loadAll();toast('Category added: it is on the site filter now');}
  catch(e){toast('Could not add: '+e.message);}
 };
 addFkBtn.onclick=function(){openFkForm(null);};
@@ -234,14 +234,14 @@ function showStats(){
  stQuote.textContent=count('quoteRequests');stVideo.textContent=count('videoPlays');stFk.textContent=count('fkEnquiries');
  var by={};statEvents.forEach(function(e){if(e.kind==='enquiries'&&e.product_id)by[e.product_id]=(by[e.product_id]||0)+1;});
  var names={};products.forEach(function(p){names[p.id]=p.name;});
- var top=Object.keys(by).sort(function(a,b){return by[b]-by[a];}).slice(0,5).map(function(id){return esc(names[id]||id)+' — '+by[id];}).join('<br>');
+ var top=Object.keys(by).sort(function(a,b){return by[b]-by[a];}).slice(0,5).map(function(id){return esc(names[id]||id)+': '+by[id];}).join('<br>');
  var days={};statEvents.forEach(function(e){if(e.kind==='views'){var d=new Date(e.created_at).toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'});days[d]=(days[d]||0)+1;}});
  var dayStr=Object.keys(days).sort().slice(-7).map(function(d){return d+': '+days[d];}).join(' · ');
  var src={};statEvents.forEach(function(e){if(e.kind==='views'&&e.source)src[e.source]=(src[e.source]||0)+1;});
  var srcStr=Object.keys(src).map(function(k){return k+': '+src[k];}).join(' · ');
  var quotes=statEvents.filter(function(e){return e.kind==='quoteRequests'&&e.value;}).slice(0,10).map(function(e){return esc(e.value);}).join(', ');
- var locs={};statEvents.forEach(function(e){if(e.kind==='views'&&e.value)locs[e.value]=(locs[e.value]||0)+1;});var locStr=Object.keys(locs).sort(function(a,b){return locs[b]-locs[a];}).slice(0,10).map(function(k){return esc(k)+' — '+locs[k];}).join('<br>');
- var vids={};statEvents.forEach(function(e){if(e.kind==='videoPlays'&&e.value)vids[e.value]=(vids[e.value]||0)+1;});var vidStr=Object.keys(vids).sort(function(a,b){return vids[b]-vids[a];}).map(function(k){return esc(k)+' — '+vids[k];}).join('<br>');
+ var locs={};statEvents.forEach(function(e){if(e.kind==='views'&&e.value)locs[e.value]=(locs[e.value]||0)+1;});var locStr=Object.keys(locs).sort(function(a,b){return locs[b]-locs[a];}).slice(0,10).map(function(k){return esc(k)+': '+locs[k];}).join('<br>');
+ var vids={};statEvents.forEach(function(e){if(e.kind==='videoPlays'&&e.value)vids[e.value]=(vids[e.value]||0)+1;});var vidStr=Object.keys(vids).sort(function(a,b){return vids[b]-vids[a];}).map(function(k){return esc(k)+': '+vids[k];}).join('<br>');
  var searches=statEvents.filter(function(e){return e.kind==='noResultSearches'&&e.value;}).slice(0,10).map(function(e){return esc(e.value);}).join(', ');
  insights.innerHTML='<b style="color:var(--ink)">Most enquired products</b><br>'+(top||'No enquiries yet')
  +'<br><br><b style="color:var(--ink)">Views by day</b><br>'+(dayStr||'No views yet')
@@ -435,7 +435,7 @@ loginBtn.onclick=async function(){
 pw.addEventListener('keydown',function(e){if(e.key==='Enter')loginBtn.click();});
 restoreBtn.onclick=async function(){restoreBtn.disabled=true;restoreBtn.textContent='Restoring...';
  try{
-  var html=await (await fetch('index.html')).text();
+  var html=await (await fetch('./')).text();
   var items=eval(html.match(/var ITEMS=(\[[\s\S]*?\]);\n/)[1]);
   var added=0;
   for(var i=0;i<items.length;i++){var p=items[i];
@@ -450,7 +450,7 @@ if(session&&session.access_token)enter();
 var shipments=[],editingTrack=null;
 async function loadTracks(){
  try{shipments=await api('shipments?select=*&order=created_at.desc');trackSetup.textContent='';}
- catch(e){shipments=[];trackSetup.textContent='Tracking could not load — check connection and refresh.';}
+ catch(e){shipments=[];trackSetup.textContent='Tracking could not load: check connection and refresh.';}
  renderTracks();
 }
 function renderTracks(){
@@ -465,7 +465,7 @@ function renderTracks(){
   var s=shipments[+b.dataset.i],act=b.dataset.t;
   if(act==='copy'){await navigator.clipboard.writeText(s.tracking_id);toast('Tracking number copied');}
   if(act==='edit'||act==='update'){openTrack(s);}
-  if(act==='view'){toast(s.tracking_id+': '+(s.status||'')+' — '+(s.description||''));openTrack(s);}
+  if(act==='view'){toast(s.tracking_id+': '+(s.status||'')+': '+(s.description||''));openTrack(s);}
   if(act==='receipt'){printReceipt(s);}
   if(act==='del'){if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},8000);return;}await api('shipments?tracking_id=eq.'+encodeURIComponent(s.tracking_id),{method:'DELETE'});await loadTracks();toast('Tracking deleted');}
  };});
@@ -486,22 +486,22 @@ saveTrackBtn.onclick=async function(){
   if(tPhoto.files&&tPhoto.files[0]){var rd=new FileReader();photo=await new Promise(function(res){rd.onload=function(){res(rd.result);};rd.readAsDataURL(tPhoto.files[0]);});photo=(await uploadPhotos([photo]))[0];}
   var old=shipments.filter(function(x){return x.tracking_id===editingTrack;})[0];
   var row={tracking_id:tId.value.trim().toUpperCase(),customer_name:tCustomer.value,phone:tPhone.value,description:tDesc.value,status:tStatus.value,destination:tDest.value,clearance_amount:tClearance.value,amount_paid:tPaid.value,photo_url:photo||(old?old.photo_url:null),updated_at:new Date().toISOString()};
-  if(editingTrack&&editingTrack!==row.tracking_id)throw new Error('Tracking ID cannot change — delete and add again');
+  if(editingTrack&&editingTrack!==row.tracking_id)throw new Error('Tracking ID cannot change: delete and add again');
   await api('shipments',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});
   await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:row.tracking_id,status:row.status,location:(/china|packed|received/i.test(row.status||'')?'China':(/delivered|arrived|out for delivery|ready/i.test(row.status||'')?row.destination:'')),note:tNote.value})});
-  trackForm.classList.add('hidden');await loadTracks();toast('Tracking saved — customer can track on site');
+  trackForm.classList.add('hidden');await loadTracks();toast('Tracking saved: customer can track on site');
  }catch(e){toast('Could not save tracking: '+e.message);}
 };
 function printReceipt(s){
  var w=window.open('','_blank');
- w.document.write('<html><head><title>Receipt '+esc(s.tracking_id)+'</title><style>body{font-family:Arial;padding:32px;color:#111}h1{margin:0}.red{color:#c8102e}table{width:100%;border-collapse:collapse;margin-top:20px}td{border:1px solid #ddd;padding:10px}.stamp{border:3px solid #128c4a;color:#128c4a;display:inline-block;padding:6px 14px;font-weight:bold;transform:rotate(-4deg);margin-top:24px}</style><script>history.replaceState(null,'',location.pathname.replace(/\.html$/,'')+location.hash)</script></head><body>'
+ w.document.write('<html><head><title>Receipt '+esc(s.tracking_id)+'</title><style>body{font-family:Arial;padding:32px;color:#111}h1{margin:0}.red{color:#d9232e}table{width:100%;border-collapse:collapse;margin-top:20px}td{border:1px solid #ddd;padding:10px}.stamp{border:3px solid #1faa55;color:#1faa55;display:inline-block;padding:6px 14px;font-weight:bold;transform:rotate(-4deg);margin-top:24px}</style><script>history.replaceState(null,'',location.pathname.replace(/\.html$/,'')+location.hash)</script></head><body>'
  +'<h1><span class="red">ELITE</span> PROCUREMENT AND LOGISTICS SERVICES</h1><p>Electronic Receipt</p><table>'
  +'<tr><td>Tracking ID</td><td><b>'+esc(s.tracking_id)+'</b></td></tr>'
  +'<tr><td>Customer</td><td>'+esc(s.customer_name||'')+' '+esc(s.phone||'')+'</td></tr>'
  +'<tr><td>Package</td><td>'+esc(s.description||'')+'</td></tr>'
  +'<tr><td>Status / Destination</td><td>'+esc(s.status||'')+' / '+esc(s.destination||'')+'</td></tr>'
- +'<tr><td>Clearance / customs</td><td>₦'+esc(s.clearance_amount||'—')+'</td></tr>'
- +'<tr><td>Amount paid</td><td>₦'+esc(s.amount_paid||'—')+'</td></tr>'
+ +'<tr><td>Clearance / customs</td><td>₦'+esc(s.clearance_amount||'-')+'</td></tr>'
+ +'<tr><td>Amount paid</td><td>₦'+esc(s.amount_paid||'-')+'</td></tr>'
  +'<tr><td>Date</td><td>'+new Date().toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+'</td></tr></table>'
  +(s.photo_url?'<p><img src="'+esc(s.photo_url)+'" style="max-width:320px"></p>':'')
  +'<div class="stamp">ELITE PROCUREMENT</div><p>WhatsApp +234 806 349 2165 · China +86 18406502681</p><script>window.print()<\/script></body></html>');
