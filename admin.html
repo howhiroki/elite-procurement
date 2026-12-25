@@ -132,7 +132,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <div class="checks" id="checks">
    
    
-   <label data-cats="*"><input type="checkbox" value="colours"> Colours available: confirm</label>
+   
    <label data-cats="*"><input type="checkbox" value="bulk"> Bulk available</label>
    <label data-cats="electronics"><input type="checkbox" value="model"> Confirm model / storage</label>
    <label data-cats="accessories"><input type="checkbox" value="fit"> Send car model + year for fit</label>
@@ -288,13 +288,11 @@ function buildDesc(){
  var lines=[];
  var openers={cars:'Direct from manufacturers in China.',bikes:'Sourced direct from manufacturers in China.',accessories:'Quality parts, sourced direct from China.',electronics:'Sourced direct from manufacturers in China.'};
  lines.push(openers[cat]||'Available through us, direct from manufacturers in China.');
- if(ticks.colours&&!ticks.model)lines.push('Tell us the colour you want \u2014 confirm availability with us.');
  if(ticks.bulk)lines.push('For yourself or for resale, bulk available.');
  if(ticks.model)lines.push('Confirm model, storage and colour with us.');
  if(ticks.fit)lines.push('Send us your car model and year so we confirm the right fit.');
- if(cat==='cars'&&!ticks.colours&&!ticks.confirmcost)lines.push('Confirm colour, year and full landed cost with us.');
  fDesc.value=lines.join('\n');
- fNote.value=ticks.shipincl?'Shipping + landing included':ticks.confirmcost?'Confirm full landed cost':'';
+ fNote.value='';
  preview();
 }
 var previewEl=document.getElementById('preview');
