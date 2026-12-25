@@ -503,7 +503,7 @@ function printReceipt(s){
  +'<tr><td>Date</td><td>'+new Date().toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+'</td></tr></table>'
  +(s.photo_url?'<p><img src="'+esc(s.photo_url)+'" style="max-width:320px"></p>':'')
  +'<div class="stamp">ELITE PROCUREMENT</div><p>WhatsApp +234 806 349 2165 · China +86 18406502681</p><script>window.print()<\/script>'
- +'</body></html>');
+ +'<script>document.getElementById("addTrackBtn").onclick=function(){openTrack(null)};</script></body></html>');
  w.document.close();
 }
 var _loadAll=loadAll;loadAll=async function(){await _loadAll();await loadTracks();};if(session)loadTracks();
@@ -524,4 +524,4 @@ document.addEventListener('click',function(e){
  else return;
  img.src=prev[idx];if(count)count.textContent=(idx+1)+' / '+prev.length;
 });
-</script></body></html>
+</script><script>document.getElementById("addTrackBtn").onclick=function(){openTrack(null)};</script></body></html>
