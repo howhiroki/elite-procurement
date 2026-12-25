@@ -445,11 +445,10 @@ restoreBtn.onclick=async function(){restoreBtn.disabled=true;restoreBtn.textCont
 };
 logoutBtn.onclick=function(){session=null;localStorage.removeItem('elite-session');location.reload();};
 if(session&&session.access_token)enter();
-</script>
 var shipments=[],editingTrack=null;
 async function loadTracks(){
  try{shipments=await api('shipments?select=*&order=created_at.desc');trackSetup.textContent='';}
- catch(e){shipments=[];trackSetup.textContent='Tracking table not set up yet — Swan must run the tracking SQL section in Supabase SQL Editor once.';}
+ catch(e){shipments=[];trackSetup.textContent='Tracking could not load — check connection and refresh.';}
  renderTracks();
 }
 function renderTracks(){
