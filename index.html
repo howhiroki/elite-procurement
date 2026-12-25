@@ -608,8 +608,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <button class="gclose" id="galClose" type="button" aria-label="Close full-size photo">&times;</button>
 <div id="galCap"></div>
 </div>
-<!-- Live support: replace href with Smartsupp chat link when Paul creates Smartsupp account; Paul replies himself in Smartsupp app -->
-<a class="supportbtn" id="liveSupport" href="https://wa.me/2348063492165?text=Hello%20sir%2C%20I%20need%20support." target="_blank" rel="noopener">Live support</a>
+<!-- Live support: Smartsupp chat, Paul replies himself in Smartsupp app -->
+<a class="supportbtn" id="liveSupport" href="#" onclick="if(window.smartsupp){smartsupp('chat:open');}return false;">Live support</a>
 <div id="toast" role="status"></div>
 <div id="tray"><b id="traytext"></b><button class="btn btn-wa btn-sm" id="traysend">Send enquiry</button><button class="btn btn-sm" id="trayclear" style="background:transparent;color:#fff;border:1.5px solid #6b655c">Clear</button></div>
 <div class="fab">
@@ -951,6 +951,16 @@ Promise.all([sbGet('categories?select=*&order=sort'),sbGet('products?select=*&or
  if(btn){btn.onclick=track;input.addEventListener('keydown',function(e){if(e.key==='Enter')track();});}
  var q=new URLSearchParams(location.search).get('track'); if(q){input.value=q;track();}
 })();
+</script>
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = '197d58b23af7f5626fda69a8a16ab18814e60d58';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments) };o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
 </script>
 </body>
 </html>
