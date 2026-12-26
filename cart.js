@@ -79,7 +79,7 @@ render();
 })();
 (function(){
 var css=document.createElement('style');css.textContent=
-'.waFloat{position:fixed;left:14px;bottom:22px;z-index:70;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}'+
+'.waFloat{position:fixed;left:14px;bottom:22px;z-index:70;width:58px;height:58px;border-radius:50%;background:#25d366;border:4px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}'+
 '.waFloat svg{width:34px;height:34px;fill:#fff}'+
 '.chatPop{position:fixed;right:16px;bottom:86px;z-index:69;width:min(320px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.28);overflow:hidden;font-family:Inter,system-ui,sans-serif;transform:translateY(12px);opacity:0;pointer-events:none;transition:.35s}'+
 '.chatPop.on{transform:none;opacity:1;pointer-events:auto}'+
