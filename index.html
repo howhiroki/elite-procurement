@@ -16,8 +16,8 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .logo img{height:56px;width:auto}nav{margin-left:auto;display:flex;gap:26px;font-weight:700;text-transform:uppercase;font-size:15px;color:var(--navy)}
 nav a{padding:8px 0;border-bottom:3px solid transparent}nav a:hover,nav a.on{border-color:var(--red);color:var(--red)}
 .burger{display:none;margin-left:auto;background:#fff;border:2px solid var(--line);border-radius:6px;font-size:26px;color:var(--navy);cursor:pointer;padding:2px 12px}
-.hero{background:var(--bg)}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 20px}
-.hero h1{font-size:clamp(46px,6.5vw,80px)}.hero h1 em{font-style:normal;color:var(--red)}.hero p{color:var(--mut);font-size:19px;margin:18px 0 28px;max-width:540px}
+.hero{background:linear-gradient(90deg,rgba(5,22,42,.88),rgba(5,22,42,.55)),url('img/hero-containers.jpg') center/cover;color:#fff}.hero .wrap{padding:84px 20px}
+.hero h1{color:#fff;font-size:clamp(46px,6.5vw,80px)}.hero h1 em{font-style:normal;color:#ff4d57}.hero p{color:#dbe7f2;font-size:19px;margin:18px 0 28px;max-width:560px}.hero .kick{color:#ff8a91}
 .hero>div img,.heroimg{border-radius:10px;height:100%;min-height:360px;object-fit:cover;width:100%}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .pagehero{background:linear-gradient(90deg,rgba(5,22,42,.88),rgba(5,22,42,.55)),url('img/hero-containers.jpg') center/cover;color:#fff;padding:64px 0}
@@ -51,7 +51,7 @@ footer h4{color:#fff;text-transform:uppercase;font-family:'Barlow Condensed';fon
 .floats{position:fixed;right:16px;bottom:16px;z-index:60}.floats button{border:0;cursor:pointer;color:#fff;background:var(--red);font-weight:800;padding:14px 22px;border-radius:99px;font-size:15.5px;box-shadow:0 10px 26px rgba(0,0,0,.28);font-family:inherit}
 @media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}.hero .wrap,.split,.qgrid,.trackband .wrap{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}
 nav{display:none;position:absolute;top:100%;left:14px;right:14px;background:#fff;border:1px solid var(--line);border-radius:10px;flex-direction:column;gap:0;padding:10px 20px 16px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
-nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid var(--line)}.burger{display:block}.hero .wrap{padding:44px 20px}}
+nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid var(--line)}.burger{display:block}.hero .wrap{padding:56px 20px}}
 @media(max-width:560px){section{padding:46px 0}.grid3,.steps{grid-template-columns:1fr}.logo img{height:48px}.cta .btn{flex:1}.track-row{flex-direction:column}.track-row .btn{width:100%}.checks{grid-template-columns:1fr}.hide-s{display:none}}
 @media(max-width:760px){.topbar{display:none}}</style><script>history.replaceState(null,'',location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')+location.hash)</script></head><body>
 <div class="topbar"><div class="wrap"><a href="https://wa.me/2348063492165" target="_blank" rel="noopener">WhatsApp: <b>+234 806 349 2165</b></a><a class="hide-s" href="tel:+8618406502681">China line: <b>+86 184 0650 2681</b></a><span class="sp"></span><a href="contact?v=202612251418"><b>Request an estimate</b></a></div></div>
@@ -64,8 +64,7 @@ nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid var(--line)}.
 <p>Elite Group Official handles your orders from China, buying, packing, shipping and delivery. Cars, electronics, fashion and general goods.</p>
 <div class="cta"><a class="btn" href="services?v=202612251418">Our services</a>
 <a class="btn btn-wa" href="https://wa.me/2348063492165?text=Hello%20Elite%20Group%20Official%2C%20I%20want%20to%20order" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
-</div><img class="heroimg" src="img/hero-containers.jpg" alt="Shipping containers ready for export">
-</div></div>
+</div></div></div>
 <div class="trackband"><div class="wrap"><div><h3>Track your package</h3><p>Enter the tracking ID we gave you. No login needed.</p></div>
 <div><div class="track-row"><input id="trackInput" placeholder="e.g. ELITE-000000" autocomplete="off"><button class="btn" id="trackBtn" type="button">Track</button></div><div id="trackResult"></div></div></div></div>
 <section><div class="wrap"><div class="kick">What we do</div><h2>Our services</h2>
@@ -98,8 +97,8 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 var SB_URL='https://qyewxfwsiexoycpzsnfl.supabase.co';var SB_KEY='sb_publishable_XJyyoHz7MTiiLbpgqLelVQ_bVZa4VOv';
 function sbGet(p){return fetch(SB_URL+'/rest/v1/'+p,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
 function galleryCard(name,desc,price,photos,waMsg){var card=document.createElement('div');card.className='card prod';var idx=0;
-card.innerHTML='<div class="ph"><img alt="'+esc(name)+'" loading="lazy">'+(photos.length>1?'<button class="navb prev" aria-label="Previous photo">&#8249;</button><button class="navb next" aria-label="Next photo">&#8250;</button><span class="count"></span>':'')+'</div><div class="pad"><h3>'+esc(name)+'</h3>'+(desc?'<p>'+esc(desc)+'</p>':'')+(price?'<div class="price">'+esc(price)+'</div>':'<div style="height:14px"></div>')+'<a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(waMsg)+'">Enquire on WhatsApp</a></div>';
-var img=card.querySelector('img'),count=card.querySelector('.count');function show(){img.src=photos[idx];if(count)count.textContent=(idx+1)+' / '+photos.length;}show();
+card.innerHTML='<div class="ph"><img alt="'+esc(name)+'" loading="lazy">'+(photos.length>1?'<button class="navb prev" aria-label="Previous photo">&#8249;</button><button class="navb next" aria-label="Next photo">&#8250;</button><span class="count"></span>':'')+'</div><div class="pad"><h3>'+esc(name)+'</h3>'+(desc?'<p>'+esc(desc)+'</p>':'')+(price?'<div class="price">'+esc(price)+'</div>':'<div style="height:14px"></div>')+'<button type="button" class="btn addcart">Add to cart</button><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(waMsg)+'">Enquire on WhatsApp</a></div>';
+var img=card.querySelector('img'),count=card.querySelector('.count');card.querySelector('.addcart').onclick=function(){if(window.EliteCart)EliteCart.add(name,price,photos[idx]);};function show(){img.src=photos[idx];if(count)count.textContent=(idx+1)+' / '+photos.length;}show();
 var prev=card.querySelector('.prev'),next=card.querySelector('.next');
 if(prev)prev.onclick=function(){idx=(idx-1+photos.length)%photos.length;show();};
 if(next)next.onclick=function(){idx=(idx+1)%photos.length;show();};
@@ -125,4 +124,4 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="w
 var card=a.closest('.prod');if(card){var h=card.querySelector('h3');var name=h?h.textContent.trim():'';if(location.pathname.indexOf('fashion')>=0)post('fkEnquiries',name);else post('enquiries',name,name);}});
 var q=document.getElementById('quoteForm');if(q)q.addEventListener('submit',function(){var item=q.querySelector('[name=item]');post('quoteRequests',item?item.value:'');});
 document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){var c=v.closest('.card');var h=c?c.querySelector('h3'):null;post('videoPlays',h?h.textContent.trim():(v.getAttribute('src')||''));},{once:true});});
-})();</script><script type="text/javascript">var _smartsupp=_smartsupp||{};_smartsupp.key='aec4d2259493a5f6e43ec4cf828e5db097d844c6';window.smartsupp||(function(d){var s,c,o=smartsupp=function(){o._.push(arguments)};o._=[];s=d.getElementsByTagName('script')[0];c=d.createElement('script');c.type='text/javascript';c.charset='utf-8';c.async=true;c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);})(document);</script></body></html>
+})();</script><script type="text/javascript">var _smartsupp=_smartsupp||{};_smartsupp.key='aec4d2259493a5f6e43ec4cf828e5db097d844c6';window.smartsupp||(function(d){var s,c,o=smartsupp=function(){o._.push(arguments)};o._=[];s=d.getElementsByTagName('script')[0];c=d.createElement('script');c.type='text/javascript';c.charset='utf-8';c.async=true;c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);})(document);</script><script src="cart.js?v=20261226"></script></body></html>
