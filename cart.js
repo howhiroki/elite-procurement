@@ -77,3 +77,30 @@ save(c);open();},
 open:open,close:close};
 render();
 })();
+(function(){
+var css=document.createElement('style');css.textContent=
+'.waFloat{position:fixed;left:16px;bottom:16px;z-index:70;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.28)}'+
+'.waFloat svg{width:30px;height:30px;fill:#fff}'+
+'.chatPop{position:fixed;right:16px;bottom:86px;z-index:69;width:min(320px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.28);overflow:hidden;font-family:Inter,system-ui,sans-serif;transform:translateY(12px);opacity:0;pointer-events:none;transition:.35s}'+
+'.chatPop.on{transform:none;opacity:1;pointer-events:auto}'+
+'.chatPopHead{background:var(--navy,#0b1f4a);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}'+
+'.chatPopHead img{width:42px;height:42px;border-radius:50%;background:#fff;object-fit:contain;padding:4px}'+
+'.chatPopHead b{display:block;font-size:15px}.chatPopHead span{font-size:12.5px;opacity:.85}'+
+'.chatPopDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ee06f;margin-right:5px}'+
+'.chatPopBody{padding:16px;color:#17233f;font-size:14.5px;line-height:1.5}'+
+'.chatPopBody .msg{background:#f1f4f9;border-radius:4px 14px 14px 14px;padding:12px 14px}'+
+'.chatPopBody button{margin-top:14px;width:100%;border:0;border-radius:99px;background:var(--red,#d9232e);color:#fff;font:700 14.5px Inter,system-ui,sans-serif;padding:13px;cursor:pointer}'+
+'.chatPopX{position:absolute;top:8px;right:10px;border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;line-height:1}'+
+'@media(max-width:640px){.chatPop{bottom:150px}}';
+document.head.appendChild(css);
+var wa=document.createElement('a');wa.className='waFloat';wa.href='https://wa.me/2348063492165';wa.target='_blank';wa.rel='noopener';wa.setAttribute('aria-label','Chat on WhatsApp');
+wa.innerHTML='<svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.9 5.1 2.4 7.2L4 29l7.1-2.3c1.5.8 3.2 1.2 4.9 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.6 1.6-2.2 1.6-.6.1-1.3.3-4.3-.9-3.6-1.5-5.9-5-6.1-5.3-.2-.3-1.4-1.9-1.4-3.7s.9-2.6 1.2-3c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.6.1.8-.1l1-1.2c.2-.3.5-.2.8-.1l2.7 1.3c.3.2.6.3.6.4.1.2.1.9-.2 1.6z"/></svg>';
+document.body.appendChild(wa);
+if(sessionStorage.getItem('eliteChatPop'))return;
+var pop=document.createElement('div');pop.className='chatPop';
+pop.innerHTML='<div class="chatPopHead"><img src="logo.svg" alt=""><div><b>Elite Group Official</b><span><i class="chatPopDot"></i>Online, replies shortly</span></div><button class="chatPopX" aria-label="Close">&times;</button></div><div class="chatPopBody"><div class="msg">Hello, welcome to Elite Group Official. How can we help you today?</div><button type="button">Start chat</button></div>';
+document.body.appendChild(pop);
+setTimeout(function(){pop.classList.add('on');},2500);
+pop.querySelector('.chatPopX').onclick=function(){pop.classList.remove('on');sessionStorage.setItem('eliteChatPop','1');};
+pop.querySelector('.chatPopBody button').onclick=function(){pop.classList.remove('on');sessionStorage.setItem('eliteChatPop','1');if(window.smartsupp)smartsupp('chat:open');};
+})();

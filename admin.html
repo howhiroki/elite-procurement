@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elite Group Official Admin</title><meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1c2733;--paper:#f5f7fa;--surface:#fff;--mut:#5b6b7a;--line:#e3e9ef;--red:#d9232e;--wa:#1faa55;--gold:#d9232e;--navy:#0b2a4a}
-*{box-sizing:border-box}body{margin:0;font-family:Barlow,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
 .wrap{max-width:900px;margin:0 auto;padding:20px 16px 80px}
-h1{font-family:"Barlow Condensed";color:var(--navy);text-transform:uppercase;font-size:34px;margin:6px 0 2px}h1 span{color:var(--red)}
+h1{font-family:Inter;color:var(--navy);text-transform:uppercase;font-size:34px;margin:6px 0 2px}h1 span{color:var(--red)}
 .sub{color:var(--mut);margin:0 0 20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:4px;padding:12px 20px;font:800 14px Barlow;cursor:pointer;min-height:46px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:4px;padding:12px 20px;font:800 14px Inter;cursor:pointer;min-height:46px;text-decoration:none}
 .btn-red{background:var(--red);color:#fff}.btn-wa{background:var(--wa);color:#fff}.btn-line{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}.btn-sm{padding:8px 14px;min-height:38px;font-size:13px}
-input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:600 15px Barlow;background:#fff;color:var(--ink)}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:600 15px Inter;background:#fff;color:var(--ink)}
 label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;text-align:center}
-.stat b{font-family:"Barlow Condensed";font-size:30px;display:block}.stat span{color:var(--mut);font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.stat b{font-family:Inter;font-size:30px;display:block}.stat span{color:var(--mut);font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .rowitem{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .rowitem:last-child{border-bottom:0}
 .rowitem img{width:74px;height:56px;object-fit:cover;border-radius:8px;background:#ece7db}
@@ -35,14 +35,14 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 .preview{border:1px solid var(--line);border-radius:8px;padding:0;background:#fff;max-width:430px;overflow:hidden}.preview .pad{padding:20px}.preview .ph{position:relative}.preview .navb{cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;color:var(--navy)}.preview .prev{left:10px}.preview .next{right:10px}.preview .count{position:absolute;right:10px;bottom:10px;background:rgba(8,32,58,.85);color:#fff;font-size:12.5px;padding:3px 10px;border-radius:99px}.preview .btn{background:#1faa55;border-color:#1faa55}
 .preview img{cursor:zoom-in;width:100%;height:230px;object-fit:cover;background:#edf1f5;border-radius:0;display:block}
 .preview .tag{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
-.preview h3{font-family:"Barlow Condensed";font-size:26px;margin:0 0 8px;text-transform:uppercase;color:var(--navy)}
+.preview h3{font-family:Inter;font-size:26px;margin:0 0 8px;text-transform:uppercase;color:var(--navy)}
 .preview p{white-space:pre-line;color:var(--mut);margin:0 0 12px}.preview .price{font-size:21px;font-weight:800;color:var(--red);margin:8px 0 14px}
 .preview .price small{display:block;font-size:13px;color:var(--mut)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:#fff;border-radius:4px;padding:12px 20px;font-weight:800;display:none;z-index:80;max-width:calc(100vw - 32px);text-align:center}
 .hidden{display:none!important}
 @media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.checks{grid-template-columns:1fr}.rowitem{align-items:flex-start;flex-wrap:wrap}}
 .adminbar{background:var(--navy);margin:-20px -16px 18px;padding:14px 16px;display:flex;align-items:center;gap:12px}.adminbar img{background:#fff;border-radius:6px;padding:4px 8px;height:44px;width:210px;object-fit:contain}.adminbar b{color:#fff;margin-left:auto}
-.tabnav{display:flex;gap:8px;margin:0 0 16px;position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0}.tabnav button{flex:1;border:2px solid var(--navy);background:#fff;color:var(--navy);font:800 15px Barlow;padding:12px 4px;border-radius:4px;cursor:pointer}.tabnav button.on{background:var(--navy);color:#fff}
+.tabnav{display:flex;gap:8px;margin:0 0 16px;position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0}.tabnav button{flex:1;border:2px solid var(--navy);background:#fff;color:var(--navy);font:800 15px Inter;padding:12px 4px;border-radius:4px;cursor:pointer}.tabnav button.on{background:var(--navy);color:#fff}
 @media(max-width:640px){.tabnav{position:fixed;top:auto;left:0;right:0;bottom:0;margin:0;padding:8px;background:var(--navy);z-index:60}.tabnav button{border-color:transparent;background:transparent;color:#c7d6e5;font-size:13px;padding:10px 2px}.tabnav button.on{background:var(--red);color:#fff}.wrap{padding-bottom:140px}html{scroll-padding-bottom:110px}}
 </style><style>@media(max-width:640px){.wrap{padding:16px 12px 72px}.card{padding:16px}.btn{min-height:50px}.btn-sm{min-height:46px;padding:10px 14px}input,select,textarea{font-size:16px;min-height:52px}.actions .btn{flex:1 1 30%}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:24px}.adminbar{margin:-16px -12px 18px}.adminbar img{width:170px;height:38px}h1{font-size:28px}.preview{max-width:100%}.actions{width:100%}.thumbs img{width:72px;height:56px}#login .card{max-width:100%!important}}</style>
 <script>history.replaceState(null,'',location.pathname.replace(/\.html$/,'')+location.hash)</script></head><body><div class="wrap">
@@ -66,14 +66,14 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <div class="stat"><b id="stVideo">…</b><span>Video plays</span></div>
   <div class="stat"><b id="stFk">…</b><span>Fashion King enquiries</span></div>
  </div>
- <div class="card" data-sec="home" style="margin-top:16px"><h2 style="margin:0 0 8px;font-family:"Barlow Condensed"">Insights</h2><div id="insights" class="sub" style="margin:0"></div></div>
+ <div class="card" data-sec="home" style="margin-top:16px"><h2 style="margin:0 0 8px;font-family:Inter">Insights</h2><div id="insights" class="sub" style="margin:0"></div></div>
  <p data-sec="home" style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0">
   <button class="btn btn-red" id="addBtn">+ Add product</button>
   <a class="btn btn-line" href="./" target="_blank" rel="noopener">View site</a>
   
   <button class="btn btn-line" id="logoutBtn">Log out</button>
  </p>
- <div class="card" id="trackersCard" data-sec="track"><h2 style="margin:0 0 6px;font-family:"Barlow Condensed"">TRACKERS</h2>
+ <div class="card" id="trackersCard" data-sec="track"><h2 style="margin:0 0 6px;font-family:Inter">TRACKERS</h2>
  <p class="sub" style="margin:0 0 10px">Simple: add a package, give customer the tracking ID, add updates as it moves. Print receipt when needed.</p>
  <p id="trackSetup" class="sub" style="color:var(--red)"></p>
  <button class="btn btn-red" id="addTrackBtn" type="button" onclick="document.getElementById('trackForm').classList.remove('hidden');document.getElementById('tId').value='ELITE-'+Math.floor(100000+Math.random()*900000);document.getElementById('trackForm').scrollIntoView({behavior:'smooth'})">+ Add Tracking</button>
@@ -91,23 +91,23 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <label>Update note (location / movement)</label><input id="tNote" placeholder="e.g. Left Guangzhou airport">
   <p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0"><button class="btn btn-wa" id="saveTrackBtn" type="button">Save tracking</button><button class="btn btn-line" id="cancelTrackBtn" type="button">Cancel</button></p>
  </div></div>
-<div class="card" data-sec="shop"><h2 style="margin:0 0 6px;font-family:"Barlow Condensed"">Categories</h2><div id="catList"></div><p style="display:flex;gap:10px;margin:14px 0 0"><input id="newCatName" placeholder="New category name, e.g. Generators" style="flex:1"><button class="btn btn-red btn-sm" id="addCatConfirm">Add</button></p></div>
- <div class="card" data-sec="shop"><h2 style="margin:0 0 6px;font-family:"Barlow Condensed"">Products</h2><div id="list"></div></div>
+<div class="card" data-sec="shop"><h2 style="margin:0 0 6px;font-family:Inter">Categories</h2><div id="catList"></div><p style="display:flex;gap:10px;margin:14px 0 0"><input id="newCatName" placeholder="New category name, e.g. Generators" style="flex:1"><button class="btn btn-red btn-sm" id="addCatConfirm">Add</button></p></div>
+ <div class="card" data-sec="shop"><h2 style="margin:0 0 6px;font-family:Inter">Products</h2><div id="list"></div></div>
 
 
- <div class="card" data-sec="fk"><h2 style="margin:0 0 6px;font-family:"Barlow Condensed"">Fashion King</h2>
+ <div class="card" data-sec="fk"><h2 style="margin:0 0 6px;font-family:Inter">Fashion King</h2>
  <p class="sub" style="margin:0 0 8px">Edit photos, name, description, hide or delete.</p><p style="margin:0 0 10px"><button class="btn btn-red btn-sm" id="addFkBtn">+ Add Fashion King category</button></p>
  <div id="fkList"></div></div>
 
  <div class="card hidden" id="fkFormCard" data-sec="fk">
-  <h2 style="margin:0;font-family:"Barlow Condensed"" id="fkFormTitle">Edit Fashion King</h2>
+  <h2 style="margin:0;font-family:Inter" id="fkFormTitle">Edit Fashion King</h2>
   <label>Photos</label>
   <input id="fkPhotosInput" type="file" accept="image/*" multiple>
   <div class="thumbs" id="fkThumbs"></div>
   <p class="sub" style="margin:6px 0 0">First photo is cover. Tap photo to make cover. Tap × to remove.</p>
   <label>Category name</label><input id="fkName">
   <label>Description</label><textarea id="fkDesc" rows="3"></textarea>
-  <h3 style="font-family:"Barlow Condensed"">Preview</h3>
+  <h3 style="font-family:Inter">Preview</h3>
   <div class="preview" id="fkPreview"></div>
   <p style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0">
    <button class="btn btn-wa" id="fkSaveBtn">Publish</button>
@@ -115,7 +115,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   </p>
  </div>
  <div class="card hidden" id="formCard" data-sec="shop">
-  <h2 style="margin:0;font-family:"Barlow Condensed"" id="formTitle">Add product</h2>
+  <h2 style="margin:0;font-family:Inter" id="formTitle">Add product</h2>
   <label>Photos</label>
   <input id="fPhotos" type="file" accept="image/*" multiple>
   <div class="thumbs" id="thumbs"></div>
@@ -140,7 +140,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <label>Description (builds itself: edit if you want)</label>
   <textarea id="fDesc" rows="3" placeholder="Tell customers about it…"></textarea>
   <input id="fNote" type="hidden">
-  <h3 style="font-family:"Barlow Condensed"">Preview</h3>
+  <h3 style="font-family:Inter">Preview</h3>
   <div class="preview" id="preview"></div>
   <p style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0">
    <label style="display:flex;gap:8px;align-items:center;font-weight:800"><input type="checkbox" id="fHidden" style="width:auto"> Publish hidden (draft)</label>
@@ -453,17 +453,20 @@ saveTrackBtn.onclick=async function(){
 };
 function printReceipt(s){
  var w=window.open('','_blank');
- w.document.write('<html><head><title>Receipt '+esc(s.tracking_id)+'</title><style>body{font-family:Arial;padding:32px;color:#111}h1{margin:0}.red{color:#d9232e}table{width:100%;border-collapse:collapse;margin-top:20px}td{border:1px solid #ddd;padding:10px}.stamp{border:3px solid #1faa55;color:#1faa55;display:inline-block;padding:6px 14px;font-weight:bold;transform:rotate(-4deg);margin-top:24px}</style></head><body>'
- +'<h1><span class="red">ELITE</span> GROUP OFFICIAL</h1><p>Electronic Receipt</p><table>'
- +'<tr><td>Tracking ID</td><td><b>'+esc(s.tracking_id)+'</b></td></tr>'
- +'<tr><td>Customer</td><td>'+esc(s.customer_name||'')+' '+esc(s.phone||'')+'</td></tr>'
- +'<tr><td>Package</td><td>'+esc(s.description||'')+'</td></tr>'
- +'<tr><td>Status / Destination</td><td>'+esc(s.status||'')+' / '+esc(s.destination||'')+'</td></tr>'
- +'<tr><td>Clearance / customs</td><td>₦'+esc(s.clearance_amount||'-')+'</td></tr>'
- +'<tr><td>Amount paid</td><td>₦'+esc(s.amount_paid||'-')+'</td></tr>'
- +'<tr><td>Date</td><td>'+new Date().toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+'</td></tr></table>'
- +(s.photo_url?'<p><img src="'+esc(s.photo_url)+'" style="max-width:320px"></p>':'')
- +'<div class="stamp">ELITE GROUP OFFICIAL</div><p>WhatsApp +234 806 349 2165 · China +86 18406502681</p><script>window.print()<\/script>'
+ var bars='';for(var i=0;i<42;i++){bars+='<span style="display:inline-block;width:'+(i%3+1)+'px;height:44px;background:#111;margin-right:'+(i%4+1)+'px"></span>';}
+ w.document.write('<html><head><title>Receipt '+esc(s.tracking_id)+'</title><style>body{font-family:Inter,Arial,sans-serif;padding:32px;color:#111;max-width:900px;margin:auto}h1{margin:0;font-size:26px}.red{color:#d9232e}.track{color:#d9232e;font-size:24px;font-weight:800;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr 180px 220px;gap:22px;margin-top:18px}.lab{color:#0b3d91;font-weight:700;font-size:13px;text-transform:uppercase}.name{color:#0b7a3e;font-weight:800;font-size:19px;margin:6px 0}table{width:100%;border-collapse:collapse;margin-top:24px}th,td{border-bottom:1px solid #ddd;padding:11px;text-align:left}th{font-size:13px}.stamp{border:3px solid #1faa55;color:#1faa55;display:inline-block;padding:8px 16px;font-weight:800;transform:rotate(-4deg);margin-top:28px;border-radius:6px}.due{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:22px}.due b{display:block;font-size:13px;text-transform:uppercase;margin-bottom:6px}@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}}</style></head><body>'
+ +'<h1><span class="red">ELITE</span> GROUP OFFICIAL</h1><p style="margin:4px 0">Electronic Receipt</p>'
+ +'<div class="track">Tracking Number: '+esc(s.tracking_id)+'</div>'
+ +'<div style="text-align:center;color:#0b7a3e;font-weight:700">Elite Group Official<br>Website: elitegroupofficial.com</div>'
+ +'<div class="grid"><div><div class="lab">From (Sender)</div><div class="name">Elite Group Official</div><div>WhatsApp +234 806 349 2165<br>China +86 184 0650 2681</div></div>'
+ +'<div><div class="lab">To (Consignee)</div><div class="name">'+esc(s.customer_name||'Customer')+'</div><div>'+(s.phone?'Phone: '+esc(s.phone)+'<br>':'')+esc(s.destination||'')+'</div></div>'
+ +'<div><div class="lab">Package Image</div>'+(s.photo_url?'<img src="'+esc(s.photo_url)+'" style="max-width:170px;margin-top:8px">':'<div style="margin-top:8px">-</div>')+'</div>'
+ +'<div>'+bars+'<div style="font-size:12px;text-align:center">'+esc(s.tracking_id)+'</div><p><b>Shipment Cost:</b> '+(s.amount_paid?'₦'+esc(s.amount_paid):'-')+'<br><b>Tracking Number:</b> '+esc(s.tracking_id)+'</p></div></div>'
+ +'<table><tr><th>Current Location / Destination</th><th>Status</th><th>Description</th><th>Clearance Cost</th><th>Total Cost</th></tr>'
+ +'<tr><td>'+esc(s.destination||'-')+'</td><td><span style="background:#1faa55;color:#fff;padding:3px 9px;border-radius:4px;font-weight:700">'+esc(s.status||'-')+'</span></td><td>'+esc(s.description||'-')+'</td><td>'+(s.clearance_amount?'₦'+esc(s.clearance_amount):'-')+'</td><td>'+(s.amount_paid?'₦'+esc(s.amount_paid):'-')+'</td></tr></table>'
+ +'<p style="margin-top:22px"><b>Official Stamp / Date:</b> '+new Date().toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+'</p>'
+ +'<div class="due"><div><b>Shipping Cost</b>'+(s.amount_paid?'₦'+esc(s.amount_paid):'-')+'</div><div><b>Clearance Cost</b>'+(s.clearance_amount?'₦'+esc(s.clearance_amount):'-')+'</div><div><b>Total Amount</b>'+(s.amount_paid?'₦'+esc(s.amount_paid):'-')+'</div></div>'
+ +'<div class="stamp">ELITE GROUP OFFICIAL</div><p>WhatsApp +234 806 349 2165 · China +86 184 0650 2681</p><script>window.print()<\/script>'
  +'</body></html>');
  w.document.close();
 }
