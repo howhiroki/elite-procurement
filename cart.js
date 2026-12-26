@@ -79,8 +79,8 @@ render();
 })();
 (function(){
 var css=document.createElement('style');css.textContent=
-'.waFloat{position:fixed;left:10px;bottom:25px;z-index:70;width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;padding:3px;box-shadow:0 10px 26px rgba(0,0,0,.28)}'+
-'.waFloat img{width:100%;height:100%;object-fit:contain}'+
+'.waFloat{position:fixed;left:14px;bottom:22px;z-index:70;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}'+
+'.waFloat svg{width:34px;height:34px;fill:#fff}'+
 '.chatPop{position:fixed;right:16px;bottom:86px;z-index:69;width:min(320px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.28);overflow:hidden;font-family:Inter,system-ui,sans-serif;transform:translateY(12px);opacity:0;pointer-events:none;transition:.35s}'+
 '.chatPop.on{transform:none;opacity:1;pointer-events:auto}'+
 '.chatPopHead{background:var(--navy,#0b1f4a);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}'+
@@ -94,7 +94,7 @@ var css=document.createElement('style');css.textContent=
 '@media(max-width:640px){.chatPop{bottom:150px}}';
 document.head.appendChild(css);
 var wa=document.createElement('a');wa.className='waFloat';wa.href='https://wa.me/2348063492165';wa.target='_blank';wa.rel='noopener';wa.setAttribute('aria-label','Chat on WhatsApp');
-wa.innerHTML='<img src="img/whatsapp-logo.png" alt="WhatsApp">';
+wa.innerHTML='<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg>';
 document.body.appendChild(wa);
 if(sessionStorage.getItem('eliteChatPop'))return;
 var pop=document.createElement('div');pop.className='chatPop';
