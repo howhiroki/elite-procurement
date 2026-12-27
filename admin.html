@@ -463,7 +463,7 @@ function printReceipt(s){
  +'<div class="track">Tracking Number: '+esc(s.tracking_id)+'</div>'
  +'<div class="green">Elite Group Official<br>Email: elitegroupofficial@gmail.com<br>Company Website:http://elitegroupofficial.com/</div>'
  +'<div class="grid"><div><div class="lab">FROM (SENDER)</div><div class="nm">'+esc(x.sender||'Elite Group Official')+'</div><div class="addr"><b>Address:</b> '+esc(x.senderAddr||'')+'</div></div>'
- +'<div><div class="lab">TO (CONSIGNEE)</div><div class="nm">'+esc(s.customer_name||s.customer||'')+'</div><div class="addr"><b>Phone:</b> '+esc(s.phone||'')+'<br><b>Address:</b>'+esc(x.consAddr||s.destination||'')+'</div></div>'
+ +'<div><div class="lab">TO (CONSIGNEE)</div><div class="nm">'+esc(s.customer_name||s.customer||'')+'</div><div class="addr"><b>Phone:</b> '+esc(s.phone||'')+'<br><b>Address:</b>'+esc(x.custAddr||x.consAddr||''||'')+'</div></div>'
  +'<div><div class="lab" style="margin-bottom:8px">Package Image</div>'+photo+'</div>'
  +'<div><div>'+bars+'</div><div style="font-size:12px;text-align:center;margin:2px 0 10px">'+esc(s.tracking_id)+'</div><div style="font-size:14px;line-height:1.5"><b>carrier:</b> <span class="carrier">'+esc(x.carrier||'')+'</span><br><b>Shipment Cost:</b> USD '+amt+'<br><b>Tracking Number:</b> '+esc(s.tracking_id)+'</div></div></div>'
  +'<table><thead><tr><th>Qty</th><th>Current location</th><th>Status</th><th>Description</th><th>Shipping Cost</th><th>Clearance Cost</th><th>Total Cost</th></tr></thead><tbody><tr><td>'+esc(x.qty||'')+'</td><td>'+esc(x.loc||'')+'</td><td><span class="badge">'+esc(s.status||'')+'</span></td><td>'+esc(s.description||'')+'</td><td>USD '+amt+'</td><td>USD '+clr+'</td><td>USD '+amt+'</td></tr></tbody></table>'
