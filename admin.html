@@ -468,8 +468,8 @@ function printReceipt(s){
  +'<div class="p" style="left:565px;top:348px;width:125px;height:125px">'+photo+'</div>'
  +'<div class="f" style="left:800px;top:315px;width:255px;height:125px"><div>'+bars+'</div><div style="font-size:12px;text-align:center">'+esc(s.tracking_id)+'</div><b>carrier:</b> <span style="background:#e4572e;color:#fff;padding:2px 8px;border-radius:3px">'+esc(x.carrier||'')+'</span><br><b>Shipment Cost:</b> USD '+amt+'<br><b>Tracking Number:</b> '+esc(s.tracking_id)+'</div>'
  +'<div class="f" style="left:18px;top:512px;width:1030px;height:58px;display:grid;grid-template-columns:70px 330px 120px 220px 110px 110px 90px;gap:8px;background:#fafafa;padding-top:6px"><span>'+esc(x.qty||'')+'</span><span>'+esc(x.loc||'')+'</span><span><span style="background:#12a150;color:#fff;padding:2px 8px;border-radius:3px;font-size:11px;white-space:nowrap">'+esc(s.status||'')+'</span></span><span>'+esc(s.description||'')+'</span><span>USD '+amt+'</span><span>USD '+clr+'</span><span>USD '+amt+'</span></div>'
- +'<div class="p" style="left:395px;top:605px;width:345px;height:28px;font-weight:700;font-size:17px;white-space:nowrap">Official Stamp/'+dt+'</div>'
- +'<div class="f" style="left:395px;top:838px;width:650px;height:60px;display:grid;grid-template-columns:1fr 1fr 1fr"><span>USD '+amt+'</span><span>USD '+clr+'</span><span>USD '+amt+'</span></div>'
+ +'<div class="p" style="left:385px;top:605px;width:360px;height:28px;font-weight:700;font-size:17px;white-space:nowrap">Official Stamp/'+dt+'</div>'
+ +'<div class="f" style="left:410px;top:845px;width:650px;height:60px;display:grid;grid-template-columns:1fr 1fr 1fr"><span>USD '+amt+'</span><span>USD '+clr+'</span><span>USD '+amt+'</span></div>'
  +'</div><script>setTimeout(function(){window.print()},600)<\/script></body></html>');
  w.document.close();
 }
