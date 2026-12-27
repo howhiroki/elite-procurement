@@ -454,7 +454,7 @@ saveTrackBtn.onclick=async function(){
 function printReceipt(s){
  var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}
  var w=window.open('','_blank');
- var bars='';var seed=s.tracking_id||'';for(var i=0;i<seed.length;i++){var c=seed.charCodeAt(i);bars+='<span style="display:inline-block;width:'+(c%3+1)+'px;height:42px;background:#111;margin-right:'+(c%4+1)+'px"></span>';}
+ var bars='';var seed=(s.tracking_id||'')+(s.tracking_id||'')+(s.tracking_id||'')+(s.tracking_id||'');for(var i=0;i<seed.length;i++){var c=seed.charCodeAt(i);bars+='<span style="display:inline-block;width:'+(c%3+1)+'px;height:42px;background:#111;margin-right:'+(c%4+1)+'px"></span>';}
  var amt=Number(s.amount_paid||s.amount||0).toLocaleString('en-US');
  var clr=Number(s.clearance_amount||s.clearance||0).toLocaleString('en-US');
  var photo=s.photo_url?'<img src="'+esc(s.photo_url)+'" style="width:120px;height:120px;object-fit:cover">':'';
