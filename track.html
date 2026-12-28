@@ -132,7 +132,7 @@ var v=esc(r[1]||'');if(/on hold/i.test(String(r[1]||'')))v='<span class="hold">'
 return '<tr><td class="k">'+r[0]+'</td><td>'+v+'</td></tr>';}).join('')+'</table>'
 +(s.photo_url?'<img src="'+esc(s.photo_url)+'" alt="Package" style="margin-top:16px;border-radius:8px;max-height:280px;width:100%;object-fit:cover">':'')+'</div>';
 var loc=x.loc||(steps.length?steps[steps.length-1].location:'')||s.destination||'';
-if(loc)h+='<div class="mapbox"><h3>Shipment Location</h3><iframe id="shipMap" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-180%2C-58%2C180%2C76&layer=mapnik" title="Shipment location map"></iframe></div>';
+if(loc)h+='<div class="mapbox"><h3>Shipment Location</h3><p style="padding:6px 22px 0;color:#555">Current location: <b>'+esc(loc)+'</b></p><iframe id="shipMap" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-180%2C-58%2C180%2C76&layer=mapnik" title="Shipment location map"></iframe></div>';
 h+='<div class="printwrap"><a class="btn" style="background:var(--navy)" href="receipt?id='+encodeURIComponent(s.tracking_id)+'">Print Receipt</a></div>';
 wrap.innerHTML=h;sec.style.display='block';out.innerHTML='';
 if(loc){fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(loc)).then(function(r){return r.json();}).then(function(g){
