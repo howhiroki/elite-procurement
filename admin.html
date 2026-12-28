@@ -62,7 +62,6 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <div class="stat"><b id="stViews">…</b><span>Site views</span></div>
   <div class="stat"><b id="stWa">…</b><span>WhatsApp clicks</span></div>
   
-  <div class="stat"><b id="stQuote">…</b><span>Quote requests</span></div>
   <div class="stat"><b id="stVideo">…</b><span>Video plays</span></div>
   <div class="stat"><b id="stFk">…</b><span>Fashion King enquiries</span></div>
  </div>
@@ -254,7 +253,7 @@ addFkBtn.onclick=function(){openFkForm(null);};
 function showStats(){
  var count=function(k){return statEvents.filter(function(e){return e.kind===k}).length;};
  stViews.textContent=count('views');stWa.textContent=count('waClicks');
- stQuote.textContent=count('quoteRequests');stVideo.textContent=count('videoPlays');stFk.textContent=count('fkEnquiries');
+ stVideo.textContent=count('videoPlays');stFk.textContent=count('fkEnquiries');
  var by={};statEvents.forEach(function(e){if(e.kind==='enquiries'&&e.product_id)by[e.product_id]=(by[e.product_id]||0)+1;});
  var names={};products.forEach(function(p){names[p.id]=p.name;});
  var top=Object.keys(by).sort(function(a,b){return by[b]-by[a];}).slice(0,5).map(function(id){return esc(names[id]||id)+': '+by[id];}).join('<br>');
@@ -262,7 +261,6 @@ function showStats(){
  var dayStr=Object.keys(days).sort().slice(-7).map(function(d){return d+': '+days[d];}).join(' · ');
  var src={};statEvents.forEach(function(e){if(e.kind==='views'&&e.source)src[e.source]=(src[e.source]||0)+1;});
  var srcStr=Object.keys(src).map(function(k){return k+': '+src[k];}).join(' · ');
- var quotes=statEvents.filter(function(e){return e.kind==='quoteRequests'&&e.value;}).slice(0,10).map(function(e){return esc(e.value);}).join(', ');
  var locs={};statEvents.forEach(function(e){if(e.kind==='views'&&e.value)locs[e.value]=(locs[e.value]||0)+1;});var locStr=Object.keys(locs).sort(function(a,b){return locs[b]-locs[a];}).slice(0,10).map(function(k){return esc(k)+': '+locs[k];}).join('<br>');
  var vids={};statEvents.forEach(function(e){if(e.kind==='videoPlays'&&e.value)vids[e.value]=(vids[e.value]||0)+1;});var vidStr=Object.keys(vids).sort(function(a,b){return vids[b]-vids[a];}).map(function(k){return esc(k)+': '+vids[k];}).join('<br>');
  var searches=statEvents.filter(function(e){return e.kind==='noResultSearches'&&e.value;}).slice(0,10).map(function(e){return esc(e.value);}).join(', ');
@@ -270,7 +268,6 @@ function showStats(){
  +'<br><br><b style="color:var(--ink)">Views by day</b><br>'+(dayStr||'No views yet')
  +'<br><br><b style="color:var(--ink)">Where visitors come from</b><br>'+(srcStr||'No data yet')
  +'<br><br><b style="color:var(--ink)">Visitor locations</b><br>'+(locStr||'No location data yet')
- +'<br><br><b style="color:var(--ink)">Quote items requested</b><br>'+(quotes||'None yet')
  +'<br><br><b style="color:var(--ink)">Searches with no results</b><br>'+(searches||'None yet')
  +'<br><br><b style="color:var(--ink)">Videos played</b><br>'+(vidStr||'No plays recorded with title yet');
 }
