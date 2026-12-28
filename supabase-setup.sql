@@ -54,3 +54,9 @@ drop policy if exists "public tracking read" on public.shipments; create policy 
 drop policy if exists "admin tracking write" on public.shipments; create policy "admin tracking write" on public.shipments for all to authenticated using(true) with check(true);
 drop policy if exists "public tracking updates read" on public.shipment_updates; create policy "public tracking updates read" on public.shipment_updates for select to anon,authenticated using(true);
 drop policy if exists "admin tracking updates write" on public.shipment_updates; create policy "admin tracking updates write" on public.shipment_updates for all to authenticated using(true) with check(true);
+
+-- Settings + update email (Dec 28)
+create table if not exists public.site_settings(id int primary key,data jsonb default '{}');
+alter table public.site_settings enable row level security;
+grant select,insert,update,delete on public.site_settings to authenticated;
+drop policy if exists "admin settings" on public.site_settings; create policy "admin settings" on public.site_settings for all to authenticated using(true) with check(true);
