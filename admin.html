@@ -551,7 +551,7 @@ var hold=/on hold/i.test(s.status||'');var col=hold?'#b00020':'#0a7a1e';var bg=h
 function row(k,v,red){return '<tr><td style="padding:9px 8px;border-bottom:1px solid #e6e6e6;width:38%;color:#555;font-weight:700;background:#fafafa">'+k+'</td><td style="padding:9px 8px;border-bottom:1px solid #e6e6e6;'+(red?'color:#b00020;font-weight:700':'')+'">'+esc(v||'')+'</td></tr>';}
 var freight=x.freight?(String(x.freight).indexOf('$')>=0?x.freight:'$'+x.freight):'';
 return '<div style="font-family:Arial,Helvetica,sans-serif;color:#111;max-width:600px;margin:0 auto;padding:24px 20px">'
-+'<img src="https://elitegroupofficial.com/img/logo.png" alt="Elite Group Official" width="260" style="display:block;width:260px;max-width:80%;height:auto;margin:0 0 20px">'
++'<img src="https://elitegroupofficial.com/img/logo.png" alt="Elite Group Official" width="260" style="display:block;width:260px;max-width:80%;height:auto;margin:0 0 20px;background:#ffffff;padding:14px 18px;border-radius:10px">'
 +'<p style="font-size:15px">Hello '+esc(s.customer_name||'')+',</p>'
 +'<p style="font-size:15px">Your shipment <b>'+esc(s.tracking_id)+'</b> has a new update:</p>'
 +'<div style="background:'+bg+';border:1px solid '+bd+';border-radius:12px;padding:16px;margin:16px 0">'
