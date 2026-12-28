@@ -80,15 +80,23 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
  <div id="trackList" style="margin-top:12px"></div>
  <div id="trackForm" class="hidden">
   <label>Tracking ID</label><input id="tId" placeholder="ABC1-11-1234567890">
-  <label>Sender name</label><input id="tSender" placeholder="e.g. Elite Group Official"><label>Sender address</label><input id="tSenderAddr" placeholder="Sender address"><label>Customer name (consignee)</label><input id="tCustomer"><label>Consignee address</label><input id="tCustAddr" placeholder="Customer full address">
-  <label>Customer phone</label><input id="tPhone">
-  <label>Package description</label><input id="tDesc" placeholder="e.g. 2 cartons shoes">
-  <label>Status</label><select id="tStatus"><option>Received in China</option><option>Packed</option><option>Shipped from China</option><option>In transit</option><option>Arrived in destination country</option><option>Out for delivery</option><option>Ready for pickup</option><option>Delivered</option></select>
-  <label>Destination</label><input id="tDest" placeholder="e.g. London, United Kingdom"><label>Qty / weight</label><input id="tQty" placeholder="e.g. 5.37KG"><label>Current location</label><input id="tLoc" placeholder="e.g. Guangzhou Airport, China"><label>Carrier</label><input id="tCarrier" placeholder="e.g. Flight express"><label>Payment method</label><select id="tPay"><option>Credit card</option><option>Visa</option><option>Mastercard</option><option>PayPal</option><option>Amex</option><option>Bank transfer</option><option>Cash</option></select>
-  <label>Package picture</label><input id="tPhoto" type="file" accept="image/*">
-  <label>Clearance / customs amount (USD )</label><input id="tClearance" placeholder="e.g. 45000">
-  <label>Amount paid (USD )</label><input id="tPaid" placeholder="e.g. 120000">
-  <label>Update note (location / movement)</label><input id="tNote" placeholder="e.g. Left Guangzhou airport">
+  <h3 style="font-family:Inter;color:#0b2a4a;margin:18px 0 4px">Sender Information</h3>
+  <label>Sender Name *</label><input id="tSender" placeholder="Enter Sender Name"><label>Sender Phone</label><input id="tSenderPhone" placeholder="Enter Sender Phone"><label>Sender Email</label><input id="tSenderEmail" placeholder="Enter Sender Email"><label>Sender Address</label><input id="tSenderAddr" placeholder="Enter Sender Address">
+  <h3 style="font-family:Inter;color:#0b2a4a;margin:18px 0 4px">Receiver Information</h3>
+  <label>Receiver Name *</label><input id="tCustomer" placeholder="Enter Receiver Name"><label>Receiver Phone</label><input id="tPhone" placeholder="Enter Receiver Phone"><label>Receiver Email</label><input id="tCustEmail" placeholder="Enter Receiver Email"><label>Receiver Address</label><input id="tCustAddr" placeholder="Enter Receiver Address">
+  <h3 style="font-family:Inter;color:#0b2a4a;margin:18px 0 4px">Package Information</h3>
+  <label>Package Name</label><input id="tPkgName" placeholder="Enter Package Name"><label>Package Weight</label><input id="tWeight" placeholder="Enter Package Weight"><label>Package Description</label><input id="tDesc" placeholder="Enter Package Description">
+  <label>Package Image</label><input id="tPhoto" type="file" accept="image/*">
+  <h3 style="font-family:Inter;color:#0b2a4a;margin:18px 0 4px">Shipment Information</h3>
+  <label>Origin</label><input id="tOrigin" placeholder="Enter Origin"><label>Destination</label><input id="tDest" placeholder="Enter Destination"><label>Current Location</label><input id="tLoc" placeholder="Enter Current Location"><label>Carrier</label><input id="tCarrier" placeholder="Enter Carrier">
+  <label>Shipment Mode</label><select id="tMode"><option value="">Select Mode</option><option>Air Freight</option><option>Sea Freight</option><option>Road Freight</option><option>Rail Freight</option></select>
+  <label>Package Type</label><input id="tPkgType" placeholder="Enter Package Type"><label>Quantity</label><input id="tQuantity" placeholder="Enter Quantity"><label>Payment Mode</label><input id="tPay" placeholder="Enter Payment Mode"><label>Total Freight</label><input id="tFreight" placeholder="Enter Total Freight">
+  <label>Pickup Date</label><input id="tPickupDate" type="date"><label>Expected Delivery Date</label><input id="tExpectedDate" type="date"><label>Departure Date</label><input id="tDepDate" type="date"><label>Departure Time</label><input id="tDepTime" type="time"><label>Pickup Time</label><input id="tPickupTime" type="time">
+  <label>Comments</label><input id="tComments" placeholder="Enter Comments">
+  <label>Status</label><select id="tStatus"><option>Received in China</option><option>Packed</option><option>Shipped from China</option><option>In transit</option><option>On hold</option><option>Arrived in destination country</option><option>Out for delivery</option><option>Ready for pickup</option><option>Delivered</option></select>
+  <label>Clearance / customs amount (USD)</label><input id="tClearance" placeholder="e.g. 450">
+  <label>Amount paid (USD)</label><input id="tPaid" placeholder="e.g. 485">
+  <label>Update note (shown in timeline)</label><input id="tNote" placeholder="e.g. Clearance delay. Shipment on hold, awaiting documentation review.">
   <p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0"><button class="btn btn-wa" id="saveTrackBtn" type="button">Save tracking</button><button class="btn btn-line" id="cancelTrackBtn" type="button">Cancel</button></p>
  </div></div>
 <div class="card" data-sec="shop"><h2 style="margin:0 0 6px;font-family:Inter">Categories</h2><div id="catList"></div><p style="display:flex;gap:10px;margin:14px 0 0"><input id="newCatName" placeholder="New category name, e.g. Generators" style="flex:1"><button class="btn btn-red btn-sm" id="addCatConfirm">Add</button></p></div>
@@ -430,7 +438,7 @@ function renderTracks(){
 function openTrack(s){
  editingTrack=s?s.tracking_id:null;trackForm.classList.remove('hidden');
  if(s)tId.value=s.tracking_id;else{do{tId.value=genTracking();}while(shipments.some(function(x){return x.tracking_id===tId.value;}));}
- var _x={};try{_x=JSON.parse(s&&s.origin||'{}')}catch(e){} tSender.value=_x.sender||'';tSenderAddr.value=_x.senderAddr||'';tCustAddr.value=_x.custAddr||'';tQty.value=_x.qty||'';tLoc.value=_x.loc||'';tCarrier.value=_x.carrier||'';tPay.value=_x.pay||'Credit card';tCustomer.value=s?s.customer_name||'':'';tPhone.value=s?s.phone||'':'';tDesc.value=s?s.description||'':'';
+ var _x={};try{_x=JSON.parse(s&&s.origin||'{}')}catch(e){} tSender.value=_x.sender||'';tSenderPhone.value=_x.senderPhone||'';tSenderEmail.value=_x.senderEmail||'';tSenderAddr.value=_x.senderAddr||'';tCustEmail.value=_x.custEmail||'';tCustAddr.value=_x.custAddr||'';tPkgName.value=_x.pkgName||'';tWeight.value=_x.weight||_x.qty||'';tOrigin.value=_x.originPlace||'';tLoc.value=_x.loc||'';tCarrier.value=_x.carrier||'';tMode.value=_x.mode||'';tPkgType.value=_x.pkgType||'';tQuantity.value=_x.quantity||'';tPay.value=_x.pay||'';tFreight.value=_x.freight||'';tPickupDate.value=_x.pickupDate||'';tExpectedDate.value=_x.expectedDate||'';tDepDate.value=_x.depDate||'';tDepTime.value=_x.depTime||'';tPickupTime.value=_x.pickupTime||'';tComments.value=_x.comments||'';tCustomer.value=s?s.customer_name||'':'';tPhone.value=s?s.phone||'':'';tDesc.value=s?s.description||'':'';
  tStatus.value=s?s.status||'Received in China':'Received in China';tDest.value=s?s.destination||'':'';
  tClearance.value=s?s.clearance_amount||'':'';tPaid.value=s?s.amount_paid||'':'';tNote.value='';tPhoto.value='';
  trackForm.scrollIntoView({behavior:'smooth'});
@@ -444,10 +452,10 @@ saveTrackBtn.onclick=async function(){
   var photo='';
   if(tPhoto.files&&tPhoto.files[0]){var rd=new FileReader();photo=await new Promise(function(res){rd.onload=function(){res(rd.result);};rd.readAsDataURL(tPhoto.files[0]);});photo=(await uploadPhotos([photo]))[0];}
   var old=shipments.filter(function(x){return x.tracking_id===editingTrack;})[0];
-  var row={tracking_id:tId.value.trim().toUpperCase(),customer_name:tCustomer.value,phone:tPhone.value,description:tDesc.value,status:tStatus.value,destination:tDest.value,clearance_amount:tClearance.value,amount_paid:tPaid.value,photo_url:photo||(old?old.photo_url:null),origin:JSON.stringify({sender:tSender.value,senderAddr:tSenderAddr.value,custAddr:tCustAddr.value,qty:tQty.value,loc:tLoc.value,carrier:tCarrier.value,pay:tPay.value}),updated_at:new Date().toISOString()};
+  var row={tracking_id:tId.value.trim().toUpperCase(),customer_name:tCustomer.value,phone:tPhone.value,description:tDesc.value,status:tStatus.value,destination:tDest.value,clearance_amount:tClearance.value,amount_paid:tPaid.value,photo_url:photo||(old?old.photo_url:null),origin:JSON.stringify({sender:tSender.value,senderPhone:tSenderPhone.value,senderEmail:tSenderEmail.value,senderAddr:tSenderAddr.value,custEmail:tCustEmail.value,custAddr:tCustAddr.value,pkgName:tPkgName.value,weight:tWeight.value,qty:tWeight.value||tQuantity.value,originPlace:tOrigin.value,loc:tLoc.value,carrier:tCarrier.value,mode:tMode.value,pkgType:tPkgType.value,quantity:tQuantity.value,pay:tPay.value,freight:tFreight.value,pickupDate:tPickupDate.value,expectedDate:tExpectedDate.value,depDate:tDepDate.value,depTime:tDepTime.value,pickupTime:tPickupTime.value,comments:tComments.value}),updated_at:new Date().toISOString()};
   if(editingTrack&&editingTrack!==row.tracking_id)throw new Error('Tracking ID cannot change: delete and add again');
   await api('shipments',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});
-  await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:row.tracking_id,status:row.status,location:(/china|packed|received/i.test(row.status||'')?'China':(/delivered|arrived|out for delivery|ready/i.test(row.status||'')?row.destination:'')),note:tNote.value})});
+  await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:row.tracking_id,status:row.status,location:(tLoc.value||(/china|packed|received/i.test(row.status||'')?'China':(/delivered|arrived|out for delivery|ready/i.test(row.status||'')?row.destination:''))),note:tNote.value})});
   trackForm.classList.add('hidden');await loadTracks();toast('Tracking saved: customer can track on site');
  }catch(e){toast('Could not save tracking: '+e.message);}
 };

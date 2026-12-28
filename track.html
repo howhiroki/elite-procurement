@@ -53,7 +53,34 @@ footer h4{color:#fff;text-transform:uppercase;font-family:Inter;font-size:20px;m
 nav{display:none;position:absolute;top:100%;left:14px;right:14px;background:#fff;border:1px solid var(--line);border-radius:10px;flex-direction:column;gap:0;padding:10px 20px 16px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid var(--line)}.burger{display:block}.hero .wrap{padding:44px 20px}}
 @media(max-width:560px){section{padding:46px 0}.grid3,.steps{grid-template-columns:1fr}.logo img{height:48px}.cta .btn{flex:1}.track-row{flex-direction:column}.track-row .btn{width:100%}.checks{grid-template-columns:1fr}.hide-s{display:none}}
-@media(max-width:760px){.topbar{display:none}}</style><script>history.replaceState(null,'',location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')+location.hash)</script></head><body>
+@media(max-width:760px){.topbar{display:none}}
+/* Fleetway format copy */
+#resultSec{display:none;background:#f5f7fa;padding:44px 0 56px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:22px;box-shadow:0 4px 18px rgba(11,42,74,.06)}
+.fcard h3{font-size:22px;margin-bottom:18px}
+.steps5{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}
+.step5{text-align:center;position:relative;padding:0 4px}
+.step5 .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.step5 small{display:block;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.step5 b{display:block;color:var(--navy);margin:3px 0}
+.step5 .loc{font-weight:600;overflow-wrap:anywhere}
+.step5 .desc{color:var(--mut);font-size:14px;overflow-wrap:anywhere;margin-top:3px}
+.srgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+.sr{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(11,42,74,.06)}
+.sr h4{background:var(--navy);color:#fff;padding:13px 18px;font-size:16px}
+.sr .row{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.sr .row:last-child{border-bottom:0}.sr .k{font-weight:700;color:var(--mut)}
+.ftable{width:100%;border-collapse:collapse;font-size:15px}
+.ftable td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.ftable tr:nth-child(even) td{background:#fafcfe}
+.ftable td.k{width:34%;font-weight:700;color:var(--navy)}
+.hold{color:#d9232e;font-weight:800}
+.mapbox{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:22px;background:#fff}
+.mapbox h3{padding:18px 22px 0;font-size:22px}
+.mapbox iframe{width:100%;height:400px;border:0;display:block;margin-top:14px}
+.printwrap{text-align:center}
+@media(max-width:700px){.srgrid{grid-template-columns:1fr}.ftable td.k{width:42%}}
+</style><script>history.replaceState(null,'',location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')+location.search+location.hash)</script></head><body>
 <div class="topbar"><div class="wrap"><a href="https://wa.me/2348063492165" target="_blank" rel="noopener">WhatsApp: <b>+234 806 349 2165</b></a><a class="hide-s" href="tel:+8618406502681">China line: <b>+86 184 0650 2681</b></a><span class="sp"></span><a href="contact?v=202612251418"><b>Request an estimate</b></a></div></div>
 <header><div class="wrap head"><a class="logo" href="./?v=202612251418" aria-label="Elite Group Official, home"><img src="logo.svg" alt="Elite Group Official"></a>
 <button class="burger" id="burger" aria-label="Menu">☰</button><nav id="nav"><a href="./?v=202612251418">Home</a><a href="services?v=202612251418">Services</a><a href="shop?v=202612251418">Shop</a><a href="fashion-king?v=202612251418">Fashion King</a><a href="about?v=202612251418">About</a><a href="track?v=202612251418" class=on>Track</a><a href="contact?v=202612251418">Contact</a></nav></div></header>
@@ -61,6 +88,7 @@ nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid var(--line)}.
 <div class="pagehero"><div class="wrap"><h1>Track package</h1><p>Enter the tracking ID we gave you and see where your goods are.</p></div></div>
 <div class="trackband"><div class="wrap"><div><h3>Track your package</h3><p>Enter the tracking ID we gave you. No login needed.</p></div>
 <div><div class="track-row"><input id="trackInput" placeholder="e.g. ELITE-000000" autocomplete="off"><button class="btn" id="trackBtn" type="button">Track</button></div><div id="trackResult"></div></div></div></div>
+<section id="resultSec"><div class="wrap" id="resultWrap"></div></section>
 <section><div class="wrap"><div class="kick">How tracking works</div><h2>Your tracking ID</h2>
 <p class="sub" style="max-width:760px">After we ship your goods, we send you a tracking ID. Enter it above anytime to see the latest status, received in China, shipped, arrived, and out for delivery. No account or login needed.</p>
 <p><a class="btn btn-ghost" href="contact?v=202612251418">Need help with an order?</a></p></div></section>
@@ -86,18 +114,37 @@ var prev=card.querySelector('.prev'),next=card.querySelector('.next');
 if(prev)prev.onclick=function(){idx=(idx-1+photos.length)%photos.length;show();};
 if(next)next.onclick=function(){idx=(idx+1)%photos.length;show();};
 img.onclick=function(){if(photos.length>1){idx=(idx+1)%photos.length;show();}};return card;}
-</script><script>(function(){var btn=document.getElementById('trackBtn'),input=document.getElementById('trackInput'),out=document.getElementById('trackResult');if(!btn)return;
-function show(s,updates){var h='<h3 style="color:#fff;font-size:26px">'+esc(s.tracking_id)+'</h3><p><b>Status:</b> '+esc(s.status||'In transit')+'</p>';
-if(s.description)h+='<p><b>Package:</b> '+esc(s.description)+'</p>';if(s.destination)h+='<p><b>Destination:</b> '+esc(s.destination)+'</p>';
-if(s.photo_url)h+='<img src="'+esc(s.photo_url)+'" alt="Your package">';
-if(updates&&updates.length)h+='<div class="timeline">'+updates.map(function(u){return '<div><b>'+esc(u.status||u.location||'Update')+'</b><span>'+new Date(u.created_at).toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+(u.location?' · '+esc(u.location):'')+'</span>'+(u.note?'<p>'+esc(u.note)+'</p>':'')+'</div>';}).join('')+'</div>';
-out.innerHTML=h;}
+</script><script>(function(){var btn=document.getElementById('trackBtn'),input=document.getElementById('trackInput'),out=document.getElementById('trackResult'),sec=document.getElementById('resultSec'),wrap=document.getElementById('resultWrap');if(!btn)return;
+function fmtDate(d){if(!d)return '';var t=new Date(d);if(isNaN(t))return d;return t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
+function fmtTime(d){if(!d)return '';var p=String(d).split(':');if(p.length<2)return d;var h=Number(p[0]),m=p[1];var ap=h>=12?'PM':'AM';h=h%12||12;return String(h).padStart(2,'0')+':'+m+' '+ap;}
+function show(s,updates){var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}
+var steps=(updates&&updates.length)?updates:[{status:s.status,location:x.loc||'',note:'',created_at:s.updated_at||new Date().toISOString()}];
+var h='<div class="fcard"><h3>Shipment Status Updates</h3><div class="steps5">'+steps.map(function(u,i){
+return '<div class="step5"><div class="n">'+(i+1)+'</div><small>Step '+(i+1)+'</small><b>'+esc(fmtDate(u.created_at))+'</b><div class="loc">'+esc(u.location||'')+'</div><div class="desc">'+esc(u.note||u.status||'')+'</div></div>';}).join('')+'</div></div>';
+function sr(title,rows){return '<div class="sr"><h4>'+title+'</h4>'+rows.map(function(r){return '<div class="row"><span class="k">'+r[0]+'</span><span>'+esc(r[1]||'')+'</span></div>';}).join('')+'</div>';}
+h+='<div class="srgrid">'+sr('Shipper Information',[['Name',x.sender||'Elite Group Official'],['Phone',x.senderPhone],['Email',x.senderEmail],['Address',x.senderAddr]])
++sr('Receiver Information',[['Name',s.customer_name],['Phone',s.phone],['Email',x.custEmail],['Address',x.custAddr]])+'</div>';
+var pkg=[x.pkgName,s.description].filter(Boolean).join(' ');
+var freight=x.freight?(String(x.freight).indexOf('$')>=0?x.freight:'$'+x.freight):(s.amount_paid?'$'+Number(String(s.amount_paid).replace(/[^0-9.]/g,'')).toLocaleString('en-US',{minimumFractionDigits:2}):'');
+var rows=[['Tracking No',s.tracking_id],['Shipment Status',s.status||'In transit'],['Origin',x.originPlace],['Destination',s.destination],['Package',pkg],['Carrier',x.carrier],['Type Of Shipment',x.pkgType],['Weight',x.weight||x.qty],['Shipping Mode',x.mode],['Quantity',x.quantity],['Payment Mode',x.pay],['Total Freight',freight],['Expected Delivery Date',fmtDate(x.expectedDate)],['Departure Date',fmtDate(x.depDate)],['Pickup Date',fmtDate(x.pickupDate)],['Pickup Time',fmtTime(x.pickupTime)],['Comments',x.comments]];
+h+='<div class="fcard"><h3 style="text-align:center">Shipment Status</h3><table class="ftable">'+rows.map(function(r){
+var v=esc(r[1]||'');if(/on hold/i.test(String(r[1]||'')))v='<span class="hold">'+v+'</span>';
+return '<tr><td class="k">'+r[0]+'</td><td>'+v+'</td></tr>';}).join('')+'</table>'
++(s.photo_url?'<img src="'+esc(s.photo_url)+'" alt="Package" style="margin-top:16px;border-radius:8px;max-height:280px;width:100%;object-fit:cover">':'')+'</div>';
+var loc=x.loc||(steps.length?steps[steps.length-1].location:'')||s.destination||'';
+if(loc)h+='<div class="mapbox"><h3>Shipment Location</h3><iframe id="shipMap" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-180%2C-58%2C180%2C76&layer=mapnik" title="Shipment location map"></iframe></div>';
+h+='<div class="printwrap"><a class="btn" style="background:var(--navy)" href="receipt?id='+encodeURIComponent(s.tracking_id)+'">Print Receipt</a></div>';
+wrap.innerHTML=h;sec.style.display='block';out.innerHTML='';
+if(loc){fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(loc)).then(function(r){return r.json();}).then(function(g){
+if(g&&g[0]){var f=document.getElementById('shipMap');if(f)f.src='https://www.openstreetmap.org/export/embed.html?bbox=-180%2C-58%2C180%2C76&layer=mapnik&marker='+g[0].lat+'%2C'+g[0].lon;}}).catch(function(){});}
+setTimeout(function(){sec.scrollIntoView({behavior:'smooth'});},60);}
 async function track(){var id=(input.value||'').trim().toUpperCase();if(!id){out.innerHTML='<p class="note">Enter your tracking ID first.</p>';return;}
 out.innerHTML='<p class="note">Checking…</p>';
-if(id==='ELITE-DEMO'){show({tracking_id:id,status:'Arrived at destination',description:'Demo package',destination:'Your city'},
-[{status:'Received in China',location:'Guangzhou',created_at:new Date(Date.now()-864e5*5).toISOString()},{status:'Shipped',location:'In transit',created_at:new Date(Date.now()-864e5*2).toISOString()},{status:'Arrived at destination',location:'Your city',created_at:new Date().toISOString()}]);return;}
+if(id==='ELITE-DEMO'){var d=function(n){return new Date(Date.now()-864e5*n).toISOString();};
+show({tracking_id:'AAE1-12-8704652913',status:'On hold',customer_name:'Receiver Name',phone:'+65 0000 0000',description:'Apple MacBook Pro 16-inch M3 Max (36GB RAM, 1TB SSD) Space Black',destination:'Singapore',amount_paid:485,origin:JSON.stringify({sender:'Sender Name',senderPhone:'+1 000 000 0000',senderEmail:'sender@example.com',senderAddr:'Cambridge, MA, USA',custEmail:'receiver@example.com',custAddr:'Singapore',pkgName:'AAE',weight:'25kg',qty:'25kg',originPlace:'Cambridge, MA, USA',loc:'Singapore (SG)',carrier:'Elite Group Official',mode:'Air Freight',pkgType:'International Express',quantity:'1',pay:'Prepaid',freight:'485.00',pickupDate:d(16).slice(0,10),depDate:d(16).slice(0,10),pickupTime:'09:30',comments:'On hold'})},
+[{location:'Cambridge, MA',note:'Picked up',created_at:d(16)},{location:'Boston, MA',note:'Departed Origin Facility',created_at:d(16)},{location:'Singapore (SG)',note:'Arrived at International Hub, Singapore',created_at:d(14)},{location:'Singapore (SG)',note:'Clearance processing completed. Customs cleared',created_at:d(13)},{location:'Singapore (SG)',note:'Clearance delay. Shipment on hold, awaiting documentation review',created_at:d(0)}]);return;}
 try{var rows=await sbGet('shipments?tracking_id=eq.'+encodeURIComponent(id)+'&select=*');
-if(!rows.length){out.innerHTML='<p class="note">We could not find that tracking ID. Check it and try again.</p>';return;}
+if(!rows.length){sec.style.display='none';out.innerHTML='<p class="note">We could not find that tracking ID. Check it and try again.</p>';return;}
 var u=[];try{u=await sbGet('shipment_updates?tracking_id=eq.'+encodeURIComponent(id)+'&select=*&order=created_at.asc');}catch(e){}
 show(rows[0],u);}catch(e){out.innerHTML='<p class="note">Tracking is unavailable right now. Please try again shortly.</p>';}}
 btn.onclick=track;input.addEventListener('keydown',function(e){if(e.key==='Enter')track();});
