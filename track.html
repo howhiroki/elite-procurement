@@ -58,13 +58,13 @@ nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid var(--line)}.
 #resultSec{display:none;background:#f5f7fa;padding:44px 0 56px}
 .fcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:22px;box-shadow:0 4px 18px rgba(11,42,74,.06)}
 .fcard h3{font-size:22px;margin-bottom:18px}
-.steps5{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}
-.step5{text-align:center;position:relative;padding:0 4px}
-.step5 .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
-.step5 small{display:block;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
-.step5 b{display:block;color:var(--navy);margin:3px 0}
-.step5 .loc{font-weight:600;overflow-wrap:anywhere}
-.step5 .desc{color:var(--mut);font-size:14px;overflow-wrap:anywhere;margin-top:3px}
+.steps5{position:relative;max-width:560px;margin:10px auto 0;padding:18px 0}
+.steps5:before{content:'';position:absolute;left:19px;top:0;bottom:0;width:4px;border-radius:4px;background:var(--navy)}
+.step5{position:relative;padding:0 0 44px 64px;text-align:left}
+.step5:last-child{padding-bottom:6px}
+.step5 .n{position:absolute;left:0;top:-4px;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step5 b{display:block;color:#17202a;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.step5 .date{display:block;color:#8a94a3;font-size:13px;margin-top:6px}
 .srgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
 .sr{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(11,42,74,.06)}
 .sr h4{background:var(--navy);color:#fff;padding:13px 18px;font-size:16px}
@@ -120,7 +120,7 @@ function fmtTime(d){if(!d)return '';var p=String(d).split(':');if(p.length<2)ret
 function show(s,updates){var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}
 var steps=(updates&&updates.length)?updates:[{status:s.status,location:x.loc||'',note:'',created_at:s.updated_at||new Date().toISOString()}];
 var h='<div class="fcard"><h3>Shipment Status Updates</h3><div class="steps5">'+steps.map(function(u,i){
-return '<div class="step5"><div class="n">'+(i+1)+'</div><small>Step '+(i+1)+'</small><b>'+esc(fmtDate(u.created_at))+'</b><div class="loc">'+esc(u.location||'')+'</div><div class="desc">'+esc(u.note||u.status||'')+'</div></div>';}).join('')+'</div></div>';
+var txt=[u.note||u.status||'',u.location||''].filter(Boolean).join(' in ');return '<div class="step5"><div class="n">'+(i+1)+'</div><b>'+esc(txt)+'</b><span class="date">'+esc(fmtDate(u.created_at))+'</span></div>';}).join('')+'</div></div>';
 function sr(title,rows){return '<div class="sr"><h4>'+title+'</h4>'+rows.map(function(r){return '<div class="row"><span class="k">'+r[0]+'</span><span>'+esc(r[1]||'')+'</span></div>';}).join('')+'</div>';}
 h+='<div class="srgrid">'+sr('Shipper Information',[['Name',x.sender||'Elite Group Official'],['Phone',x.senderPhone],['Email',x.senderEmail],['Address',x.senderAddr]])
 +sr('Receiver Information',[['Name',s.customer_name],['Phone',s.phone],['Email',x.custEmail],['Address',x.custAddr]])+'</div>';
