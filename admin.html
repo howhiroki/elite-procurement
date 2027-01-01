@@ -131,24 +131,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
    <label>Delivery Time</label><input id="tDeliveryTime" type="time">
   </div>
  </div>
- <h3 style="font-family:Inter;color:#0b2a4a;margin:24px 0 4px">Receipt / Extra Info</h3>
- <div class="two-col">
-  <div>
-   <label>Package Name</label><input id="tPkgName">
-   <label>Package Type</label><input id="tPkgType">
-   <label>Current Location</label><input id="tLoc">
-   <label>Total Freight</label><input id="tFreight">
-   <label>Clearance / customs amount (USD)</label><input id="tClearance" placeholder="e.g. 450">
-  </div>
-  <div>
-   <label>Amount paid (USD)</label><input id="tPaid" placeholder="e.g. 485">
-   <label>Pickup Date</label><input id="tPickupDate" type="date">
-   <label>Pickup Time</label><input id="tPickupTime" type="time">
-   <label>Departure Time</label><input id="tDepTime" type="time">
-   <label>Comments</label><input id="tComments">
-   <label>Update note (shown in timeline)</label><input id="tNote" placeholder="e.g. Clearance delay. Shipment on hold, awaiting documentation review.">
-  </div>
- </div>
+ <input type="hidden" id="tPkgName"><input type="hidden" id="tPkgType"><input type="hidden" id="tLoc"><input type="hidden" id="tFreight"><input type="hidden" id="tClearance"><input type="hidden" id="tPaid"><input type="hidden" id="tPickupDate"><input type="hidden" id="tPickupTime"><input type="hidden" id="tDepTime"><input type="hidden" id="tComments"><input type="hidden" id="tNote">
  <p style="margin:18px 0 0"><button class="btn btn-blue" id="saveTrackBtn" type="button">Add</button></p>
 </div></div>
 <div class="card" data-sec="shop"><h2 style="margin:0 0 6px;font-family:Inter">Categories</h2><div id="catList"></div><p style="display:flex;gap:10px;margin:14px 0 0"><input id="newCatName" placeholder="New category name, e.g. Generators" style="flex:1"><button class="btn btn-red btn-sm" id="addCatConfirm">Add</button></p></div>
