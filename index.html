@@ -104,7 +104,7 @@ if(prev)prev.onclick=function(){idx=(idx-1+photos.length)%photos.length;show();}
 if(next)next.onclick=function(){idx=(idx+1)%photos.length;show();};
 img.onclick=function(){if(photos.length>1){idx=(idx+1)%photos.length;show();}};return card;}
 </script><script>(function(){var btn=document.getElementById('trackBtn'),input=document.getElementById('trackInput'),out=document.getElementById('trackResult');if(!btn)return;
-function show(s,updates){var h='<h3 style="color:#fff;font-size:26px">'+esc(s.tracking_id)+'</h3><p><b>Status:</b> '+esc(s.status||'In transit')+'</p>';
+function show(s,updates){var h='<h3 style="color:#fff;font-size:26px">'+esc(s.tracking_id)+'</h3><p><b>Status:</b> '+esc(s.status||'Pending')+'</p>';
 if(s.description)h+='<p><b>Package:</b> '+esc(s.description)+'</p>';if(s.destination)h+='<p><b>Destination:</b> '+esc(s.destination)+'</p>';
 if(s.photo_url)h+='<img src="'+esc(s.photo_url)+'" alt="Your package">';
 if(updates&&updates.length)h+='<div class="timeline">'+updates.map(function(u){return '<div><b>'+esc(u.status||u.location||'Update')+'</b><span>'+new Date(u.created_at).toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+(u.location?' · '+esc(u.location):'')+'</span>'+(u.note?'<p>'+esc(u.note)+'</p>':'')+'</div>';}).join('')+'</div>';
@@ -112,7 +112,7 @@ out.innerHTML=h;}
 async function track(){var id=(input.value||'').trim().toUpperCase();if(!id){out.innerHTML='<p class="note">Enter your tracking ID first.</p>';return;}
 out.innerHTML='<p class="note">Checking…</p>';
 if(id==='ELITE-DEMO'){show({tracking_id:id,status:'Arrived at destination',description:'Demo package',destination:'Your city'},
-[{status:'Received in China',location:'Guangzhou',created_at:new Date(Date.now()-864e5*5).toISOString()},{status:'Shipped',location:'In transit',created_at:new Date(Date.now()-864e5*2).toISOString()},{status:'Arrived at destination',location:'Your city',created_at:new Date().toISOString()}]);return;}
+[{status:'Pending',location:'Guangzhou',created_at:new Date(Date.now()-864e5*5).toISOString()},{status:'Shipped',location:'In transit',created_at:new Date(Date.now()-864e5*2).toISOString()},{status:'Arrived at destination',location:'Your city',created_at:new Date().toISOString()}]);return;}
 try{var rows=await sbGet('shipments?tracking_id=eq.'+encodeURIComponent(id)+'&select=*');
 if(!rows.length){out.innerHTML='<p class="note">We could not find that tracking ID. Check it and try again.</p>';return;}
 var u=[];try{u=await sbGet('shipment_updates?tracking_id=eq.'+encodeURIComponent(id)+'&select=*&order=created_at.asc');}catch(e){}

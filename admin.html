@@ -485,7 +485,7 @@ function openTrack(s){
  editingTrack=s?s.tracking_id:null;trackForm.classList.remove('hidden');
  if(s)tId.value=s.tracking_id;else{do{tId.value=genTracking();}while(shipments.some(function(x){return x.tracking_id===tId.value;}));}
  var _x={};try{_x=JSON.parse(s&&s.origin||'{}')}catch(e){} tSender.value=_x.sender||'';tSenderPhone.value=_x.senderPhone||'';tSenderEmail.value=_x.senderEmail||'';tSenderAddr.value=_x.senderAddr||'';tCustEmail.value=_x.custEmail||'';tCustAddr.value=_x.custAddr||'';tPkgName.value=_x.pkgName||'';tWeight.value=_x.weight||_x.qty||'';tOrigin.value=_x.originPlace||'';tLoc.value=_x.loc||'';tCarrier.value=_x.carrier||'';tMode.value=_x.mode||'';tPkgType.value=_x.pkgType||'';tQuantity.value=_x.quantity||'';tPay.value=_x.pay||'';tFreight.value=_x.freight||'';tPickupDate.value=_x.pickupDate||'';tExpectedDate.value=_x.expectedDate||'';tDepDate.value=_x.depDate||'';tDepTime.value=_x.depTime||'';tPickupTime.value=_x.pickupTime||'';tComments.value=_x.comments||'';tCustomer.value=s?s.customer_name||'':'';tPhone.value=s?s.phone||'':'';tDesc.value=s?s.description||'':'';
- tStatus.value=s?s.status||'Received in China':'Received in China';tDest.value=s?s.destination||'':'';
+ tStatus.value=s?s.status||'Pending':'Pending';tDest.value=s?s.destination||'':'';
  tClearance.value=s?s.clearance_amount||'':(siteSettings.clearCost||'');tPaid.value=s?s.amount_paid||'':(siteSettings.shipCost||'');tNote.value='';tPhoto.value='';
  trackForm.scrollIntoView({behavior:'smooth'});
 }
@@ -554,7 +554,7 @@ return '<div style="font-family:Arial,Helvetica,sans-serif;color:#111;max-width:
 +'<p style="font-size:15px">Your shipment <b>'+esc(s.tracking_id)+'</b> has a new update:</p>'
 +'<div style="background:'+bg+';border:1px solid '+bd+';border-radius:12px;padding:16px;margin:16px 0">'
 +'<div style="color:'+col+';font-size:12px;font-weight:700;letter-spacing:.06em">NEW UPDATE</div>'
-+'<div style="font-size:24px;font-weight:700;margin:6px 0 4px;color:'+col+'">'+esc(s.status||'In transit')+'</div>'
++'<div style="font-size:24px;font-weight:700;margin:6px 0 4px;color:'+col+'">'+esc(s.status||'Pending')+'</div>'
 +'<div style="font-size:16px">'+esc(u.location||x.loc||'')+'</div>'
 +(u.note?'<div style="font-size:15px;line-height:1.45;margin-top:8px">'+esc(u.note)+'</div>':'')
 +'<div style="color:#666;font-size:13px;margin-top:8px">'+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</div></div>'
@@ -570,7 +570,7 @@ return '<div style="font-family:Arial,Helvetica,sans-serif;color:#111;max-width:
 async function sendUpdateEmail(s,u){var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}
 if(!x.custEmail)return 'no receiver email';
 var r=await fetch(SB_URL+'/functions/v1/send-update',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+(session?session.access_token:SB_KEY),'Content-Type':'application/json'},
-body:JSON.stringify({to:x.custEmail,subject:'Shipment update: '+(s.status||'In transit'),html:emailHtml(s,u)})});
+body:JSON.stringify({to:x.custEmail,subject:'Shipment update: '+(s.status||'Pending'),html:emailHtml(s,u)})});
 var d={};try{d=await r.json();}catch(e){}
 if(!r.ok||d.error)throw new Error(d.error||('email service '+r.status));
 return 'sent to '+x.custEmail;}
@@ -579,7 +579,7 @@ function openLoc(s){locTarget=s;locFor.textContent=s.tracking_id+' · current: '
 locCancelBtn.onclick=function(){locPanel.classList.add('hidden');};
 locSaveBtn.onclick=async function(){if(!locTarget)return;var loc=newLoc.value.trim();if(!loc){toast('Enter the new location first');return;}
 try{var s=locTarget;var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}x.loc=loc;
-var status=/delivered/i.test(s.status||'')?s.status:'In transit';
+var status=s.status||'Active';
 var note='Package is currently at '+loc+'.';
 await api('shipments?tracking_id=eq.'+encodeURIComponent(s.tracking_id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:status,origin:JSON.stringify(x),updated_at:new Date().toISOString()})});
 await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:s.tracking_id,status:status,location:loc,note:note})});
