@@ -97,7 +97,7 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
  <h3 style="font-family:Inter;margin:0 0 8px">TRACK UPDATES</h3><p class="sub" id="updatesFor"></p><div id="updatesList"></div>
 </div>
 <div id="trackForm" class="hidden">
- <label>TRACKING NUMBER</label><input id="tId" readonly>
+ <label>Delivery Prefix</label><input id="tPrefix" placeholder="e.g. PHI" style="text-transform:uppercase"><label>TRACKING NUMBER</label><input id="tId" readonly>
  <div id="tPhotoPreview"></div>
  <div class="two-col">
   <div>
@@ -519,13 +519,14 @@ function renderTracks(){
 }
 function openTrack(s){
  editingTrack=s?s.tracking_id:null;trackForm.classList.remove('hidden');
- if(s)tId.value=s.tracking_id;else{do{tId.value=genTracking();}while(shipments.some(function(x){return x.tracking_id===tId.value;}));}
+ if(s){tId.value=s.tracking_id;tPrefix.value=s.tracking_id.split('-')[0];tPrefix.disabled=true;}else{tPrefix.disabled=false;tPrefix.value=siteSettings.prefix||'';do{tId.value=genTracking();}while(shipments.some(function(x){return x.tracking_id===tId.value;}));}
  var _x={};try{_x=JSON.parse(s&&s.origin||'{}')}catch(e){} tSender.value=_x.sender||'';tSenderPhone.value=_x.senderPhone||'';tSenderEmail.value=_x.senderEmail||'';tSenderAddr.value=_x.senderAddr||'';tCustEmail.value=_x.custEmail||'';tCustAddr.value=_x.custAddr||'';tPkgName.value=_x.pkgName||'';tWeight.value=_x.weight||_x.qty||'';tOrigin.value=_x.originPlace||'';tLoc.value=_x.loc||'';tCarrier.value=_x.carrier||'';tCarrierRef.value=_x.carrierRef||'';tMode.value=_x.mode||'';tPkgType.value=_x.pkgType||'';tQuantity.value=_x.quantity||'';tPay.value=_x.pay||'';tFreight.value=_x.freight||'';tPickupDate.value=_x.pickupDate||'';tExpectedDate.value=_x.expectedDate||'';tDepDate.value=_x.depDate||'';tDepTime.value=_x.depTime||'';tPickupTime.value=_x.pickupTime||'';tDeliveryTime.value=_x.deliveryTime||'';tComments.value=_x.comments||'';tCustomer.value=s?s.customer_name||'':'';tPhone.value=s?s.phone||'':'';tDesc.value=s?s.description||'':'';
  saveTrackBtn.textContent=s?'Update':'Add';tPhotoPreview.innerHTML=(s&&s.photo_url)?'<img src="'+esc(s.photo_url)+'" alt="Package" style="max-width:300px;max-height:220px;object-fit:contain;margin-top:12px">':'';if(s&&s.status==='Departed'&&!tStatus.querySelector('option[value=Departed]')){var _o=document.createElement('option');_o.textContent='Departed';_o.value='Departed';tStatus.appendChild(_o);}tStatus.value=s?s.status||'Pending':'Pending';tDest.value=s?s.destination||'':'';
  tClearance.value=s?s.clearance_amount||'':(siteSettings.clearCost||'');tPaid.value=s?s.amount_paid||'':(siteSettings.shipCost||'');tNote.value='';tPhoto.value='';
  trackForm.scrollIntoView({behavior:'smooth'});
 }
 addTrackBtn.onclick=function(){openTrack(null);};
+tPrefix.oninput=function(){if(editingTrack)return;var p=tPrefix.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');var parts=tId.value.split('-');var num=parts[parts.length-1];var mid=parts.length>2?parts[1]:String(Math.floor(10+Math.random()*89));tId.value=(p||'EGO')+'-'+mid+'-'+num;};
 saveTrackBtn.onclick=async function(){
  if(!tId.value.trim()){toast('Add a tracking ID first');tId.focus();return;}
  if(!tCustomer.value.trim()){toast('Add the customer name first');tCustomer.focus();return;}
