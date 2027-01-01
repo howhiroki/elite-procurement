@@ -5,7 +5,7 @@
 <style>
 :root{--ink:#1c2733;--paper:#f5f7fa;--surface:#fff;--mut:#5b6b7a;--line:#e3e9ef;--red:#d9232e;--wa:#1faa55;--gold:#d9232e;--navy:#0b2a4a}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
-.wrap{max-width:900px;margin:0 auto;padding:20px 16px 80px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 80px}
 h1{font-family:Inter;color:var(--navy);text-transform:uppercase;font-size:34px;margin:6px 0 2px}h1 span{color:var(--red)}
 .sub{color:var(--mut);margin:0 0 20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
@@ -44,6 +44,12 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
 .adminbar{background:var(--navy);margin:-20px -16px 18px;padding:14px 16px;display:flex;align-items:center;gap:12px}.adminbar img{background:#fff;border-radius:6px;padding:4px 8px;height:44px;width:210px;object-fit:contain}.adminbar b{color:#fff;margin-left:auto}
 .tabnav{display:flex;gap:8px;margin:0 0 16px;position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0}.tabnav button{flex:1;border:2px solid var(--navy);background:#fff;color:var(--navy);font:800 15px Inter;padding:12px 4px;border-radius:4px;cursor:pointer}.tabnav button.on{background:var(--navy);color:#fff}
 @media(max-width:640px){.tabnav{position:fixed;top:auto;left:0;right:0;bottom:0;margin:0;padding:8px;background:var(--navy);z-index:60}.tabnav button{border-color:transparent;background:transparent;color:#c7d6e5;font-size:13px;padding:10px 2px}.tabnav button.on{background:var(--red);color:#fff}.wrap{padding-bottom:140px}html{scroll-padding-bottom:110px}}
+
+.fleet-table{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}.fleet-table th,.fleet-table td{padding:9px 8px;border-bottom:1px solid #e6e6e6;text-align:left;vertical-align:middle}.fleet-table th{border-bottom:2px solid #e3e9ef;color:#0b2a4a}.fleet-table img{width:54px;height:44px;object-fit:cover;border-radius:4px}.fleet-actions{display:flex;flex-direction:column;gap:4px;align-items:stretch}.fleet-actions .btn{white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}.two-col h3{font-family:Inter;color:#0b2a4a;margin:18px 0 4px}
+.btn-blue{background:#1677ff;color:#fff;width:100%}.btn-orange{background:#f58220;color:#fff}
+.acc{border:1px solid var(--line);border-radius:6px;margin-bottom:10px;overflow:hidden}.acc-head{width:100%;text-align:left;background:#f5f7fa;border:0;padding:15px 16px;font:800 15px Inter;color:var(--navy);cursor:pointer}.acc-body{display:none;padding:4px 16px 16px}.acc.open .acc-body{display:block}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
 </style><style>@media(max-width:640px){.wrap{padding:16px 12px 72px}.card{padding:16px}.btn{min-height:50px}.btn-sm{min-height:46px;padding:10px 14px}input,select,textarea{font-size:16px;min-height:52px}.actions .btn{flex:1 1 30%}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:24px}.adminbar{margin:-16px -12px 18px}.adminbar img{width:170px;height:38px}h1{font-size:28px}.preview{max-width:100%}.actions{width:100%}.thumbs img{width:72px;height:56px}#login .card{max-width:100%!important}}</style>
 <script>history.replaceState(null,'',location.pathname.replace(/\.html$/,'')+location.hash)</script><style>@media print{#printBtnWrap{display:none!important}.r{transform:scale(.68)!important;transform-origin:top left!important;margin:0!important}@page{size:landscape;margin:8mm}}</style></head><body><div class="wrap">
 <div id="login"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDAgNzIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iRWxpdGUgR3JvdXAgT2ZmaWNpYWwiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEyM2Y2ZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MWUzOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPCEtLSBtYXJrOiBnbG9iZSByaW5nICsgYm9sZCBFICsgcmVkIHJvdXRlIHN3b29zaCAtLT4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjgiIGhlaWdodD0iNjgiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPgogIDxjaXJjbGUgY3g9IjM2IiBjeT0iMzYiIHI9IjI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMzUiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxlbGxpcHNlIGN4PSIzNiIgY3k9IjM2IiByeD0iMTEiIHJ5PSIyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjM1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMTEgMzZoNTAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTI1IDIwaDI0djdIMzN2NWgxM3Y3SDMzdjZoMTZ2N0gyNXoiIGZpbGw9IiNmZmZmZmYiLz4KICA8cGF0aCBkPSJNOCA1NmMxNCA4IDM4IDggNTYtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTAyMzJlIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNTAiIHI9IjQiIGZpbGw9IiNlMDIzMmUiLz4KICA8IS0tIHdvcmRtYXJrIC0tPgogIDx0ZXh0IHg9Ijg0IiB5PSIzNCIgZm9udC1mYW1pbHk9IkJhcmxvdyBDb25kZW5zZWQsIEFyaWFsIE5hcnJvdywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzEiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjMGIyYTRhIj5FTElURSBHUk9VUDwvdGV4dD4KICA8dGV4dCB4PSI4NSIgeT0iNTgiIGZvbnQtZmFtaWx5PSJCYXJsb3csIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iNyIgZmlsbD0iI2Q5MjMyZSI+T0ZGSUNJQUw8L3RleHQ+Cjwvc3ZnPgo=" alt="Elite Group Official" style="height:56px;width:264px;max-width:100%;object-fit:contain;object-position:left;margin-bottom:14px">
@@ -73,41 +79,78 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <button class="btn btn-line" id="logoutBtn">Log out</button>
  </p>
  <div class="card" id="trackersCard" data-sec="track"><h2 style="margin:0 0 6px;font-family:Inter">TRACKERS</h2>
- <p class="sub" style="margin:0 0 10px">Simple: add a package, give customer the tracking ID, add updates as it moves. Print receipt when needed.</p>
- <p id="trackSetup" class="sub" style="color:var(--red)"></p>
- <button class="btn btn-red" id="addTrackBtn" type="button" onclick="document.getElementById('trackForm').classList.remove('hidden');document.getElementById('tId').value=genTracking();document.getElementById('trackForm').scrollIntoView({behavior:'smooth'})">+ Add Tracking</button>
- <p style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0"><input id="trackSearch" placeholder="SEARCH TRACKERS BY TRACKING ID" style="flex:1;min-width:200px"><button class="btn btn-line" id="trackSearchBtn" type="button">SEARCH</button></p>
- <div id="trackList" style="margin-top:12px"></div>
- <div id="locPanel" class="hidden" style="margin-top:16px;border:1px solid #e3e9ef;border-radius:10px;padding:16px">
-  <h3 style="font-family:Inter;margin:0 0 8px">UPDATE LOCATION</h3><p class="sub" id="locFor"></p>
-  <label>New Location</label><input id="newLoc" placeholder="Enter new location">
-  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0"><button class="btn btn-wa" id="locSaveBtn" type="button">Update Location</button><button class="btn btn-line" id="locCancelBtn" type="button">Cancel</button></p>
+<p id="trackSetup" class="sub" style="color:var(--red)"></p>
+<button class="btn btn-red" id="addTrackBtn" type="button">Add Tracking</button>
+<div id="trackList" style="margin-top:12px;overflow-x:auto"></div>
+<div id="locPanel" class="hidden" style="margin-top:16px;border:1px solid #e3e9ef;border-radius:10px;padding:16px">
+ <h3 style="font-family:Inter;margin:0 0 8px" id="locFor">TRACKING NUMBER - </h3>
+ <label>Status</label><select id="updStatus"><option>Pending</option><option>Active</option><option>Inactive</option><option>Picked Up</option><option>Arrived</option><option>Delivered</option><option>Departed</option><option>On hold</option></select>
+ <label>Current Location</label><input id="newLoc">
+ <label>Date</label><input id="updDate" type="date">
+ <label>Time</label><input id="updTime" type="time">
+ <label>Shipping Cost</label><input id="updShipCost">
+ <label>Clerance Cost:</label><input id="updClearCost" placeholder="total charge">
+ <label>Note</label><input id="updNote">
+ <p style="margin:14px 0 0"><button class="btn btn-blue" id="locSaveBtn" type="button">Update</button></p>
+</div>
+<div id="updatesPanel" class="hidden" style="margin-top:16px;border:1px solid #e3e9ef;border-radius:10px;padding:16px;overflow-x:auto">
+ <h3 style="font-family:Inter;margin:0 0 8px">TRACK UPDATES</h3><p class="sub" id="updatesFor"></p><div id="updatesList"></div>
+</div>
+<div id="trackForm" class="hidden">
+ <label>TRACKING NUMBER</label><input id="tId" readonly>
+ <div id="tPhotoPreview"></div>
+ <div class="two-col">
+  <div>
+   <h3>Sender's Info</h3>
+   <label>Sender's Name</label><input id="tSender">
+   <label>Sender's Contact</label><input id="tSenderPhone" type="number">
+   <label>Sender's Email</label><input id="tSenderEmail">
+   <label>Sender's Address</label><input id="tSenderAddr">
+   <h3>Other Info</h3>
+   <label>Status</label><select id="tStatus"><option>Pending</option><option>Active</option><option>Inactive</option><option>Picked Up</option><option>Arrived</option><option>Delivered</option><option>On hold</option></select>
+   <label>Dispatch Location</label><input id="tOrigin" placeholder="Origin Port">
+   <label>Carrier</label><input id="tCarrier">
+   <label>Carrier reference number</label><input id="tCarrierRef">
+   <label>Weight(Add unit e.g KG)</label><input id="tWeight">
+   <label>Payment Mode</label><input id="tPay">
+   <label>Package Image</label><input id="tPhoto" type="file" accept="image/*">
+  </div>
+  <div>
+   <h3>Receiver's Info</h3>
+   <label>Receiver's Name</label><input id="tCustomer">
+   <label>Receiver's Contact</label><input id="tPhone" type="number">
+   <label>Receiver's Email</label><input id="tCustEmail">
+   <label>Receiver's Address</label><input id="tCustAddr">
+   <h3>Other Info</h3>
+   <label>Destination</label><input id="tDest">
+   <label>Package description</label><input id="tDesc">
+   <label>Dispatch Date</label><input id="tDepDate" type="date">
+   <label>Estimated Delivery Date</label><input id="tExpectedDate" type="date">
+   <label>Shipment mode</label><input id="tMode">
+   <label>Quantity</label><input id="tQuantity">
+   <label>Delivery Time</label><input id="tDeliveryTime" type="time">
+  </div>
  </div>
- <div id="updatesPanel" class="hidden" style="margin-top:16px;border:1px solid #e3e9ef;border-radius:10px;padding:16px;overflow-x:auto">
-  <h3 style="font-family:Inter;margin:0 0 8px">TRACKER UPDATES</h3><p class="sub" id="updatesFor"></p><div id="updatesList"></div>
-  <p style="margin:14px 0 0"><button class="btn btn-line" id="updatesCloseBtn" type="button">Close</button></p>
+ <h3 style="font-family:Inter;color:#0b2a4a;margin:24px 0 4px">Receipt / Extra Info</h3>
+ <div class="two-col">
+  <div>
+   <label>Package Name</label><input id="tPkgName">
+   <label>Package Type</label><input id="tPkgType">
+   <label>Current Location</label><input id="tLoc">
+   <label>Total Freight</label><input id="tFreight">
+   <label>Clearance / customs amount (USD)</label><input id="tClearance" placeholder="e.g. 450">
+  </div>
+  <div>
+   <label>Amount paid (USD)</label><input id="tPaid" placeholder="e.g. 485">
+   <label>Pickup Date</label><input id="tPickupDate" type="date">
+   <label>Pickup Time</label><input id="tPickupTime" type="time">
+   <label>Departure Time</label><input id="tDepTime" type="time">
+   <label>Comments</label><input id="tComments">
+   <label>Update note (shown in timeline)</label><input id="tNote" placeholder="e.g. Clearance delay. Shipment on hold, awaiting documentation review.">
+  </div>
  </div>
- <div id="trackForm" class="hidden">
-  <label>Tracking ID</label><input id="tId" placeholder="ABC1-11-1234567890">
-  <h3 style="font-family:Inter;color:#0b2a4a;margin:18px 0 4px">Sender Information</h3>
-  <label>Sender Name *</label><input id="tSender" placeholder="Enter Sender Name"><label>Sender Phone</label><input id="tSenderPhone" placeholder="Enter Sender Phone"><label>Sender Email</label><input id="tSenderEmail" placeholder="Enter Sender Email"><label>Sender Address</label><input id="tSenderAddr" placeholder="Enter Sender Address">
-  <h3 style="font-family:Inter;color:#0b2a4a;margin:18px 0 4px">Receiver Information</h3>
-  <label>Receiver Name *</label><input id="tCustomer" placeholder="Enter Receiver Name"><label>Receiver Phone</label><input id="tPhone" placeholder="Enter Receiver Phone"><label>Receiver Email</label><input id="tCustEmail" placeholder="Enter Receiver Email"><label>Receiver Address</label><input id="tCustAddr" placeholder="Enter Receiver Address">
-  <h3 style="font-family:Inter;color:#0b2a4a;margin:18px 0 4px">Package Information</h3>
-  <label>Package Name</label><input id="tPkgName" placeholder="Enter Package Name"><label>Package Weight</label><input id="tWeight" placeholder="Enter Package Weight"><label>Package Description</label><input id="tDesc" placeholder="Enter Package Description">
-  <label>Package Image</label><input id="tPhoto" type="file" accept="image/*">
-  <h3 style="font-family:Inter;color:#0b2a4a;margin:18px 0 4px">Shipment Information</h3>
-  <label>Origin</label><input id="tOrigin" placeholder="Enter Origin"><label>Destination</label><input id="tDest" placeholder="Enter Destination"><label>Current Location</label><input id="tLoc" placeholder="Enter Current Location"><label>Carrier</label><input id="tCarrier" placeholder="Enter Carrier"><label>Carrier reference number</label><input id="tCarrierRef" placeholder="Enter Carrier reference number">
-  <label>Shipment Mode</label><input id="tMode" placeholder="Shipment mode">
-  <label>Package Type</label><input id="tPkgType" placeholder="Enter Package Type"><label>Quantity</label><input id="tQuantity" placeholder="Enter Quantity"><label>Payment Mode</label><input id="tPay" placeholder="Enter Payment Mode"><label>Total Freight</label><input id="tFreight" placeholder="Enter Total Freight">
-  <label>Pickup Date</label><input id="tPickupDate" type="date"><label>Expected Delivery Date</label><input id="tExpectedDate" type="date"><label>Departure Date</label><input id="tDepDate" type="date"><label>Departure Time</label><input id="tDepTime" type="time"><label>Pickup Time</label><input id="tPickupTime" type="time"><label>Delivery Time</label><input id="tDeliveryTime" type="time">
-  <label>Comments</label><input id="tComments" placeholder="Enter Comments">
-  <label>Status</label><select id="tStatus"><option>Pending</option><option>Active</option><option>Inactive</option><option>Picked Up</option><option>Arrived</option><option>Delivered</option><option>On hold</option></select>
-  <label>Clearance / customs amount (USD)</label><input id="tClearance" placeholder="e.g. 450">
-  <label>Amount paid (USD)</label><input id="tPaid" placeholder="e.g. 485">
-  <label>Update note (shown in timeline)</label><input id="tNote" placeholder="e.g. Clearance delay. Shipment on hold, awaiting documentation review.">
-  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0"><button class="btn btn-wa" id="saveTrackBtn" type="button">Save tracking</button><button class="btn btn-line" id="cancelTrackBtn" type="button">Cancel</button></p>
- </div></div>
+ <p style="margin:18px 0 0"><button class="btn btn-blue" id="saveTrackBtn" type="button">Add</button></p>
+</div></div>
 <div class="card" data-sec="shop"><h2 style="margin:0 0 6px;font-family:Inter">Categories</h2><div id="catList"></div><p style="display:flex;gap:10px;margin:14px 0 0"><input id="newCatName" placeholder="New category name, e.g. Generators" style="flex:1"><button class="btn btn-red btn-sm" id="addCatConfirm">Add</button></p></div>
  <div class="card" data-sec="shop"><h2 style="margin:0 0 6px;font-family:Inter">Products</h2><div id="list"></div></div>
 
@@ -167,22 +210,38 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
  </div>
 </div>
 </div>
- <div class="card" data-sec="settings" style="max-width:1060px;margin:16px auto"><h2 style="margin:0 0 6px;font-family:Inter">SETTINGS</h2>
-  <h3 style="font-family:Inter;color:#0b2a4a;margin:16px 0 4px">General Settings</h3>
-  <label>Website Name</label><input id="setName"><label>Website Title</label><input id="setTitle">
-  <label>Website Description</label><textarea id="setDesc" rows="3"></textarea><label>Website Keywords</label><textarea id="setKeywords" rows="2"></textarea>
-  <label>Website Email</label><input id="setEmail"><label>Website Phone</label><input id="setPhone"><label>Website Address</label><input id="setAddress">
-  <p style="margin:14px 0 0"><button class="btn btn-wa saveSettingsBtn" type="button">Save Settings</button></p>
-  <h3 style="font-family:Inter;color:#0b2a4a;margin:22px 0 4px">Shipping Settings</h3>
-  <label>Tracking Prefix</label><input id="setPrefix" placeholder="e.g. ELITE"><label>Tracking Suffix</label><input id="setSuffix" placeholder="e.g. 11">
-  <label>Shipping Cost</label><input id="setShipCost"><label>Clearance Cost</label><input id="setClearCost"><label>Total Cost</label><input id="setTotalCost"><label>Currency</label><input id="setCurrency">
-  <p style="margin:14px 0 0"><button class="btn btn-wa saveSettingsBtn" type="button">Save Settings</button></p>
-  <h3 style="font-family:Inter;color:#0b2a4a;margin:22px 0 4px">E-Mail Settings</h3>
-  <label>SMTP Host</label><input id="setSmtpHost" placeholder="e.g. smtp.gmail.com"><label>SMTP Username</label><input id="setSmtpUser"><label>SMTP Password</label><input id="setSmtpPass" type="password">
-  <label>SMTP Port</label><input id="setSmtpPort" placeholder="465"><label>SMTP Secure</label><select id="setSmtpSecure"><option>SSL</option><option>TLS</option><option>None</option></select>
-  <label>From Email</label><input id="setFromEmail"><label>From Name</label><input id="setFromName">
-  <p class="sub">When a receiver email is filled in, saving a tracker or updating its location sends the update email through these settings.</p>
-  <p style="margin:14px 0 0"><button class="btn btn-wa saveSettingsBtn" type="button">Save Settings</button></p>
+ <div class="card" data-sec="settings" style="max-width:1060px;margin:16px auto"><h2 style="margin:0 0 12px;font-family:Inter">SETTINGS</h2>
+  <div class="acc open"><button class="acc-head" type="button">General</button><div class="acc-body">
+   <label>Site Name *</label><input id="setName" required>
+   <label>Site Title *</label><input id="setTitle" required>
+   <label>Site URL *</label><input id="setUrl" required>
+   <label>Address *</label><input id="setAddress" required>
+   <label>Phone *</label><input id="setPhone" required>
+   <label>Site Logo</label><input id="setLogo" type="file" accept="image/*">
+   <p style="margin:14px 0 0"><button class="btn btn-orange saveSettingsBtn" type="button">Save</button></p>
+  </div></div>
+  <div class="acc"><button class="acc-head" type="button">Shipping</button><div class="acc-body">
+   <label>Delivery Prefix *</label><input id="setPrefix" required>
+   <label>Number of digits in the trace: EXAMPLE: 0000001 *</label><input id="setDigits" type="number" required>
+   <label>Allow Print Invoice</label><select id="setAllowPrint"><option>Yes</option><option>No</option></select>
+   <label>Show Map</label><select id="setShowMap"><option>Yes</option><option>No</option></select>
+   <label>Invoice Terms</label><textarea id="setInvoiceTerms" rows="4"></textarea>
+   <p style="margin:14px 0 0"><button class="btn btn-orange saveSettingsBtn" type="button">Save</button></p>
+  </div></div>
+  <div class="acc"><button class="acc-head" type="button">E-Mail Settings</button><div class="acc-body">
+   <label>Email Name *</label><input id="setFromName" required>
+   <label>Email Address *</label><input id="setFromEmail" required>
+   <label>Send Mail When For New Tracking</label><select id="setSendNew"><option>Yes</option><option>No</option></select>
+   <label>Send Mail When Tracking's Update</label><select id="setSendUpdate"><option>Yes</option><option>No</option></select>
+   <p style="margin:14px 0 0"><button class="btn btn-orange saveSettingsBtn" type="button">Save</button></p>
+  </div></div>
+  <!-- Preserved settings (not shown, never wiped on save) -->
+  <div style="display:none">
+   <textarea id="setDesc"></textarea><textarea id="setKeywords"></textarea><input id="setEmail">
+   <input id="setSuffix"><input id="setShipCost"><input id="setClearCost"><input id="setTotalCost"><input id="setCurrency">
+   <input id="setSmtpHost"><input id="setSmtpUser"><input id="setSmtpPass" type="password"><input id="setSmtpPort">
+   <select id="setSmtpSecure"><option>SSL</option><option>TLS</option><option>None</option></select>
+  </div>
  </div>
  <div class="card" data-sec="account" style="max-width:1060px;margin:16px auto"><h2 style="margin:0 0 6px;font-family:Inter">ACCOUNT</h2>
   <label>Username</label><input id="accUsername"><label>Email</label><input id="accEmail"><label>New Password</label><input id="accPassword" type="password" placeholder="Leave empty to keep current password">
@@ -449,34 +508,28 @@ async function loadTracks(){
  renderTracks();
 }
 function renderTracks(){
- var q=(document.getElementById('trackSearch').value||'').trim().toUpperCase();
- var list=shipments.filter(function(s){return !q||(s.tracking_id||'').toUpperCase().indexOf(q)>=0;});
- function cell(v){return '<span style="overflow-wrap:anywhere">'+esc(v||'')+'</span>';}
- trackList.innerHTML=(list.length?'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:760px"><tr>'
- +['Tracking ID','Sender','Receiver','Origin','Destination','Pickup Date','Status','Actions'].map(function(h){return '<th style="text-align:left;padding:9px 8px;border-bottom:2px solid #e3e9ef;color:#0b2a4a">'+h+'</th>';}).join('')+'</tr>'
- +list.map(function(s){var i=shipments.indexOf(s);var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}
- return '<tr><td style="padding:9px 8px;border-bottom:1px solid #e6e6e6"><b>'+esc(s.tracking_id)+'</b></td>'
- +'<td style="padding:9px 8px;border-bottom:1px solid #e6e6e6">'+cell(x.sender)+'</td>'
- +'<td style="padding:9px 8px;border-bottom:1px solid #e6e6e6">'+cell(s.customer_name)+'</td>'
- +'<td style="padding:9px 8px;border-bottom:1px solid #e6e6e6">'+cell(x.originPlace)+'</td>'
- +'<td style="padding:9px 8px;border-bottom:1px solid #e6e6e6">'+cell(s.destination)+'</td>'
- +'<td style="padding:9px 8px;border-bottom:1px solid #e6e6e6">'+cell(x.pickupDate)+'</td>'
- +'<td style="padding:9px 8px;border-bottom:1px solid #e6e6e6"><span style="background:#12a150;color:#fff;padding:2px 9px;border-radius:99px;font-size:12px;white-space:nowrap">'+esc(s.status||'')+'</span></td>'
- +'<td style="padding:9px 8px;border-bottom:1px solid #e6e6e6"><div class="actions">'
- +'<button class="btn btn-line btn-sm" data-t="loc" data-i="'+i+'">Update</button>'
- +'<button class="btn btn-line btn-sm" data-t="view" data-i="'+i+'">Details</button>'
- +'<button class="btn btn-line btn-sm" data-t="updates" data-i="'+i+'">Updates</button>'
- +'<button class="btn btn-line btn-sm" data-t="receipt" data-i="'+i+'">Print Receipt</button>'
- +'<button class="btn btn-line btn-sm" data-t="edit" data-i="'+i+'">Edit</button>'
- +'<button class="btn btn-line btn-sm" data-t="copy" data-i="'+i+'">Copy Tracking Number</button>'
- +'<button class="btn btn-line btn-sm" data-t="del" data-i="'+i+'">Delete</button></div></td></tr>';}).join('')+'</table></div>'
- :'<p class="sub">'+(q?'No tracker found for that ID.':'No packages yet. Tap Add Tracking.')+'</p>');
+ function dstr(v){if(!v)return '';var d=new Date(v);return isNaN(d)?esc(v):d.toLocaleDateString('en-GB',{timeZone:'Africa/Lagos'});}
+ trackList.innerHTML=(shipments.length?'<table class="fleet-table"><tr>'
+ +['#','Image','Tracking Number','Status','Date Added','Edit','Delete','Copy','View Details','View Updates','Receipt'].map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'
+ +shipments.map(function(s,i){
+ return '<tr><td>'+(i+1)+'</td>'
+ +'<td>'+(s.photo_url?'<img src="'+esc(s.photo_url)+'" alt="">':'')+'</td>'
+ +'<td><b>'+esc(s.tracking_id)+'</b></td>'
+ +'<td>'+esc(s.status||'')+'</td>'
+ +'<td>'+dstr(s.created_at)+'</td>'
+ +'<td><button class="btn btn-line btn-sm" data-t="loc" data-i="'+i+'">Update</button></td>'
+ +'<td><button class="btn btn-line btn-sm" data-t="del" data-i="'+i+'">Delete</button></td>'
+ +'<td><button class="btn btn-line btn-sm" data-t="copy" data-i="'+i+'">Copy Tracking Number</button></td>'
+ +'<td><button class="btn btn-line btn-sm" data-t="view" data-i="'+i+'">View Details</button></td>'
+ +'<td><button class="btn btn-line btn-sm" data-t="updates" data-i="'+i+'">View Updates</button></td>'
+ +'<td><button class="btn btn-line btn-sm" data-t="receipt" data-i="'+i+'">Print Receipt</button></td></tr>';}).join('')+'</table>'
+ :'<p class="sub">No packages yet. Tap Add Tracking.</p>');
  trackList.querySelectorAll('button').forEach(function(b){b.onclick=async function(){
   var s=shipments[+b.dataset.i],act=b.dataset.t;
   if(act==='copy'){await navigator.clipboard.writeText(s.tracking_id);toast('Tracking number copied');}
   if(act==='loc'){openLoc(s);}
   if(act==='updates'){openUpdates(s);}
-  if(act==='edit'||act==='view'){openTrack(s);}
+  if(act==='view'){openTrack(s);}
   if(act==='receipt'){printReceipt(s);}
   if(act==='del'){if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},8000);return;}await api('shipments?tracking_id=eq.'+encodeURIComponent(s.tracking_id),{method:'DELETE'});await loadTracks();toast('Tracking deleted');}
  };});
@@ -485,12 +538,11 @@ function openTrack(s){
  editingTrack=s?s.tracking_id:null;trackForm.classList.remove('hidden');
  if(s)tId.value=s.tracking_id;else{do{tId.value=genTracking();}while(shipments.some(function(x){return x.tracking_id===tId.value;}));}
  var _x={};try{_x=JSON.parse(s&&s.origin||'{}')}catch(e){} tSender.value=_x.sender||'';tSenderPhone.value=_x.senderPhone||'';tSenderEmail.value=_x.senderEmail||'';tSenderAddr.value=_x.senderAddr||'';tCustEmail.value=_x.custEmail||'';tCustAddr.value=_x.custAddr||'';tPkgName.value=_x.pkgName||'';tWeight.value=_x.weight||_x.qty||'';tOrigin.value=_x.originPlace||'';tLoc.value=_x.loc||'';tCarrier.value=_x.carrier||'';tCarrierRef.value=_x.carrierRef||'';tMode.value=_x.mode||'';tPkgType.value=_x.pkgType||'';tQuantity.value=_x.quantity||'';tPay.value=_x.pay||'';tFreight.value=_x.freight||'';tPickupDate.value=_x.pickupDate||'';tExpectedDate.value=_x.expectedDate||'';tDepDate.value=_x.depDate||'';tDepTime.value=_x.depTime||'';tPickupTime.value=_x.pickupTime||'';tDeliveryTime.value=_x.deliveryTime||'';tComments.value=_x.comments||'';tCustomer.value=s?s.customer_name||'':'';tPhone.value=s?s.phone||'':'';tDesc.value=s?s.description||'':'';
- tStatus.value=s?s.status||'Pending':'Pending';tDest.value=s?s.destination||'':'';
+ saveTrackBtn.textContent=s?'Update':'Add';tPhotoPreview.innerHTML=(s&&s.photo_url)?'<img src="'+esc(s.photo_url)+'" alt="Package" style="max-width:300px;max-height:220px;object-fit:contain;margin-top:12px">':'';if(s&&s.status==='Departed'&&!tStatus.querySelector('option[value=Departed]')){var _o=document.createElement('option');_o.textContent='Departed';_o.value='Departed';tStatus.appendChild(_o);}tStatus.value=s?s.status||'Pending':'Pending';tDest.value=s?s.destination||'':'';
  tClearance.value=s?s.clearance_amount||'':(siteSettings.clearCost||'');tPaid.value=s?s.amount_paid||'':(siteSettings.shipCost||'');tNote.value='';tPhoto.value='';
  trackForm.scrollIntoView({behavior:'smooth'});
 }
 addTrackBtn.onclick=function(){openTrack(null);};
-cancelTrackBtn.onclick=function(){trackForm.classList.add('hidden');};
 saveTrackBtn.onclick=async function(){
  if(!tId.value.trim()){toast('Add a tracking ID first');tId.focus();return;}
  if(!tCustomer.value.trim()){toast('Add the customer name first');tCustomer.focus();return;}
@@ -498,14 +550,14 @@ saveTrackBtn.onclick=async function(){
   var photo='';
   if(tPhoto.files&&tPhoto.files[0]){var rd=new FileReader();photo=await new Promise(function(res){rd.onload=function(){res(rd.result);};rd.readAsDataURL(tPhoto.files[0]);});photo=(await uploadPhotos([photo]))[0];}
   var old=shipments.filter(function(x){return x.tracking_id===editingTrack;})[0];
-  var row={tracking_id:tId.value.trim().toUpperCase(),customer_name:tCustomer.value,phone:tPhone.value,description:tDesc.value,status:tStatus.value,destination:tDest.value,clearance_amount:tClearance.value,amount_paid:tPaid.value,photo_url:photo||(old?old.photo_url:null),origin:JSON.stringify({sender:tSender.value,senderPhone:tSenderPhone.value,senderEmail:tSenderEmail.value,senderAddr:tSenderAddr.value,custEmail:tCustEmail.value,custAddr:tCustAddr.value,pkgName:tPkgName.value,weight:tWeight.value,qty:tQuantity.value,originPlace:tOrigin.value,loc:tLoc.value,carrier:tCarrier.value,carrierRef:tCarrierRef.value,mode:tMode.value,pkgType:tPkgType.value,quantity:tQuantity.value,pay:tPay.value,freight:tFreight.value,pickupDate:tPickupDate.value,expectedDate:tExpectedDate.value,depDate:tDepDate.value,depTime:tDepTime.value,pickupTime:tPickupTime.value,deliveryTime:tDeliveryTime.value,comments:tComments.value}),updated_at:new Date().toISOString()};
+  var _oldX={};try{_oldX=JSON.parse(old&&old.origin||'{}')}catch(e){} var row={tracking_id:tId.value.trim().toUpperCase(),customer_name:tCustomer.value,phone:tPhone.value,description:tDesc.value,status:tStatus.value,destination:tDest.value,clearance_amount:tClearance.value,amount_paid:tPaid.value,photo_url:photo||(old?old.photo_url:null),origin:JSON.stringify(Object.assign({},_oldX,{sender:tSender.value,senderPhone:tSenderPhone.value,senderEmail:tSenderEmail.value,senderAddr:tSenderAddr.value,custEmail:tCustEmail.value,custAddr:tCustAddr.value,pkgName:tPkgName.value,weight:tWeight.value,qty:tQuantity.value,originPlace:tOrigin.value,loc:tLoc.value,carrier:tCarrier.value,carrierRef:tCarrierRef.value,mode:tMode.value,pkgType:tPkgType.value,quantity:tQuantity.value,pay:tPay.value,freight:tFreight.value,pickupDate:tPickupDate.value,expectedDate:tExpectedDate.value,depDate:tDepDate.value,depTime:tDepTime.value,pickupTime:tPickupTime.value,deliveryTime:tDeliveryTime.value,comments:tComments.value})),updated_at:new Date().toISOString()};
   if(editingTrack&&editingTrack!==row.tracking_id)throw new Error('Tracking ID cannot change: delete and add again');
   await api('shipments',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});
   await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:row.tracking_id,status:row.status,location:(tLoc.value||(/china|packed|received/i.test(row.status||'')?'China':(/delivered|arrived|out for delivery|ready/i.test(row.status||'')?row.destination:''))),note:tNote.value})});
-  trackForm.classList.add('hidden');await loadTracks();var _em='';try{_em=' Email '+await sendUpdateEmail(row,{location:tLoc.value,note:tNote.value})+'.';}catch(e){_em=' Email failed: '+e.message;}toast('Tracking saved: customer can track on site.'+_em);
+  trackForm.classList.add('hidden');await loadTracks();var _em='';try{_em=' Email '+await sendUpdateEmail(row,{location:tLoc.value,note:tNote.value},editingTrack?'update':'new')+'.';}catch(e){_em=' Email failed: '+e.message;}toast('Tracking saved: customer can track on site.'+_em);
  }catch(e){toast('Could not save tracking: '+e.message);}
 };
-function genTracking(){var num=String(Math.floor(Math.random()*1e10)).padStart(10,'0');if(siteSettings.prefix)return siteSettings.prefix.toUpperCase()+(siteSettings.suffix?'-'+siteSettings.suffix:'')+'-'+num;var L='ABCDEFGHJKLMNPQRSTUVWXYZ';var p='';for(var i=0;i<3;i++)p+=L[Math.floor(Math.random()*L.length)];return p+(Math.floor(Math.random()*9)+1)+'-'+Math.floor(10+Math.random()*89)+'-'+num;}
+function genTracking(){var _d=Math.min(15,Math.max(1,parseInt(siteSettings.digits)||10));var num=String(Math.floor(Math.random()*Math.pow(10,_d))).padStart(_d,'0');if(siteSettings.prefix)return siteSettings.prefix.toUpperCase()+(siteSettings.suffix?'-'+siteSettings.suffix:'')+'-'+num;var L='ABCDEFGHJKLMNPQRSTUVWXYZ';var p='';for(var i=0;i<3;i++)p+=L[Math.floor(Math.random()*L.length)];return p+(Math.floor(Math.random()*9)+1)+'-'+Math.floor(10+Math.random()*89)+'-'+num;}
 function printReceipt(s){
  var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}
  var w=window.open('','_blank');
@@ -531,14 +583,18 @@ function printReceipt(s){
 }
 
 
-var siteSettings={name:'Elite Group Official',title:'Elite Group Official',desc:'',keywords:'',email:'elitegroupofficial@gmail.com',phone:'+234 806 349 2165',address:'',prefix:'',suffix:'',shipCost:'',clearCost:'',totalCost:'',currency:'USD',smtpHost:'',smtpUser:'',smtpPass:'',smtpPort:'465',smtpSecure:'SSL',fromEmail:'elitegroupofficial@gmail.com',fromName:'Elite Group Official'};
-function fillSettings(){setName.value=siteSettings.name||'';setTitle.value=siteSettings.title||'';setDesc.value=siteSettings.desc||'';setKeywords.value=siteSettings.keywords||'';setEmail.value=siteSettings.email||'';setPhone.value=siteSettings.phone||'';setAddress.value=siteSettings.address||'';setPrefix.value=siteSettings.prefix||'';setSuffix.value=siteSettings.suffix||'';setShipCost.value=siteSettings.shipCost||'';setClearCost.value=siteSettings.clearCost||'';setTotalCost.value=siteSettings.totalCost||'';setCurrency.value=siteSettings.currency||'USD';setSmtpHost.value=siteSettings.smtpHost||'';setSmtpUser.value=siteSettings.smtpUser||'';setSmtpPass.value=siteSettings.smtpPass||'';setSmtpPort.value=siteSettings.smtpPort||'465';setSmtpSecure.value=siteSettings.smtpSecure||'SSL';setFromEmail.value=siteSettings.fromEmail||'';setFromName.value=siteSettings.fromName||'';}
+var siteSettings={name:'Elite Group Official',title:'Elite Group Official',desc:'',keywords:'',email:'elitegroupofficial@gmail.com',phone:'+234 806 349 2165',address:'',prefix:'',suffix:'',shipCost:'',clearCost:'',totalCost:'',currency:'USD',smtpHost:'',smtpUser:'',smtpPass:'',smtpPort:'465',smtpSecure:'SSL',fromEmail:'elitegroupofficial@gmail.com',fromName:'Elite Group Official',url:'https://elitegroupofficial.com',digits:'10',allowPrint:'Yes',showMap:'Yes',invoiceTerms:'',sendMailNew:'Yes',sendMailUpdate:'Yes',logo:''};
+function fillSettings(){setName.value=siteSettings.name||'';setTitle.value=siteSettings.title||'';setDesc.value=siteSettings.desc||'';setKeywords.value=siteSettings.keywords||'';setEmail.value=siteSettings.email||'';setPhone.value=siteSettings.phone||'';setAddress.value=siteSettings.address||'';setPrefix.value=siteSettings.prefix||'';setSuffix.value=siteSettings.suffix||'';setShipCost.value=siteSettings.shipCost||'';setClearCost.value=siteSettings.clearCost||'';setTotalCost.value=siteSettings.totalCost||'';setCurrency.value=siteSettings.currency||'USD';setSmtpHost.value=siteSettings.smtpHost||'';setSmtpUser.value=siteSettings.smtpUser||'';setSmtpPass.value=siteSettings.smtpPass||'';setSmtpPort.value=siteSettings.smtpPort||'465';setSmtpSecure.value=siteSettings.smtpSecure||'SSL';setFromEmail.value=siteSettings.fromEmail||'';setFromName.value=siteSettings.fromName||'';setUrl.value=siteSettings.url||'';setDigits.value=siteSettings.digits||'10';setAllowPrint.value=siteSettings.allowPrint||'Yes';setShowMap.value=siteSettings.showMap||'Yes';setInvoiceTerms.value=siteSettings.invoiceTerms||'';setSendNew.value=siteSettings.sendMailNew||'Yes';setSendUpdate.value=siteSettings.sendMailUpdate||'Yes';}
 async function loadSettings(){try{var rows=await api('site_settings?id=eq.1&select=data');if(rows.length&&rows[0].data)siteSettings=Object.assign(siteSettings,rows[0].data);}catch(e){try{var l=JSON.parse(localStorage.getItem('elite-settings')||'null');if(l)siteSettings=Object.assign(siteSettings,l);}catch(_){}}
 fillSettings();}
-async function saveSettings(){siteSettings={name:setName.value,title:setTitle.value,desc:setDesc.value,keywords:setKeywords.value,email:setEmail.value,phone:setPhone.value,address:setAddress.value,prefix:setPrefix.value.trim(),suffix:setSuffix.value.trim(),shipCost:setShipCost.value,clearCost:setClearCost.value,totalCost:setTotalCost.value,currency:setCurrency.value,smtpHost:setSmtpHost.value.trim(),smtpUser:setSmtpUser.value.trim(),smtpPass:setSmtpPass.value,smtpPort:setSmtpPort.value.trim(),smtpSecure:setSmtpSecure.value,fromEmail:setFromEmail.value.trim(),fromName:setFromName.value};
-try{await api('site_settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:1,data:siteSettings})});toast('Settings saved');}
-catch(e){localStorage.setItem('elite-settings',JSON.stringify(siteSettings));toast('Settings saved on this device only: '+e.message);}}
+async function saveSettings(){
+ var logoData=siteSettings.logo||'';
+ if(setLogo.files&&setLogo.files[0]){logoData=await new Promise(function(res){var rd=new FileReader();rd.onload=function(){res(rd.result);};rd.readAsDataURL(setLogo.files[0]);});}
+ siteSettings=Object.assign({},siteSettings,{name:setName.value,title:setTitle.value,desc:setDesc.value,keywords:setKeywords.value,email:setEmail.value,phone:setPhone.value,address:setAddress.value,url:setUrl.value,logo:logoData,prefix:setPrefix.value.trim(),suffix:setSuffix.value.trim(),digits:setDigits.value,allowPrint:setAllowPrint.value,showMap:setShowMap.value,invoiceTerms:setInvoiceTerms.value,shipCost:setShipCost.value,clearCost:setClearCost.value,totalCost:setTotalCost.value,currency:setCurrency.value,smtpHost:setSmtpHost.value.trim(),smtpUser:setSmtpUser.value.trim(),smtpPass:setSmtpPass.value,smtpPort:setSmtpPort.value.trim(),smtpSecure:setSmtpSecure.value,fromEmail:setFromEmail.value.trim(),fromName:setFromName.value,sendMailNew:setSendNew.value,sendMailUpdate:setSendUpdate.value});
+ try{await api('site_settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:1,data:siteSettings})});toast('Settings saved');}
+ catch(e){localStorage.setItem('elite-settings',JSON.stringify(siteSettings));toast('Settings saved on this device only: '+e.message);}}
 document.querySelectorAll('.saveSettingsBtn').forEach(function(b){b.onclick=saveSettings;});
+document.querySelectorAll('.acc-head').forEach(function(h){h.onclick=function(){var a=h.parentElement,was=a.classList.contains('open');document.querySelectorAll('.acc').forEach(function(x){x.classList.remove('open')});if(!was)a.classList.add('open');};});
 function fillAccount(){if(session&&session.user){accEmail.value=session.user.email||'';accUsername.value=(session.user.user_metadata&&session.user.user_metadata.username)||'';}}
 accSaveBtn.onclick=async function(){var body={data:{username:accUsername.value}};if(accEmail.value.trim()&&(!session.user||accEmail.value.trim()!==session.user.email))body.email=accEmail.value.trim();if(accPassword.value)body.password=accPassword.value;
 try{var r=await fetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:{apikey:SB_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(body)});var d=await r.json();if(!r.ok)throw new Error(d.msg||d.message||'Update failed');
@@ -575,29 +631,50 @@ var d={};try{d=await r.json();}catch(e){}
 if(!r.ok||d.error)throw new Error(d.error||('email service '+r.status));
 return 'sent to '+x.custEmail;}
 var locTarget=null;
-function openLoc(s){locTarget=s;locFor.textContent=s.tracking_id+' · current: '+((function(){try{return JSON.parse(s.origin||'{}').loc||''}catch(e){return ''}})()||s.status||'');newLoc.value='';locPanel.classList.remove('hidden');locPanel.scrollIntoView({behavior:'smooth'});}
-locCancelBtn.onclick=function(){locPanel.classList.add('hidden');};
-locSaveBtn.onclick=async function(){if(!locTarget)return;var loc=newLoc.value.trim();if(!loc){toast('Enter the new location first');return;}
-try{var s=locTarget;var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}x.loc=loc;
-var status=s.status||'Active';
-var note='Package is currently at '+loc+'.';
-await api('shipments?tracking_id=eq.'+encodeURIComponent(s.tracking_id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:status,origin:JSON.stringify(x),updated_at:new Date().toISOString()})});
-await api('shipment_updates',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({tracking_id:s.tracking_id,status:status,location:loc,note:note})});
-s.status=status;s.origin=JSON.stringify(x);
-var em='';try{em=' Email '+await sendUpdateEmail(s,{location:loc,note:note})+'.';}catch(e){em=' Email failed: '+e.message;}
-locPanel.classList.add('hidden');await loadTracks();toast('Location updated: '+loc+'.'+em);}catch(e){toast('Location update failed: '+e.message);}};
+function openLoc(s){locTarget=s;var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}
+ locFor.textContent='TRACKING NUMBER - '+s.tracking_id;
+ updStatus.value=['Pending','Active','Inactive','Picked Up','Arrived','Delivered','Departed','On hold'].indexOf(s.status)>=0?s.status:'Pending';
+ newLoc.value=x.loc||'';var now=new Date();
+ updDate.value=now.toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'});
+ updTime.value=now.toLocaleTimeString('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',hour12:false});
+ updShipCost.value=s.amount_paid||x.freight||'';updClearCost.value=s.clearance_amount||'';updNote.value='';
+ locPanel.classList.remove('hidden');locPanel.scrollIntoView({behavior:'smooth'});}
+locSaveBtn.onclick=async function(){if(!locTarget)return;
+ try{var s=locTarget;var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}
+  var status=updStatus.value,loc=newLoc.value.trim(),note=updNote.value;
+  x.loc=loc;if(updShipCost.value)x.freight=updShipCost.value;
+  var when=(updDate.value&&updTime.value)?new Date(updDate.value+'T'+updTime.value+':00+01:00').toISOString():new Date().toISOString();
+  var ins=await api('shipment_updates',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({tracking_id:s.tracking_id,status:status,location:loc,note:note,created_at:when})});
+  var uid=ins&&ins[0]&&ins[0].id;
+  if(uid){x.updateCharges=x.updateCharges||{};x.updateCharges[uid]={delivery:updShipCost.value,total:updClearCost.value};}
+  var patch={status:status,origin:JSON.stringify(x),updated_at:new Date().toISOString()};
+  if(updShipCost.value!=='')patch.amount_paid=updShipCost.value;
+  if(updClearCost.value!=='')patch.clearance_amount=updClearCost.value;
+  await api('shipments?tracking_id=eq.'+encodeURIComponent(s.tracking_id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(patch)});
+  Object.assign(s,patch);
+  var em='';try{em=' Email '+await sendUpdateEmail(s,{location:loc,note:note},'update')+'.';}catch(e){em=' Email failed: '+e.message;}
+  locPanel.classList.add('hidden');await loadTracks();toast('Tracking updated.'+em);
+ }catch(e){toast('Update failed: '+e.message);}};
 async function openUpdates(s){updatesFor.textContent=s.tracking_id;updatesPanel.classList.remove('hidden');updatesList.innerHTML='<p class="sub">Loading…</p>';
-try{var rows=await api('shipment_updates?tracking_id=eq.'+encodeURIComponent(s.tracking_id)+'&select=*&order=created_at.asc');
-updatesList.innerHTML=rows.length?'<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left;padding:8px">#</th><th style="text-align:left;padding:8px">Location</th><th style="text-align:left;padding:8px">Status</th><th style="text-align:left;padding:8px">Remarks</th><th style="text-align:left;padding:8px">Date</th><th style="padding:8px">Actions</th></tr>'
-+rows.map(function(u,i){return '<tr><td style="padding:8px;border-top:1px solid #e6e6e6">'+(i+1)+'</td><td style="padding:8px;border-top:1px solid #e6e6e6">'+esc(u.location||'')+'</td><td style="padding:8px;border-top:1px solid #e6e6e6">'+esc(u.status||'')+'</td><td style="padding:8px;border-top:1px solid #e6e6e6">'+esc(u.note||'')+'</td><td style="padding:8px;border-top:1px solid #e6e6e6">'+new Date(u.created_at).toLocaleString('en-GB',{timeZone:'Africa/Lagos'})+'</td><td style="padding:8px;border-top:1px solid #e6e6e6;text-align:center"><button class="btn btn-line btn-sm" data-delupd="'+u.id+'" type="button">Delete</button></td></tr>';}).join('')+'</table>'
-:'<p class="sub">No updates yet.</p>';
-updatesList.querySelectorAll('[data-delupd]').forEach(function(b){b.onclick=async function(){if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},8000);return;}
-try{await api('shipment_updates?id=eq.'+b.dataset.delupd,{method:'DELETE'});toast('Update deleted');openUpdates(s);}catch(e){toast('Delete failed: '+e.message);}};});
-}catch(e){updatesList.innerHTML='<p class="sub">Could not load updates: '+esc(e.message)+'</p>';}
-updatesPanel.scrollIntoView({behavior:'smooth'});}
-updatesCloseBtn.onclick=function(){updatesPanel.classList.add('hidden');};
-trackSearchBtn.onclick=function(){renderTracks();};
-trackSearch.addEventListener('keydown',function(e){if(e.key==='Enter')renderTracks();});
+ try{var rows=await api('shipment_updates?tracking_id=eq.'+encodeURIComponent(s.tracking_id)+'&select=*&order=created_at.asc');
+ var x={};try{x=JSON.parse(s.origin||'{}')}catch(e){}var charges=x.updateCharges||{};
+ function fd(v){var d=new Date(v);return isNaN(d)?'':d.toLocaleDateString('en-GB',{timeZone:'Africa/Lagos'});}
+ function ft(v){var d=new Date(v);return isNaN(d)?'':d.toLocaleTimeString('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',hour12:false});}
+ function fdt(v){var d=new Date(v);return isNaN(d)?'':d.toLocaleString('en-GB',{timeZone:'Africa/Lagos'});}
+ updatesList.innerHTML=rows.length?'<table class="fleet-table"><tr>'+['#','Location','Status','Date','Time','Delivery Charge','Total Charge','Note','Updated At','Location Status','Action','Action'].map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'
+ +rows.map(function(u,i){var c=charges[u.id]||{};var cur=(x.loc&&u.location===x.loc&&u.status===s.status);
+ return '<tr><td>'+(i+1)+'</td><td>'+esc(u.location||'')+'</td><td>'+esc(u.status||'')+'</td><td>'+fd(u.created_at)+'</td><td>'+ft(u.created_at)+'</td><td>'+esc(c.delivery||'')+'</td><td>'+esc(c.total||'')+'</td><td>'+esc(u.note||'')+'</td><td>'+fdt(u.created_at)+'</td><td>'+(cur?'Current':'')+'</td>'
+ +'<td><button class="btn btn-line btn-sm" data-current="'+i+'">Make Current?</button></td>'
+ +'<td><button class="btn btn-line btn-sm" data-delupd="'+u.id+'">Delete</button></td></tr>';}).join('')+'</table>'
+ :'<p class="sub">No updates yet.</p>';
+ updatesList.querySelectorAll('[data-current]').forEach(function(b){b.onclick=async function(){
+  var u=rows[+b.dataset.current];var xx={};try{xx=JSON.parse(s.origin||'{}')}catch(e){}xx.loc=u.location||'';
+  try{await api('shipments?tracking_id=eq.'+encodeURIComponent(s.tracking_id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:u.status||s.status,origin:JSON.stringify(xx),updated_at:new Date().toISOString()})});
+  s.status=u.status||s.status;s.origin=JSON.stringify(xx);await loadTracks();toast('Made current');openUpdates(s);}catch(e){toast('Failed: '+e.message);}};});
+ updatesList.querySelectorAll('[data-delupd]').forEach(function(b){b.onclick=async function(){if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},8000);return;}
+ try{await api('shipment_updates?id=eq.'+b.dataset.delupd,{method:'DELETE'});toast('Update deleted');openUpdates(s);}catch(e){toast('Delete failed: '+e.message);}};});
+ }catch(e){updatesList.innerHTML='<p class="sub">Could not load updates: '+esc(e.message)+'</p>';}
+ updatesPanel.scrollIntoView({behavior:'smooth'});}
 function showTab(t){document.querySelectorAll('.tabnav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});document.querySelectorAll('[data-sec]').forEach(function(el){el.style.display=el.dataset.sec===t?'':'none'});window.scrollTo(0,0);var d={home:'See site views, clicks and enquiries.',track:'Add packages, update movement, print receipts.',shop:'Upload, edit or remove products and prices.',fk:'Edit Fashion King photos and categories.',settings:'General, shipping and email settings.',account:'Your admin account.'};document.getElementById('tabDesc').textContent=d[t]}
 document.querySelectorAll('.tabnav button').forEach(function(b){b.onclick=function(){showTab(b.dataset.tab)}});
 showTab('home');
