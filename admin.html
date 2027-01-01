@@ -675,4 +675,4 @@ document.addEventListener('click',function(e){
  else return;
  img.src=prev[idx];if(count)count.textContent=(idx+1)+' / '+prev.length;
 });
-</script><script>document.getElementById("addTrackBtn").onclick=function(){openTrack(null)};</script></body></html>
+</script><script>document.getElementById("addTrackBtn").onclick=function(){openTrack(null)};</script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script><script>function downloadReceiptPDF(){var el=document.querySelector('.r');html2pdf().set({margin:6,filename:'Receipt.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'}}).from(el).save();}</script></body></html>
