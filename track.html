@@ -126,7 +126,7 @@ h+='<div class="srgrid">'+sr('Shipper Information',x.sender||'Elite Group Offici
 +sr('Receiver Information',s.customer_name,x.custAddr,s.phone,x.custEmail)+'</div>';
 h+='<div class="statusbanner">SHIPMENT STATUS - '+esc(s.status||'Pending')+'</div>';
 if(s.photo_url)h+='<img class="pkgimg" src="'+esc(s.photo_url)+'" alt="Package">';
-var freight=x.freight?(String(x.freight).indexOf('$')>=0?x.freight:'$'+x.freight):(s.amount_paid?'$'+Number(String(s.amount_paid).replace(/[^0-9.]/g,'')).toLocaleString('en-US',{minimumFractionDigits:2}):'');
+var freight=x.freight?(String(x.freight).indexOf('$')>=0?x.freight:(x.currency||'USD')+' '+x.freight):(s.amount_paid?(x.currency||'USD')+' '+Number(String(s.amount_paid).replace(/[^0-9.]/g,'')).toLocaleString('en-US',{minimumFractionDigits:2}):'');
 var cols=[[["Origin",x.originPlace],["Carrier",x.carrier],["Carrier Reference No",x.carrierRef]],
 [["Package",s.description||x.pkgName],["Total Freight",freight],["Expected Delivery Date",fmtDate(x.expectedDate)]],
 [["Status",s.status||'Pending'],["Weight",x.weight||x.qty],["Departure Date",fmtDate(x.depDate)]],
