@@ -98,11 +98,11 @@ label{display:block;font-weight:800;font-size:13px;margin:14px 0 5px}
   <label>Package Image</label><input id="tPhoto" type="file" accept="image/*">
   <h3 style="font-family:Inter;color:#0b2a4a;margin:18px 0 4px">Shipment Information</h3>
   <label>Origin</label><input id="tOrigin" placeholder="Enter Origin"><label>Destination</label><input id="tDest" placeholder="Enter Destination"><label>Current Location</label><input id="tLoc" placeholder="Enter Current Location"><label>Carrier</label><input id="tCarrier" placeholder="Enter Carrier">
-  <label>Shipment Mode</label><select id="tMode"><option value="">Select Mode</option><option>Air Freight</option><option>Sea Freight</option><option>Road Freight</option><option>Rail Freight</option></select>
+  <label>Shipment Mode</label><input id="tMode" placeholder="Shipment mode">
   <label>Package Type</label><input id="tPkgType" placeholder="Enter Package Type"><label>Quantity</label><input id="tQuantity" placeholder="Enter Quantity"><label>Payment Mode</label><input id="tPay" placeholder="Enter Payment Mode"><label>Total Freight</label><input id="tFreight" placeholder="Enter Total Freight">
   <label>Pickup Date</label><input id="tPickupDate" type="date"><label>Expected Delivery Date</label><input id="tExpectedDate" type="date"><label>Departure Date</label><input id="tDepDate" type="date"><label>Departure Time</label><input id="tDepTime" type="time"><label>Pickup Time</label><input id="tPickupTime" type="time">
   <label>Comments</label><input id="tComments" placeholder="Enter Comments">
-  <label>Status</label><select id="tStatus"><option>Received in China</option><option>Packed</option><option>Shipped from China</option><option>In transit</option><option>On hold</option><option>Arrived in destination country</option><option>Out for delivery</option><option>Ready for pickup</option><option>Delivered</option></select>
+  <label>Status</label><select id="tStatus"><option>Pending</option><option>Active</option><option>Inactive</option><option>Picked Up</option><option>Arrived</option><option>Delivered</option><option>Departed</option><option>On hold</option></select>
   <label>Clearance / customs amount (USD)</label><input id="tClearance" placeholder="e.g. 450">
   <label>Amount paid (USD)</label><input id="tPaid" placeholder="e.g. 485">
   <label>Update note (shown in timeline)</label><input id="tNote" placeholder="e.g. Clearance delay. Shipment on hold, awaiting documentation review.">
