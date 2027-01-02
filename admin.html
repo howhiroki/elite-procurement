@@ -646,16 +646,17 @@ async function openUpdates(s){updatesFor.textContent=s.tracking_id;updatesPanel.
  function fd(v){var d=new Date(v);return isNaN(d)?'':d.toLocaleDateString('en-GB',{timeZone:'Africa/Lagos'});}
  function ft(v){var d=new Date(v);return isNaN(d)?'':d.toLocaleTimeString('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',hour12:false});}
  function fdt(v){var d=new Date(v);return isNaN(d)?'':d.toLocaleString('en-GB',{timeZone:'Africa/Lagos'});}
- updatesList.innerHTML=rows.length?'<table class="fleet-table"><tr>'+['#','Location','Status','Date','Time','Delivery Charge','Total Charge','Note','Updated At','Location Status','Action','Action'].map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'
+ updatesList.innerHTML=rows.length?'<table class="fleet-table"><tr>'+['#','Location','Status','Date','Time','Delivery Charge','Total Charge','Note','Updated At','Location Status','Action','Action','Action'].map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'
  +rows.map(function(u,i){var c=charges[u.id]||{};var cur=(x.loc&&u.location===x.loc&&u.status===s.status);
  return '<tr><td>'+(i+1)+'</td><td>'+esc(u.location||'')+'</td><td>'+esc(u.status||'')+'</td><td>'+fd(u.created_at)+'</td><td>'+ft(u.created_at)+'</td><td>'+esc(c.delivery||'')+'</td><td>'+esc(c.total||'')+'</td><td>'+esc(u.note||'')+'</td><td>'+fdt(u.created_at)+'</td><td>'+(cur?'Current':'')+'</td>'
  +'<td><button class="btn btn-line btn-sm" data-current="'+i+'">Make Current?</button></td>'
- +'<td><button class="btn btn-line btn-sm" data-delupd="'+u.id+'">Delete</button></td></tr>';}).join('')+'</table>'
+ +'<td><button class="btn btn-line btn-sm" data-editupd="'+i+'">Edit</button></td><td><button class="btn btn-line btn-sm" data-delupd="'+u.id+'">Delete</button></td></tr>';}).join('')+'</table>'
  :'<p class="sub">No updates yet.</p>';
  updatesList.querySelectorAll('[data-current]').forEach(function(b){b.onclick=async function(){
   var u=rows[+b.dataset.current];var xx={};try{xx=JSON.parse(s.origin||'{}')}catch(e){}xx.loc=u.location||'';
   try{await api('shipments?tracking_id=eq.'+encodeURIComponent(s.tracking_id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:u.status||s.status,origin:JSON.stringify(xx),updated_at:new Date().toISOString()})});
   s.status=u.status||s.status;s.origin=JSON.stringify(xx);await loadTracks();toast('Made current');openUpdates(s);}catch(e){toast('Failed: '+e.message);}};});
+ updatesList.querySelectorAll('[data-editupd]').forEach(function(b){b.onclick=async function(){var u=rows[+b.dataset.editupd];var loc=prompt('Current Location',u.location||'');if(loc===null)return;var st=prompt('Status',u.status||'');if(st===null)return;var nt=prompt('Note',u.note||'');if(nt===null)return;try{await api('shipment_updates?id=eq.'+u.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({location:loc,status:st,note:nt})});toast('Update edited');openUpdates(s);}catch(e){toast('Edit failed: '+e.message);}};});
  updatesList.querySelectorAll('[data-delupd]').forEach(function(b){b.onclick=async function(){if(b.textContent!=='Sure?'){b.textContent='Sure?';setTimeout(function(){b.textContent='Delete';},8000);return;}
  try{await api('shipment_updates?id=eq.'+b.dataset.delupd,{method:'DELETE'});toast('Update deleted');openUpdates(s);}catch(e){toast('Delete failed: '+e.message);}};});
  }catch(e){updatesList.innerHTML='<p class="sub">Could not load updates: '+esc(e.message)+'</p>';}
