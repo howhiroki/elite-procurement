@@ -650,7 +650,7 @@ async function openUpdates(s){updatesFor.textContent=s.tracking_id;updatesPanel.
  +rows.map(function(u,i){var c=charges[u.id]||{};var cur=(x.loc&&u.location===x.loc&&u.status===s.status);
  return '<tr><td>'+(i+1)+'</td><td>'+esc(u.location||'')+'</td><td>'+esc(u.status||'')+'</td><td>'+fd(u.created_at)+'</td><td>'+ft(u.created_at)+'</td><td>'+esc(c.delivery||'')+'</td><td>'+esc(c.total||'')+'</td><td>'+esc(u.note||'')+'</td><td>'+fdt(u.created_at)+'</td><td>'+(cur?'Current':'')+'</td>'
  +'<td><button class="btn btn-line btn-sm" data-current="'+i+'">Make Current?</button></td>'
- +'<td><button class="btn btn-line btn-sm" data-editupd="'+i+'">Edit</button></td><td><button class="btn btn-line btn-sm" data-delupd="'+u.id+'">Delete</button></td></tr>';}).join('')+'</table>'
+ +'<td><button class="btn btn-line btn-sm" data-editupd="'+i+'">Edit Update</button></td><td><button class="btn btn-line btn-sm" data-delupd="'+u.id+'">Delete</button></td></tr>';}).join('')+'</table>'
  :'<p class="sub">No updates yet.</p>';
  updatesList.querySelectorAll('[data-current]').forEach(function(b){b.onclick=async function(){
   var u=rows[+b.dataset.current];var xx={};try{xx=JSON.parse(s.origin||'{}')}catch(e){}xx.loc=u.location||'';
