@@ -486,7 +486,7 @@ logoutBtn.onclick=function(){session=null;localStorage.removeItem('elite-session
 if(session&&session.access_token)enter();
 var shipments=[],editingTrack=null;
 async function loadTracks(){
- try{shipments=await api('shipments?select=*&order=created_at.desc');trackSetup.textContent='';}
+ try{shipments=await api('shipments?select=*&order=created_at.asc');trackSetup.textContent='';}
  catch(e){shipments=[];trackSetup.textContent='Tracking could not load: check connection and refresh.';}
  renderTracks();
 }
